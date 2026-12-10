@@ -1,0 +1,84 @@
+# agents.md — 项目规则（AI 编程工具与开发者共同遵守）
+
+> 项目：豆瓣 PC 端模仿与制作（《高级网页设计I》三级项目）
+> 作者：赵国庆　学号：24002120201　班级：计算机24001
+> 制定时间：2026-12-10
+
+## 1. 命名约定（评分项 3 硬性要求）
+
+所有命名以本人姓氏拼音 **zhao** 开头，全英文小写，禁止中文命名。
+
+| 对象 | 规则 | 示例 |
+|------|------|------|
+| CSS 类名 / id | `zhao_` 前缀 + 小写下划线 | `zhao_main`、`zhao_nav`、`zhao_footer` |
+| CSS 文件 | 姓名全拼 | `zhaoguoqing.css` |
+| JS 变量 / 函数 | `zhao` 前缀 + 小驼峰 | `zhaoRequest()`、`zhaoGetToken()` |
+| JS 常量 | `ZHAO_` 前缀 + 大写下划线 | `ZHAO_API_BASE` |
+| JS 文件 | `zhao_` 前缀 + 页面语义 | `zhao_index.js`、`zhao_login.js` |
+| 数据库表名 | `zhao_` 前缀 + 小写下划线 | `zhao_movies`、`zhao_users` |
+| 数据库字段 | 小写下划线 | `movie_id`、`created_at` |
+| 后端 JS 文件 | 小写中划线 | `movie-routes.js` |
+| HTML 文件 | 全小写英文，首页必须为 index | `index.html`、`movie-detail.html` |
+| 图片资源 | 用途前缀 + 编号 | `poster-mv-01.jpg`、`cover-bk-03.jpg` |
+| 目录 | 全小写英文 | `css`、`js`、`images`、`data`、`admin`、`backend` |
+
+## 2. 目录约定
+
+```
+├── index.html            首页（一级页面）
+├── movie.html            电影列表页（二级）
+├── movie-detail.html     电影详情页（三级，URL 传参）
+├── book.html             图书列表页（二级）
+├── book-detail.html      图书详情页（三级，URL 传参）
+├── login.html            登录页
+├── register.html         注册页
+├── profile.html          个人中心
+├── search.html           搜索结果页
+├── about.html            关于页
+├── admin/                后台管理（仪表盘 + 3 实体管理）
+├── css/                  样式（zhaoguoqing.css 全局 + admin.css）
+├── js/                   脚本（zhao_common.js 公共 + 各页面脚本）
+├── images/               本地图片素材（海报、封面、头像、banner）
+├── data/                 静态演示模式 JSON（Netlify 回退数据）
+├── backend/              路径 A 后端（Express + SQLite）
+│   ├── server.js         入口
+│   ├── database/         建库脚本与 .db 文件（.db 不入库）
+│   └── routes/           路由模块
+├── agents.md             本文件
+├── README.md             项目说明
+├── 24002120201-赵国庆-prompt.md     提示词记录（≥10 条）
+├── 24002120201-赵国庆-interface.md  接口文档
+├── 24002120201-赵国庆-database.md   数据库文档
+└── 24002120201-赵国庆.sql           数据库导出（建表 + 测试数据）
+```
+
+前后端分离：前端根目录只负责结构与样式，数据全部由 `backend` 提供接口；`data/` 目录仅用于静态托管平台（Netlify）的演示回退，不是主数据源。
+
+## 3. 代码风格
+
+- 缩进 2 空格；字符串用单引号；语句结尾加分号
+- 原生 ES6+：`const/let`、箭头函数、模板字符串、解构、`async/await`
+- **禁止**：Vue / React / jQuery / Bootstrap / 任何 UI 组件库与 CSS 框架 / 任何 CDN 外链
+- **允许**：本地引入的 ECharts、Swiper、animate.css
+- 图标方案：自定义 SVG sprite（`<symbol>` + `<use>`），全本地
+- 每个源码文件头部必须包含注释：
+
+```js
+/*
+ * 姓名：赵国庆  学号：24002120201
+ * 文件：xxx.js
+ * 创建时间：2026-12-10  最后修改：YYYY-MM-DD
+ * 说明：该文件的职责一句话
+ */
+```
+
+- 接口统一响应格式：`{ "code": 0, "message": "ok", "data": ... }`；未登录访问受保护接口返回 `code: 401`
+- 前端所有请求统一走 `js/zhao_common.js` 的 `zhaoRequest()` 封装，自动携带 token 并统一处理 401 跳转
+- 列表接口统一支持 `page` / `size` 分页参数，返回 `{ total, list }`
+- Git 提交信息遵循 Conventional Commits：`feat:` / `fix:` / `docs:` / `chore:` 前缀，禁止一次性 push
+
+## 4. AI 使用约定
+
+- 每次向 AI 提问后，将提示词全文与产出追加到 `24002120201-赵国庆-prompt.md`（时间、模型、提示词、产出与修改）
+- AI 生成的代码必须经过人工运行验证后才能提交
+- 大模型 API 密钥只放在 `backend/.env`，该文件不提交、不进压缩包

@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+
+# 数据库文件（可用 zhao.sql 重建）
+backend/data/
+*.db
+
+# 密钥与环境变量（禁止提交）
+.env
+backend/.env
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
