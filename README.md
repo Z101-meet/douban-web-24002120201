@@ -56,9 +56,9 @@
 
 ## 五、发布地址
 
-- Gitee：（首次推送后填写）
-- GitHub：（首次推送后填写）
-- Netlify：（部署后填写）
+- Gitee：https://gitee.com/zhaoguoqing0201/douban-web-24002120201
+- GitHub：（待推送）
+- Netlify：（待部署）
 
 ## 六、Git 提交说明
 
