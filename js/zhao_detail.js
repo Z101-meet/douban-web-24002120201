@@ -1,0 +1,344 @@
+/*
+ * 姓名：赵国庆  学号：24002120201
+ * 文件：js/zhao_detail.js（电影 / 图书详情页共用脚本）
+ * 创建时间：2026-12-14
+ * 说明：详情页通用逻辑，通过 body[data-type] 区分电影与图书。职责：
+ *       1. 读取 URL 中的 id，调用详情接口渲染海报、评分、主创信息与简介
+ *       2. 收藏状态查询与收藏 / 取消收藏（未登录跳转登录页）
+ *       3. 短评分页列表、写短评表单（星级选择 + 内容校验 + 提交）
+ *       4. 相关推荐渲染
+ */
+
+const zhaoDetailState = {
+  type: document.body.dataset.type === 'book' ? 'book' : 'movie',
+  id: Number(zhaoQuery('id')) || 0,
+  detail: null,
+  favorited: false,
+  reviewPage: 1,
+  reviewSize: 5,
+  score: 5
+};
+
+/** 五角星（5 分制，用于短评得分） */
+function zhaoScoreStars(zhaoScore) {
+  let zhaoHtml = '';
+  for (let zhaoIndex = 1; zhaoIndex <= 5; zhaoIndex += 1) {
+    zhaoHtml += `<span${zhaoIndex <= zhaoScore ? '' : ' class="is_off"'}>★</span>`;
+  }
+  return zhaoHtml;
+}
+
+/** 元信息行 */
+function zhaoMetaRow(zhaoLabel, zhaoValue) {
+  if (!zhaoValue) {
+    return '';
+  }
+  return `<div class="zhao_detail_meta_row"><span class="zhao_detail_meta_label">${zhaoLabel}</span><span class="zhao_detail_meta_value">${zhaoEscape(zhaoValue)}</span></div>`;
+}
+
+/** 渲染详情主体 */
+function zhaoRenderDetail(zhaoData) {
+  const zhaoCard = document.getElementById('zhao_detail');
+  const zhaoIsBook = zhaoDetailState.type === 'book';
+  const zhaoRating = Number(zhaoData.rating).toFixed(1);
+  const zhaoMeta = zhaoIsBook
+    ? [
+        zhaoMetaRow('作者', zhaoData.author),
+        zhaoMetaRow('出版社', zhaoData.publisher),
+        zhaoMetaRow('出版日期', zhaoData.publish_date),
+        zhaoMetaRow('ISBN', zhaoData.isbn),
+        zhaoMetaRow('定价', zhaoData.price ? `¥ ${Number(zhaoData.price).toFixed(2)}` : '')
+      ].join('')
+    : [
+        zhaoMetaRow('导演', zhaoData.director),
+        zhaoMetaRow('主演', zhaoData.actors),
+        zhaoMetaRow('类型', zhaoData.genres),
+        zhaoMetaRow('地区', zhaoData.region),
+        zhaoMetaRow('上映年份', zhaoData.year),
+        zhaoMetaRow('片长', zhaoData.duration ? `${zhaoData.duration} 分钟` : '')
+      ].join('');
+
+  zhaoCard.innerHTML = `
+    <div class="zhao_detail_poster${zhaoIsBook ? ' is_book' : ''}">
+      <img src="${zhaoEscape(zhaoData.cover)}" alt="${zhaoEscape(zhaoData.title)}${zhaoIsBook ? '封面' : '海报'}">
+    </div>
+    <div class="zhao_detail_info">
+      <h1 class="zhao_detail_title">${zhaoEscape(zhaoData.title)}</h1>
+      <p class="zhao_detail_original">${zhaoEscape(zhaoIsBook ? `${zhaoData.author} 著` : zhaoData.original_title || '')}</p>
+      <div class="zhao_detail_rating">
+        <span class="zhao_rating_score">${zhaoRating}<small>/10</small></span>
+        <div>
+          <div class="zhao_rating_stars">${zhaoStars(zhaoData.rating)}</div>
+          <div class="zhao_rating_info">${zhaoFormatCount(zhaoData.rating_count)} 人评价 · <span id="zhao_review_total">${zhaoData.review_count}</span> 条短评 · <span id="zhao_fav_count">${zhaoData.favorite_count}</span> 人收藏</div>
+        </div>
+      </div>
+      <div class="zhao_detail_meta">${zhaoMeta}</div>
+      <p class="zhao_detail_summary"><strong>${zhaoIsBook ? '内容简介' : '剧情简介'}：</strong>${zhaoEscape(zhaoData.summary)}</p>
+      <div class="zhao_detail_actions">
+        <button class="zhao_btn" type="button" id="zhao_fav_btn">${zhaoIcon('heart')}加入收藏</button>
+        <button class="zhao_btn is_plain" type="button" id="zhao_detail_write">${zhaoIcon('edit')}写短评</button>
+      </div>
+    </div>`;
+
+  document.getElementById('zhao_detail_write').addEventListener('click', zhaoOpenReviewForm);
+  zhaoUpdateCrumb(zhaoData.title);
+  document.title = `${zhaoData.title} - ${zhaoIsBook ? '图书' : '电影'} | 豆瓣 · 赵国庆 24002120201`;
+
+  zhaoDetailState.detail = zhaoData;
+  zhaoInitFavorite();
+}
+
+/** 更新面包屑导航 */
+function zhaoUpdateCrumb(zhaoTitle) {
+  const zhaoIsBook = zhaoDetailState.type === 'book';
+  document.getElementById('zhao_crumb').innerHTML = `
+    <a href="index.html">首页</a><span>/</span>
+    <a href="${zhaoIsBook ? 'book.html' : 'movie.html'}">${zhaoIsBook ? '图书' : '电影'}</a><span>/</span>
+    <span class="is_current">${zhaoEscape(zhaoTitle)}</span>`;
+}
+
+/** 详情加载失败 */
+function zhaoRenderDetailError(zhaoMessage) {
+  const zhaoIsBook = zhaoDetailState.type === 'book';
+  document.getElementById('zhao_detail').innerHTML = `
+    <div class="zhao_detail_error">
+      <p>${zhaoEscape(zhaoMessage)}</p>
+      <p style="margin-top: 14px;"><a class="zhao_btn is_small is_plain" href="${zhaoIsBook ? 'book.html' : 'movie.html'}">返回${zhaoIsBook ? '图书' : '电影'}列表</a></p>
+    </div>`;
+  document.getElementById('zhao_review_list').innerHTML = '<div class="zhao_empty">暂无短评数据</div>';
+  document.getElementById('zhao_review_write').disabled = true;
+  document.getElementById('zhao_related').innerHTML = '';
+}
+
+/* ============================================================
+   收藏
+   ============================================================ */
+function zhaoSetFavorite(zhaoFavorited) {
+  zhaoDetailState.favorited = zhaoFavorited;
+  const zhaoBtn = document.getElementById('zhao_fav_btn');
+  if (!zhaoBtn) {
+    return;
+  }
+  zhaoBtn.classList.toggle('is_faved', zhaoFavorited);
+  zhaoBtn.innerHTML = `${zhaoIcon('heart')}${zhaoFavorited ? '已收藏' : '加入收藏'}`;
+}
+
+async function zhaoInitFavorite() {
+  const zhaoBtn = document.getElementById('zhao_fav_btn');
+  if (!zhaoBtn) {
+    return;
+  }
+  try {
+    const zhaoResult = await zhaoApi.favorite.check(zhaoDetailState.id, zhaoDetailState.type);
+    zhaoSetFavorite(zhaoResult.favorited);
+  } catch (zhaoError) {
+    console.warn('[zhao_detail] 收藏状态查询失败：', zhaoError);
+  }
+
+  zhaoBtn.addEventListener('click', async () => {
+    if (!zhaoRequireLogin()) {
+      return;
+    }
+    zhaoBtn.disabled = true;
+    try {
+      const zhaoResult = await zhaoApi.favorite.toggle(zhaoDetailState.id, zhaoDetailState.type);
+      zhaoSetFavorite(zhaoResult.favorited);
+      if (zhaoDetailState.detail) {
+        zhaoDetailState.detail.favorite_count = Math.max(0, zhaoDetailState.detail.favorite_count + (zhaoResult.favorited ? 1 : -1));
+        const zhaoFavCount = document.getElementById('zhao_fav_count');
+        if (zhaoFavCount) {
+          zhaoFavCount.textContent = zhaoDetailState.detail.favorite_count;
+        }
+      }
+      zhaoToast(zhaoResult.favorited ? '已加入我的收藏' : '已取消收藏');
+    } catch (zhaoError) {
+      zhaoToast(zhaoError.message || '操作失败，请稍后重试', 'error');
+    } finally {
+      zhaoBtn.disabled = false;
+    }
+  });
+}
+
+/* ============================================================
+   短评列表
+   ============================================================ */
+function zhaoReviewItemHtml(zhaoItem) {
+  return `
+    <article class="zhao_review">
+      <img class="zhao_review_avatar" src="${zhaoEscape(zhaoItem.avatar || 'images/avatar/avatar-default.svg')}" alt="${zhaoEscape(zhaoItem.nickname)}头像">
+      <div class="zhao_review_body">
+        <div class="zhao_review_top">
+          <span class="zhao_review_name">${zhaoEscape(zhaoItem.nickname)}</span>
+          <span class="zhao_review_stars">${zhaoScoreStars(Number(zhaoItem.score))}</span>
+          <span class="zhao_review_time">${zhaoFormatDate(zhaoItem.created_at)}</span>
+        </div>
+        <p class="zhao_review_content">${zhaoEscape(zhaoItem.content)}</p>
+      </div>
+    </article>`;
+}
+
+async function zhaoLoadReviews(zhaoPage) {
+  const zhaoHost = document.getElementById('zhao_review_list');
+  const zhaoCount = document.getElementById('zhao_review_count');
+  try {
+    const zhaoData = await zhaoApi.reviews.list({
+      type: zhaoDetailState.type,
+      id: zhaoDetailState.id,
+      page: zhaoPage,
+      size: zhaoDetailState.reviewSize
+    });
+    zhaoDetailState.reviewPage = zhaoPage;
+    zhaoCount.textContent = `共 ${zhaoData.total} 条短评${zhaoData.avg_score ? ` · 平均 ${zhaoData.avg_score} 星` : ''}`;
+    const zhaoTotal = document.getElementById('zhao_review_total');
+    if (zhaoTotal) {
+      zhaoTotal.textContent = zhaoData.total;
+    }
+    zhaoHost.innerHTML = zhaoData.list.length
+      ? zhaoData.list.map((zhaoItem) => zhaoReviewItemHtml(zhaoItem)).join('')
+      : '<div class="zhao_empty">还没有短评，欢迎写下第一条</div>';
+    zhaoRenderPagination('#zhao_review_pagination', zhaoData, (zhaoNextPage) => {
+      zhaoLoadReviews(zhaoNextPage);
+      zhaoSmoothTo('#zhao_review_list');
+    });
+  } catch (zhaoError) {
+    zhaoHost.innerHTML = `<div class="zhao_empty">${zhaoEscape(zhaoError.message || '短评加载失败')}</div>`;
+    console.error('[zhao_detail] 短评加载失败：', zhaoError);
+  }
+}
+
+/* ============================================================
+   写短评
+   ============================================================ */
+function zhaoUpdateScorePicker() {
+  document.querySelectorAll('#zhao_score_picker [data-score]').forEach((zhaoNode) => {
+    zhaoNode.classList.toggle('is_on', Number(zhaoNode.dataset.score) <= zhaoDetailState.score);
+  });
+  document.getElementById('zhao_score_text').textContent = `${zhaoDetailState.score} 星`;
+}
+
+function zhaoResetScore() {
+  zhaoDetailState.score = 5;
+  zhaoUpdateScorePicker();
+}
+
+function zhaoOpenReviewForm() {
+  if (!zhaoRequireLogin()) {
+    return;
+  }
+  const zhaoForm = document.getElementById('zhao_review_form');
+  zhaoForm.hidden = false;
+  document.getElementById('zhao_review_content').focus();
+  zhaoSmoothTo('#zhao_review_form');
+}
+
+function zhaoBindReviewForm() {
+  document.getElementById('zhao_review_write').addEventListener('click', zhaoOpenReviewForm);
+  document.getElementById('zhao_review_cancel').addEventListener('click', () => {
+    document.getElementById('zhao_review_form').hidden = true;
+  });
+
+  document.getElementById('zhao_score_picker').addEventListener('click', (zhaoEvent) => {
+    const zhaoStar = zhaoEvent.target.closest('[data-score]');
+    if (!zhaoStar) {
+      return;
+    }
+    zhaoDetailState.score = Number(zhaoStar.dataset.score);
+    zhaoUpdateScorePicker();
+  });
+
+  document.getElementById('zhao_review_form').addEventListener('submit', async (zhaoEvent) => {
+    zhaoEvent.preventDefault();
+    if (!zhaoRequireLogin()) {
+      return;
+    }
+    const zhaoContent = document.getElementById('zhao_review_content');
+    const zhaoText = zhaoContent.value.trim();
+    if (zhaoText.length < 5) {
+      zhaoToast('短评内容至少 5 个字', 'error');
+      return;
+    }
+    const zhaoSubmit = document.getElementById('zhao_review_submit');
+    zhaoSubmit.disabled = true;
+    try {
+      await zhaoApi.reviews.add({
+        id: zhaoDetailState.id,
+        type: zhaoDetailState.type,
+        score: zhaoDetailState.score,
+        content: zhaoText
+      });
+      zhaoToast('短评发表成功');
+      zhaoContent.value = '';
+      zhaoResetScore();
+      document.getElementById('zhao_review_form').hidden = true;
+      zhaoLoadReviews(1);
+    } catch (zhaoError) {
+      zhaoToast(zhaoError.message || '发表失败，请稍后重试', 'error');
+    } finally {
+      zhaoSubmit.disabled = false;
+    }
+  });
+
+  zhaoResetScore();
+}
+
+/* ============================================================
+   相关推荐
+   ============================================================ */
+function zhaoRenderRelated(zhaoList) {
+  const zhaoHost = document.getElementById('zhao_related');
+  const zhaoIsBook = zhaoDetailState.type === 'book';
+  if (!zhaoList || !zhaoList.length) {
+    zhaoHost.innerHTML = '<div class="zhao_empty" style="grid-column: 1 / -1;">暂无相关推荐</div>';
+    return;
+  }
+  zhaoHost.innerHTML = zhaoList
+    .map((zhaoItem, zhaoIndex) => {
+      if (zhaoIsBook) {
+        return `
+          <a class="zhao_book_card zhao_reveal" href="book-detail.html?id=${zhaoItem.book_id}" style="transition-delay: ${zhaoIndex * 40}ms">
+            <div class="zhao_book_cover"><img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}封面" loading="lazy"></div>
+            <h3 class="zhao_book_title">${zhaoEscape(zhaoItem.title)}</h3>
+            <p class="zhao_book_author">${zhaoEscape(zhaoItem.author || '')}</p>
+            <p class="zhao_book_rating">${Number(zhaoItem.rating).toFixed(1)} ${zhaoIcon('star')}</p>
+          </a>`;
+      }
+      return `
+        <a class="zhao_movie_card zhao_reveal" href="movie-detail.html?id=${zhaoItem.movie_id}" style="transition-delay: ${zhaoIndex * 40}ms">
+          <div class="zhao_movie_poster">
+            <img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}海报" loading="lazy">
+            <span class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</span>
+          </div>
+          <h3 class="zhao_movie_title">${zhaoEscape(zhaoItem.title)}</h3>
+          <p class="zhao_movie_meta">${zhaoEscape(zhaoItem.year)}</p>
+        </a>`;
+    })
+    .join('');
+  zhaoInitReveal(zhaoHost);
+}
+
+/* ============================================================
+   初始化
+   ============================================================ */
+async function zhaoInitDetail() {
+  const zhaoIsBook = zhaoDetailState.type === 'book';
+  if (!zhaoDetailState.id) {
+    zhaoRenderDetailError('缺少有效的条目 id，请从列表页点击进入');
+    return;
+  }
+  try {
+    const zhaoData = zhaoIsBook
+      ? await zhaoApi.books.detail(zhaoDetailState.id)
+      : await zhaoApi.movies.detail(zhaoDetailState.id);
+    zhaoRenderDetail(zhaoData);
+    zhaoRenderRelated(zhaoData.related);
+    zhaoLoadReviews(1);
+  } catch (zhaoError) {
+    zhaoRenderDetailError(zhaoError.message || '详情加载失败');
+    console.error('[zhao_detail] 详情加载失败：', zhaoError);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  zhaoBindReviewForm();
+  zhaoInitDetail();
+});

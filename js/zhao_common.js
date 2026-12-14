@@ -146,6 +146,9 @@ async function zhaoRequest(zhaoPath, zhaoOptions = {}) {
     if (typeof fallback === 'function') {
       return fallback();
     }
+    if (!zhaoError.code || zhaoError.name === 'AbortError' || zhaoError instanceof TypeError) {
+      throw new Error('服务暂不可用，请确认后端已启动后重试');
+    }
     throw zhaoError;
   } finally {
     clearTimeout(zhaoTimer);
@@ -226,11 +229,38 @@ async function zhaoStaticDetail(zhaoType, zhaoId) {
   } catch (zhaoError) {
     zhaoReviewCount = 0;
   }
+  const zhaoPrimary = zhaoType === 'movie' ? String(zhaoItem.genres || '').split('/')[0].trim() : '';
   const zhaoRelated = zhaoData.list
-    .filter((zhaoRow) => Number(zhaoRow[zhaoKey]) !== Number(zhaoId) && (zhaoType === 'movie' ? zhaoRow.genres === zhaoItem.genres : zhaoRow.author === zhaoItem.author))
+    .filter((zhaoRow) => Number(zhaoRow[zhaoKey]) !== Number(zhaoId) && (zhaoType === 'movie'
+      ? String(zhaoRow.genres || '').includes(zhaoPrimary)
+      : zhaoRow.author === zhaoItem.author || zhaoRow.publisher === zhaoItem.publisher))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 6);
+  if (zhaoRelated.length < 6) {
+    const zhaoPicked = new Set(zhaoRelated.map((zhaoRow) => Number(zhaoRow[zhaoKey])));
+    zhaoData.list
+      .filter((zhaoRow) => Number(zhaoRow[zhaoKey]) !== Number(zhaoId) && !zhaoPicked.has(Number(zhaoRow[zhaoKey])))
+      .sort((a, b) => b.rating - a.rating)
+      .forEach((zhaoRow) => {
+        if (zhaoRelated.length < 6) {
+          zhaoRelated.push(zhaoRow);
+        }
+      });
+  }
   return { ...zhaoItem, review_count: zhaoReviewCount, favorite_count: 0, related: zhaoRelated };
+}
+
+/** 短评分页静态回退 */
+async function zhaoStaticReviewList(zhaoParams = {}) {
+  const zhaoData = await zhaoLoadStatic('reviews');
+  const zhaoType = zhaoParams.type === 'book' ? 'book' : 'movie';
+  const zhaoList = zhaoData.list.filter((zhaoRow) => zhaoRow.type === zhaoType && Number(zhaoRow.item_id) === Number(zhaoParams.id));
+  const zhaoPage = Number(zhaoParams.page) || 1;
+  const zhaoSize = Number(zhaoParams.size) || 5;
+  const zhaoAvg = zhaoList.length
+    ? Number((zhaoList.reduce((zhaoSum, zhaoRow) => zhaoSum + Number(zhaoRow.score), 0) / zhaoList.length).toFixed(1))
+    : 0;
+  return { ...zhaoStaticPage(zhaoList, zhaoPage, zhaoSize), avg_score: zhaoAvg };
 }
 
 /* ============================================================
@@ -341,10 +371,26 @@ const zhaoApi = {
   },
   favorite: {
     check(zhaoId, zhaoType = 'movie') {
-      return zhaoRequest(`/api/favorite/check?type=${zhaoType}&id=${zhaoId}`, { silent401: true });
+      return zhaoRequest(`/api/favorite/check?type=${zhaoType}&id=${zhaoId}`, {
+        silent401: true,
+        fallback: async () => ({ favorited: false, login: false })
+      });
     },
     toggle(zhaoId, zhaoType = 'movie') {
       return zhaoRequest('/api/favorite/toggle', { method: 'POST', body: { id: zhaoId, type: zhaoType } });
+    }
+  },
+  reviews: {
+    list(zhaoParams = {}) {
+      return zhaoRequest(`/api/review/list?${zhaoQueryString(zhaoParams)}`, {
+        fallback: () => zhaoStaticReviewList(zhaoParams)
+      });
+    },
+    add(zhaoBody) {
+      return zhaoRequest('/api/review/add', { method: 'POST', body: zhaoBody });
+    },
+    remove(zhaoId) {
+      return zhaoRequest(`/api/review/delete?id=${zhaoId}`, { method: 'DELETE' });
     }
   }
 };
@@ -385,6 +431,69 @@ function zhaoFormatCount(zhaoNumber) {
 /** 获取 URL 查询参数 */
 function zhaoQuery(zhaoName) {
   return new URLSearchParams(window.location.search).get(zhaoName) || '';
+}
+
+/** 日期格式化：只保留年月日 */
+function zhaoFormatDate(zhaoValue) {
+  return String(zhaoValue || '').slice(0, 10);
+}
+
+/** 平滑滚动到指定容器（用于翻页后回到列表顶部） */
+function zhaoSmoothTo(zhaoSelector) {
+  const zhaoNode = document.querySelector(zhaoSelector);
+  if (!zhaoNode) {
+    return;
+  }
+  window.scrollTo({ top: zhaoNode.getBoundingClientRect().top + window.scrollY - 88, behavior: 'smooth' });
+}
+
+/**
+ * 渲染分页按钮
+ * @param {string} zhaoHostSelector 分页容器选择器
+ * @param {{total:number,page:number,size:number}} zhaoData 分页数据
+ * @param {(zhaoPage:number)=>void} zhaoOnChange 翻页回调
+ */
+function zhaoRenderPagination(zhaoHostSelector, zhaoData, zhaoOnChange) {
+  const zhaoHost = typeof zhaoHostSelector === 'string' ? document.querySelector(zhaoHostSelector) : zhaoHostSelector;
+  if (!zhaoHost) {
+    return;
+  }
+  const zhaoTotal = Number(zhaoData.total) || 0;
+  const zhaoSize = Number(zhaoData.size) || 8;
+  const zhaoPage = Number(zhaoData.page) || 1;
+  const zhaoPages = Math.max(1, Math.ceil(zhaoTotal / zhaoSize));
+  if (zhaoPages <= 1) {
+    zhaoHost.innerHTML = '';
+    return;
+  }
+
+  const zhaoParts = [];
+  zhaoParts.push(`<button class="zhao_page_btn" type="button" data-page="${zhaoPage - 1}"${zhaoPage === 1 ? ' disabled' : ''}>上一页</button>`);
+  const zhaoNumbers = [...new Set([1, zhaoPages, zhaoPage - 2, zhaoPage - 1, zhaoPage, zhaoPage + 1, zhaoPage + 2])]
+    .filter((zhaoNumber) => zhaoNumber >= 1 && zhaoNumber <= zhaoPages)
+    .sort((a, b) => a - b);
+  let zhaoLast = 0;
+  zhaoNumbers.forEach((zhaoNumber) => {
+    if (zhaoLast && zhaoNumber - zhaoLast > 1) {
+      zhaoParts.push('<span class="zhao_page_gap">…</span>');
+    }
+    zhaoParts.push(`<button class="zhao_page_btn${zhaoNumber === zhaoPage ? ' is_active' : ''}" type="button" data-page="${zhaoNumber}">${zhaoNumber}</button>`);
+    zhaoLast = zhaoNumber;
+  });
+  zhaoParts.push(`<button class="zhao_page_btn" type="button" data-page="${zhaoPage + 1}"${zhaoPage === zhaoPages ? ' disabled' : ''}>下一页</button>`);
+  zhaoHost.innerHTML = zhaoParts.join('');
+
+  zhaoHost.querySelectorAll('[data-page]').forEach((zhaoBtn) => {
+    zhaoBtn.addEventListener('click', () => {
+      if (zhaoBtn.disabled) {
+        return;
+      }
+      const zhaoTarget = Number(zhaoBtn.dataset.page);
+      if (zhaoTarget !== zhaoPage) {
+        zhaoOnChange(zhaoTarget);
+      }
+    });
+  });
 }
 
 /** 轻提示 */
@@ -457,6 +566,9 @@ const ZHAO_ICON_SPRITE = `
   </symbol>
   <symbol id="zhao-icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
     <path d="M20 15.5a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"></path><path d="M8 9h8M8 13h5"></path>
+  </symbol>
+  <symbol id="zhao-icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h4L20 8l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path>
   </symbol>
 </svg>`;
 

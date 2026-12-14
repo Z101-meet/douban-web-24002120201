@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 图书详情：内容简介、读者短评与关联推荐（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>图书详情 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="book" data-type="book">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <div class="zhao_container">
+      <nav class="zhao_crumb" id="zhao_crumb">
+        <a href="index.html">首页</a><span>/</span><a href="book.html">图书</a><span>/</span><span class="is_current">详情</span>
+      </nav>
+
+      <section class="zhao_detail_card" id="zhao_detail">
+        <div class="zhao_detail_error">正在加载图书信息…</div>
+      </section>
+
+      <section class="zhao_panel">
+        <div class="zhao_panel_head">
+          <h2 class="zhao_panel_title">短评</h2>
+          <span class="zhao_panel_count" id="zhao_review_count"></span>
+          <button class="zhao_btn is_small" type="button" id="zhao_review_write">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-edit"></use></svg>写短评
+          </button>
+        </div>
+        <form class="zhao_review_form" id="zhao_review_form" hidden>
+          <div class="zhao_score_picker" id="zhao_score_picker" aria-label="选择评分">
+            <span data-score="1">★</span>
+            <span data-score="2">★</span>
+            <span data-score="3">★</span>
+            <span data-score="4">★</span>
+            <span data-score="5">★</span>
+            <small id="zhao_score_text">5 星</small>
+          </div>
+          <textarea class="zhao_form_textarea" id="zhao_review_content" maxlength="300" placeholder="写下你的短评（至少 5 个字）"></textarea>
+          <div class="zhao_review_form_actions">
+            <button class="zhao_btn is_small is_plain" type="button" id="zhao_review_cancel">取消</button>
+            <button class="zhao_btn is_small" type="submit" id="zhao_review_submit">发表短评</button>
+          </div>
+        </form>
+        <div id="zhao_review_list">
+          <div class="zhao_empty">正在加载短评…</div>
+        </div>
+        <div class="zhao_pagination" id="zhao_review_pagination"></div>
+      </section>
+
+      <section class="zhao_panel">
+        <div class="zhao_panel_head">
+          <h2 class="zhao_panel_title">相关推荐</h2>
+          <span class="zhao_panel_count">同作者或同出版社好书</span>
+        </div>
+        <div class="zhao_grid is_related" id="zhao_related"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_detail.js"></script>
+</body>
+</html>

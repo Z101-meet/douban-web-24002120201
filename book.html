@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 图书列表：按评分与热度浏览全部图书（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>图书 · 全部图书 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="book">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <section class="zhao_banner">
+      <div class="zhao_container zhao_banner_inner">
+        <nav class="zhao_breadcrumb">
+          <a href="index.html">首页</a><span>/</span><span>图书</span>
+        </nav>
+        <h1 class="zhao_banner_title">图书</h1>
+        <p class="zhao_banner_desc">从经典文学到科幻社科，按评分与关注度浏览书单，点击封面查看内容简介与读者短评。</p>
+        <div class="zhao_banner_meta">已收录 <b id="zhao_banner_count">--</b> 本图书</div>
+      </div>
+    </section>
+
+    <div class="zhao_container">
+      <section class="zhao_filter_panel" aria-label="图书筛选">
+        <div class="zhao_filter_row">
+          <span class="zhao_filter_label">排序</span>
+          <div class="zhao_filter_options" id="zhao_sort_filter">
+            <button class="zhao_filter_item is_active" type="button" data-sort="latest">最新收录</button>
+            <button class="zhao_filter_item" type="button" data-sort="rating">评分最高</button>
+            <button class="zhao_filter_item" type="button" data-sort="hot">关注最多</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="zhao_toolbar">
+        <span class="zhao_toolbar_count">共 <b id="zhao_total">0</b> 本图书</span>
+        <span class="zhao_toolbar_hint" id="zhao_filter_hint" hidden></span>
+      </div>
+
+      <div class="zhao_grid is_wide" id="zhao_list">
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+        <div class="zhao_skeleton" style="height: 236px;"></div>
+      </div>
+
+      <div class="zhao_pagination" id="zhao_pagination"></div>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_book.js"></script>
+</body>
+</html>
