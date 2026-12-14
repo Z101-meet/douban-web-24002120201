@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/book-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：图书前台接口 —— 列表、详情、搜索、推荐。
  *       路径：/api/books/list、/api/books/detail、/api/books/search、/api/books/hot
  */

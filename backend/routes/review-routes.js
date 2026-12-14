@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/review-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：短评接口 —— 某条目评论分页列表、评分分布统计、标记「有用」、发表评论（需登录）、删除本人评论。
  *       路径：/api/review/list、/api/review/stats、/api/review/useful、/api/review/add、/api/review/delete
  */

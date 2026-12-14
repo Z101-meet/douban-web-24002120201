@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/admin-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：后台管理接口（全部需登录，未登录返回 401）——
  *       1. 仪表盘统计 /api/admin/stat/overview（图表数据真实来自数据库）
  *       2. 电影管理 /api/admin/movies（列表 + 搜索 + 分页 + 新增 + 修改 + 删除）

@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/user-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：用户接口 —— 图形验证码、注册、登录、当前用户信息、资料修改。
  *       密码使用 scrypt 加盐哈希存储；登录返回 HMAC 签名 token 供前端保持登录态。
  *       路径：/api/user/captcha、/api/user/register、/api/user/login、/api/user/info

@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：utils/token.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：登录态 token 的签发与校验（HMAC-SHA256 签名 + 过期时间），
  *       前端存 localStorage，请求时通过 Authorization: Bearer <token> 携带。
  */

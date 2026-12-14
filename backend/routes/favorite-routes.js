@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/favorite-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：收藏接口（需登录）—— 我的收藏列表、收藏/取消收藏切换、收藏状态查询。
  *       路径：/api/favorite/list、/api/favorite/toggle、/api/favorite/check
  */

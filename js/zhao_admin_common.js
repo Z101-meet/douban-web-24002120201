@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_admin_common.js（后台管理公共脚本）
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：后台四个页面共用的逻辑。职责：
  *       1. zhaoAdminGuard() 登录态与管理员身份校验（未登录直接跳登录页并带回跳地址）
  *       2. zhaoAdminRenderLayout() 渲染侧边栏导航与顶栏用户区

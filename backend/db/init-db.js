@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：db/init-db.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：数据库初始化脚本。执行 node db/init-db.js 将重建全部表并写入测试数据。
  *       建表语句来自 db/schema.js，测试数据来自 db/seed-data.js。
  */

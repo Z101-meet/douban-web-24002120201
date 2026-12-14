@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_movie.js（电影列表页脚本）
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：电影列表页。职责：
  *       1. 读取 URL 参数（genre / sort / page）初始化筛选状态
  *       2. 分类筛选、排序切换、分页加载（统一走 zhaoApi.movies.list 接口）

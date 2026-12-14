@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：db/database.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：SQLite 数据库连接（使用 Node 内置 node:sqlite，无需编译第三方依赖）。
  *       数据库文件位于 backend/data/zhao_douban.db，该目录与 .db 文件不纳入 Git。
  */

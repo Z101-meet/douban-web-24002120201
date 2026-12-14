@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/movie-routes.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：电影前台接口 —— 列表（分页 + 分类筛选 + 排序）、详情（按 id）、搜索（关键词）。
  *       路径：/api/movies/list、/api/movies/detail、/api/movies/search
  */

@@ -2,6 +2,7 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：config.js
  * 创建时间：2026-12-14
+ * 大模型：DeepSeek-V4.1-Flash
  * 说明：读取 backend/.env 环境变量（无第三方依赖），提供统一配置出口。
  */
 const fs = require('fs');
