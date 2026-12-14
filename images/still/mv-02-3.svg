@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="霸王别姬 剧照3 窗边光影">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0b12"/>
+      <stop offset="0.58" stop-color="#3d1f2c"/>
+      <stop offset="1" stop-color="#d1495b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <path d="M-40 0 L34 0 L170 360 L56 360 Z" fill="#ffffff" fill-opacity="0.10"/><path d="M90 0 L164 0 L300 360 L186 360 Z" fill="#ffffff" fill-opacity="0.08"/><path d="M220 0 L294 0 L430 360 L316 360 Z" fill="#ffffff" fill-opacity="0.05"/><path d="M350 0 L424 0 L560 360 L446 360 Z" fill="#ffffff" fill-opacity="0.07"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#vignette)"/>
+  <rect x="86" y="42" width="188" height="276" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  <path d="M180 42 V318 M86 180 H274" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M420 250 Q470 214 520 250 T640 244 L640 360 L360 360 Z" fill="#05080f" fill-opacity="0.55"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="236.4" cy="207.7" r="0.61" fill="#ffffff" fill-opacity="0.07"/><circle cx="592.7" cy="174.4" r="0.51" fill="#ffffff" fill-opacity="0.05"/><circle cx="496.0" cy="348.5" r="1.08" fill="#ffffff" fill-opacity="0.05"/><circle cx="459.8" cy="285.6" r="0.42" fill="#ffffff" fill-opacity="0.07"/><circle cx="263.0" cy="287.8" r="1.00" fill="#ffffff" fill-opacity="0.07"/><circle cx="158.4" cy="164.2" r="1.10" fill="#ffffff" fill-opacity="0.07"/><circle cx="588.5" cy="30.1" r="1.28" fill="#ffffff" fill-opacity="0.05"/><circle cx="407.5" cy="268.0" r="0.59" fill="#ffffff" fill-opacity="0.07"/><circle cx="10.5" cy="286.5" r="1.21" fill="#ffffff" fill-opacity="0.03"/><circle cx="408.9" cy="41.4" r="0.64" fill="#ffffff" fill-opacity="0.04"/><circle cx="172.6" cy="354.8" r="1.12" fill="#ffffff" fill-opacity="0.06"/><circle cx="478.9" cy="235.5" r="1.03" fill="#ffffff" fill-opacity="0.08"/><circle cx="347.9" cy="199.3" r="1.43" fill="#ffffff" fill-opacity="0.07"/><circle cx="625.2" cy="68.2" r="1.11" fill="#ffffff" fill-opacity="0.04"/><circle cx="70.2" cy="251.2" r="1.30" fill="#ffffff" fill-opacity="0.04"/><circle cx="192.1" cy="23.9" r="1.07" fill="#ffffff" fill-opacity="0.07"/><circle cx="271.9" cy="8.3" r="1.31" fill="#ffffff" fill-opacity="0.05"/><circle cx="491.2" cy="213.6" r="0.55" fill="#ffffff" fill-opacity="0.04"/><circle cx="368.1" cy="115.1" r="1.41" fill="#ffffff" fill-opacity="0.04"/><circle cx="179.2" cy="55.1" r="1.35" fill="#ffffff" fill-opacity="0.05"/><circle cx="248.5" cy="2.6" r="0.61" fill="#ffffff" fill-opacity="0.03"/><circle cx="22.7" cy="353.0" r="0.97" fill="#ffffff" fill-opacity="0.05"/><circle cx="134.0" cy="88.6" r="0.86" fill="#ffffff" fill-opacity="0.04"/><circle cx="408.7" cy="218.3" r="1.13" fill="#ffffff" fill-opacity="0.04"/><circle cx="222.4" cy="257.6" r="0.49" fill="#ffffff" fill-opacity="0.03"/><circle cx="562.9" cy="348.7" r="0.57" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">霸王别姬 · 剧照 3</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">窗边光影</text>
+</svg>

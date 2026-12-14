@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="疯狂动物城 剧照4 人物同框">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a30"/>
+      <stop offset="0.58" stop-color="#2aa198"/>
+      <stop offset="1" stop-color="#061115"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="430" cy="120" r="150" fill="url(#glow)"/>
+  <rect x="0" y="292" width="640" height="68" fill="#061115" fill-opacity="0.9"/>
+  
+  <circle cx="250" cy="181" r="19.5" fill="#05080f" fill-opacity="0.88"/>
+  <path d="M224.5 292 Q233.5 214 250 208 Q266.5 214 275.5 292 Z" fill="#05080f" fill-opacity="0.88"/>
+  
+  <circle cx="320" cy="196" r="16.9" fill="#05080f" fill-opacity="0.82"/>
+  <path d="M297.9 292 Q305.7 224 320 219 Q334.3 224 342.1 292 Z" fill="#05080f" fill-opacity="0.82"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="508.6" cy="277.6" r="0.58" fill="#ffffff" fill-opacity="0.07"/><circle cx="629.2" cy="0.6" r="1.19" fill="#ffffff" fill-opacity="0.07"/><circle cx="573.3" cy="273.3" r="1.02" fill="#ffffff" fill-opacity="0.04"/><circle cx="261.9" cy="277.8" r="0.96" fill="#ffffff" fill-opacity="0.03"/><circle cx="516.8" cy="23.0" r="0.62" fill="#ffffff" fill-opacity="0.03"/><circle cx="216.0" cy="64.5" r="0.44" fill="#ffffff" fill-opacity="0.07"/><circle cx="276.0" cy="24.6" r="1.18" fill="#ffffff" fill-opacity="0.05"/><circle cx="380.8" cy="232.0" r="0.87" fill="#ffffff" fill-opacity="0.03"/><circle cx="617.2" cy="2.4" r="1.29" fill="#ffffff" fill-opacity="0.03"/><circle cx="337.5" cy="118.0" r="0.87" fill="#ffffff" fill-opacity="0.05"/><circle cx="7.7" cy="147.7" r="0.47" fill="#ffffff" fill-opacity="0.04"/><circle cx="283.6" cy="327.0" r="0.99" fill="#ffffff" fill-opacity="0.08"/><circle cx="233.0" cy="78.2" r="0.77" fill="#ffffff" fill-opacity="0.07"/><circle cx="464.2" cy="10.0" r="1.25" fill="#ffffff" fill-opacity="0.05"/><circle cx="281.9" cy="198.2" r="1.39" fill="#ffffff" fill-opacity="0.08"/><circle cx="389.3" cy="144.9" r="0.50" fill="#ffffff" fill-opacity="0.05"/><circle cx="257.0" cy="59.1" r="0.64" fill="#ffffff" fill-opacity="0.05"/><circle cx="398.6" cy="216.1" r="1.02" fill="#ffffff" fill-opacity="0.07"/><circle cx="593.0" cy="198.4" r="0.80" fill="#ffffff" fill-opacity="0.06"/><circle cx="452.8" cy="174.8" r="0.48" fill="#ffffff" fill-opacity="0.05"/><circle cx="420.6" cy="260.7" r="0.60" fill="#ffffff" fill-opacity="0.04"/><circle cx="630.7" cy="118.5" r="1.31" fill="#ffffff" fill-opacity="0.04"/><circle cx="198.2" cy="237.1" r="0.40" fill="#ffffff" fill-opacity="0.06"/><circle cx="134.4" cy="212.0" r="0.87" fill="#ffffff" fill-opacity="0.07"/><circle cx="289.2" cy="145.3" r="0.55" fill="#ffffff" fill-opacity="0.03"/><circle cx="559.9" cy="126.1" r="1.14" fill="#ffffff" fill-opacity="0.04"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">疯狂动物城 · 剧照 4</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">人物同框</text>
+</svg>

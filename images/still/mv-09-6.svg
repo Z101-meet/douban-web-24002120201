@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="星际穿越 剧照6 路上长镜">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18070d"/>
+      <stop offset="0.58" stop-color="#3a1220"/>
+      <stop offset="1" stop-color="#f0607a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="206" r="120" fill="url(#glow)"/>
+  <path d="M296 360 L318 214 H322 L344 360 Z" fill="#ffffff" fill-opacity="0.16"/>
+  <path d="M0 360 L290 214 H350 L640 360 Z" fill="#05080f" fill-opacity="0.62"/>
+  <rect x="0" y="0" width="640" height="214" fill="#f0607a" fill-opacity="0.28"/>
+  <path d="M286 221 H354" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/><path d="M252 238 H388" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><path d="M218 265 H422" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/><path d="M184 302 H456" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/><path d="M150 351 H490" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="120" cy="196" r="4" fill="#ffe9b0" fill-opacity="0.8"/>
+  <circle cx="520" cy="200" r="3" fill="#ffe9b0" fill-opacity="0.7"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="135.1" cy="98.7" r="0.90" fill="#ffffff" fill-opacity="0.03"/><circle cx="50.3" cy="359.5" r="0.51" fill="#ffffff" fill-opacity="0.07"/><circle cx="594.9" cy="223.2" r="1.33" fill="#ffffff" fill-opacity="0.06"/><circle cx="54.4" cy="232.1" r="1.08" fill="#ffffff" fill-opacity="0.08"/><circle cx="388.3" cy="75.1" r="0.96" fill="#ffffff" fill-opacity="0.04"/><circle cx="545.7" cy="107.8" r="1.16" fill="#ffffff" fill-opacity="0.08"/><circle cx="447.7" cy="232.3" r="1.46" fill="#ffffff" fill-opacity="0.04"/><circle cx="275.9" cy="97.5" r="1.49" fill="#ffffff" fill-opacity="0.05"/><circle cx="188.4" cy="259.0" r="0.58" fill="#ffffff" fill-opacity="0.05"/><circle cx="461.8" cy="339.1" r="0.58" fill="#ffffff" fill-opacity="0.05"/><circle cx="139.9" cy="306.5" r="0.64" fill="#ffffff" fill-opacity="0.05"/><circle cx="589.7" cy="196.9" r="1.42" fill="#ffffff" fill-opacity="0.07"/><circle cx="523.2" cy="72.5" r="1.38" fill="#ffffff" fill-opacity="0.05"/><circle cx="406.8" cy="222.2" r="1.34" fill="#ffffff" fill-opacity="0.06"/><circle cx="256.1" cy="161.5" r="1.13" fill="#ffffff" fill-opacity="0.06"/><circle cx="418.8" cy="32.7" r="1.27" fill="#ffffff" fill-opacity="0.07"/><circle cx="223.3" cy="84.5" r="1.01" fill="#ffffff" fill-opacity="0.07"/><circle cx="254.3" cy="32.7" r="0.43" fill="#ffffff" fill-opacity="0.06"/><circle cx="575.0" cy="99.4" r="1.00" fill="#ffffff" fill-opacity="0.05"/><circle cx="16.1" cy="133.6" r="0.41" fill="#ffffff" fill-opacity="0.06"/><circle cx="371.1" cy="50.6" r="1.15" fill="#ffffff" fill-opacity="0.06"/><circle cx="138.7" cy="152.9" r="1.31" fill="#ffffff" fill-opacity="0.06"/><circle cx="211.9" cy="249.3" r="1.35" fill="#ffffff" fill-opacity="0.07"/><circle cx="393.0" cy="95.2" r="0.73" fill="#ffffff" fill-opacity="0.03"/><circle cx="176.5" cy="73.0" r="0.71" fill="#ffffff" fill-opacity="0.05"/><circle cx="597.3" cy="311.6" r="1.27" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">星际穿越 · 剧照 6</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">路上长镜</text>
+</svg>

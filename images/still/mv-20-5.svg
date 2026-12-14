@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="熔炉 剧照5 角色特写">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c7cfa"/>
+      <stop offset="0.58" stop-color="#101018"/>
+      <stop offset="1" stop-color="#2a2a35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="150" r="180" fill="url(#glow)"/>
+  <ellipse cx="320" cy="168" rx="66" ry="82" fill="#0a0f18" fill-opacity="0.82"/>
+  <path d="M188 360 Q224 236 320 232 Q416 236 452 360 Z" fill="#0a0f18" fill-opacity="0.88"/>
+  <rect x="0" y="0" width="640" height="360" fill="#101018" fill-opacity="0.12"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="139.1" cy="233.2" r="0.76" fill="#ffffff" fill-opacity="0.07"/><circle cx="319.6" cy="234.4" r="0.57" fill="#ffffff" fill-opacity="0.04"/><circle cx="355.2" cy="176.3" r="1.44" fill="#ffffff" fill-opacity="0.05"/><circle cx="190.7" cy="134.4" r="1.25" fill="#ffffff" fill-opacity="0.08"/><circle cx="529.2" cy="331.2" r="1.49" fill="#ffffff" fill-opacity="0.07"/><circle cx="201.4" cy="255.3" r="0.92" fill="#ffffff" fill-opacity="0.05"/><circle cx="360.8" cy="182.4" r="0.97" fill="#ffffff" fill-opacity="0.08"/><circle cx="146.2" cy="54.6" r="0.78" fill="#ffffff" fill-opacity="0.03"/><circle cx="450.5" cy="41.0" r="0.86" fill="#ffffff" fill-opacity="0.06"/><circle cx="436.1" cy="256.9" r="0.64" fill="#ffffff" fill-opacity="0.05"/><circle cx="237.3" cy="4.7" r="1.38" fill="#ffffff" fill-opacity="0.07"/><circle cx="249.2" cy="133.3" r="0.87" fill="#ffffff" fill-opacity="0.07"/><circle cx="203.2" cy="238.2" r="1.01" fill="#ffffff" fill-opacity="0.04"/><circle cx="589.1" cy="61.5" r="0.72" fill="#ffffff" fill-opacity="0.06"/><circle cx="24.3" cy="52.3" r="0.60" fill="#ffffff" fill-opacity="0.06"/><circle cx="88.9" cy="6.1" r="0.60" fill="#ffffff" fill-opacity="0.06"/><circle cx="348.4" cy="105.0" r="0.62" fill="#ffffff" fill-opacity="0.04"/><circle cx="202.3" cy="38.0" r="0.78" fill="#ffffff" fill-opacity="0.06"/><circle cx="519.7" cy="160.6" r="1.25" fill="#ffffff" fill-opacity="0.07"/><circle cx="581.7" cy="15.1" r="0.73" fill="#ffffff" fill-opacity="0.04"/><circle cx="569.9" cy="330.4" r="1.04" fill="#ffffff" fill-opacity="0.07"/><circle cx="2.4" cy="221.9" r="1.50" fill="#ffffff" fill-opacity="0.08"/><circle cx="435.8" cy="31.9" r="0.68" fill="#ffffff" fill-opacity="0.04"/><circle cx="273.9" cy="89.4" r="1.01" fill="#ffffff" fill-opacity="0.05"/><circle cx="243.7" cy="69.8" r="0.97" fill="#ffffff" fill-opacity="0.03"/><circle cx="337.2" cy="35.4" r="1.19" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">熔炉 · 剧照 5</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">角色特写</text>
+</svg>

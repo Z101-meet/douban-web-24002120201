@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="盗梦空间 剧照6 路上长镜">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101018"/>
+      <stop offset="0.58" stop-color="#2a2a35"/>
+      <stop offset="1" stop-color="#5c7cfa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="206" r="120" fill="url(#glow)"/>
+  <path d="M296 360 L318 214 H322 L344 360 Z" fill="#ffffff" fill-opacity="0.16"/>
+  <path d="M0 360 L290 214 H350 L640 360 Z" fill="#05080f" fill-opacity="0.62"/>
+  <rect x="0" y="0" width="640" height="214" fill="#5c7cfa" fill-opacity="0.28"/>
+  <path d="M286 221 H354" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/><path d="M252 238 H388" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><path d="M218 265 H422" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/><path d="M184 302 H456" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/><path d="M150 351 H490" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="120" cy="196" r="4" fill="#ffe9b0" fill-opacity="0.8"/>
+  <circle cx="520" cy="200" r="3" fill="#ffe9b0" fill-opacity="0.7"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="160.9" cy="165.3" r="0.91" fill="#ffffff" fill-opacity="0.04"/><circle cx="55.6" cy="196.8" r="1.44" fill="#ffffff" fill-opacity="0.04"/><circle cx="97.8" cy="26.9" r="1.41" fill="#ffffff" fill-opacity="0.07"/><circle cx="611.5" cy="344.3" r="1.07" fill="#ffffff" fill-opacity="0.03"/><circle cx="403.5" cy="104.7" r="1.09" fill="#ffffff" fill-opacity="0.05"/><circle cx="106.0" cy="90.3" r="1.01" fill="#ffffff" fill-opacity="0.06"/><circle cx="185.1" cy="230.0" r="0.57" fill="#ffffff" fill-opacity="0.04"/><circle cx="16.6" cy="39.3" r="0.70" fill="#ffffff" fill-opacity="0.04"/><circle cx="588.2" cy="20.4" r="0.81" fill="#ffffff" fill-opacity="0.03"/><circle cx="588.3" cy="62.3" r="1.26" fill="#ffffff" fill-opacity="0.04"/><circle cx="601.5" cy="240.5" r="1.01" fill="#ffffff" fill-opacity="0.03"/><circle cx="51.1" cy="57.2" r="0.45" fill="#ffffff" fill-opacity="0.05"/><circle cx="327.7" cy="81.4" r="0.56" fill="#ffffff" fill-opacity="0.03"/><circle cx="24.9" cy="228.4" r="0.54" fill="#ffffff" fill-opacity="0.08"/><circle cx="201.5" cy="80.7" r="0.67" fill="#ffffff" fill-opacity="0.06"/><circle cx="470.2" cy="167.0" r="1.41" fill="#ffffff" fill-opacity="0.03"/><circle cx="633.6" cy="243.0" r="1.13" fill="#ffffff" fill-opacity="0.04"/><circle cx="185.9" cy="330.8" r="1.08" fill="#ffffff" fill-opacity="0.04"/><circle cx="162.3" cy="199.4" r="1.24" fill="#ffffff" fill-opacity="0.03"/><circle cx="294.0" cy="164.3" r="1.32" fill="#ffffff" fill-opacity="0.07"/><circle cx="431.1" cy="327.6" r="1.33" fill="#ffffff" fill-opacity="0.07"/><circle cx="470.7" cy="58.4" r="0.79" fill="#ffffff" fill-opacity="0.07"/><circle cx="73.0" cy="232.2" r="0.73" fill="#ffffff" fill-opacity="0.04"/><circle cx="83.6" cy="311.1" r="1.05" fill="#ffffff" fill-opacity="0.04"/><circle cx="542.0" cy="344.1" r="0.78" fill="#ffffff" fill-opacity="0.06"/><circle cx="397.2" cy="326.7" r="1.19" fill="#ffffff" fill-opacity="0.03"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">盗梦空间 · 剧照 6</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">路上长镜</text>
+</svg>

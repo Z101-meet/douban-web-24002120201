@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="忠犬八公的故事 剧照3 窗边光影">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120a18"/>
+      <stop offset="0.58" stop-color="#2c1a3a"/>
+      <stop offset="1" stop-color="#b388eb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <path d="M-40 0 L34 0 L170 360 L56 360 Z" fill="#ffffff" fill-opacity="0.09"/><path d="M90 0 L164 0 L300 360 L186 360 Z" fill="#ffffff" fill-opacity="0.10"/><path d="M220 0 L294 0 L430 360 L316 360 Z" fill="#ffffff" fill-opacity="0.09"/><path d="M350 0 L424 0 L560 360 L446 360 Z" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#vignette)"/>
+  <rect x="86" y="42" width="188" height="276" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  <path d="M180 42 V318 M86 180 H274" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M420 250 Q470 214 520 250 T640 244 L640 360 L360 360 Z" fill="#05080f" fill-opacity="0.55"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="190.6" cy="164.3" r="1.00" fill="#ffffff" fill-opacity="0.06"/><circle cx="564.0" cy="56.2" r="0.99" fill="#ffffff" fill-opacity="0.06"/><circle cx="310.6" cy="84.4" r="1.38" fill="#ffffff" fill-opacity="0.08"/><circle cx="133.6" cy="111.1" r="1.47" fill="#ffffff" fill-opacity="0.07"/><circle cx="143.5" cy="345.2" r="1.12" fill="#ffffff" fill-opacity="0.03"/><circle cx="214.0" cy="342.3" r="0.64" fill="#ffffff" fill-opacity="0.06"/><circle cx="123.9" cy="44.6" r="1.40" fill="#ffffff" fill-opacity="0.07"/><circle cx="126.0" cy="340.9" r="0.59" fill="#ffffff" fill-opacity="0.07"/><circle cx="22.7" cy="266.9" r="0.95" fill="#ffffff" fill-opacity="0.06"/><circle cx="588.3" cy="204.7" r="0.44" fill="#ffffff" fill-opacity="0.04"/><circle cx="298.1" cy="283.3" r="1.25" fill="#ffffff" fill-opacity="0.06"/><circle cx="163.2" cy="98.1" r="0.86" fill="#ffffff" fill-opacity="0.07"/><circle cx="33.5" cy="111.5" r="0.42" fill="#ffffff" fill-opacity="0.06"/><circle cx="446.4" cy="52.3" r="0.52" fill="#ffffff" fill-opacity="0.08"/><circle cx="422.1" cy="76.0" r="1.10" fill="#ffffff" fill-opacity="0.08"/><circle cx="166.1" cy="5.0" r="0.97" fill="#ffffff" fill-opacity="0.06"/><circle cx="357.8" cy="248.0" r="1.33" fill="#ffffff" fill-opacity="0.06"/><circle cx="586.3" cy="80.6" r="1.29" fill="#ffffff" fill-opacity="0.06"/><circle cx="132.7" cy="125.1" r="0.62" fill="#ffffff" fill-opacity="0.04"/><circle cx="458.7" cy="30.3" r="1.13" fill="#ffffff" fill-opacity="0.05"/><circle cx="442.4" cy="351.8" r="1.08" fill="#ffffff" fill-opacity="0.05"/><circle cx="360.1" cy="351.9" r="1.20" fill="#ffffff" fill-opacity="0.07"/><circle cx="536.0" cy="359.3" r="0.65" fill="#ffffff" fill-opacity="0.06"/><circle cx="416.9" cy="49.8" r="1.19" fill="#ffffff" fill-opacity="0.04"/><circle cx="634.9" cy="205.4" r="1.26" fill="#ffffff" fill-opacity="0.04"/><circle cx="376.2" cy="35.0" r="0.61" fill="#ffffff" fill-opacity="0.04"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">忠犬八公的故事 · 剧照 3</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">窗边光影</text>
+</svg>

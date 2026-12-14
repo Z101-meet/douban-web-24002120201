@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="阿甘正传 剧照6 路上长镜">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061115"/>
+      <stop offset="0.58" stop-color="#0f2a30"/>
+      <stop offset="1" stop-color="#2aa198"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="206" r="120" fill="url(#glow)"/>
+  <path d="M296 360 L318 214 H322 L344 360 Z" fill="#ffffff" fill-opacity="0.16"/>
+  <path d="M0 360 L290 214 H350 L640 360 Z" fill="#05080f" fill-opacity="0.62"/>
+  <rect x="0" y="0" width="640" height="214" fill="#2aa198" fill-opacity="0.28"/>
+  <path d="M286 221 H354" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/><path d="M252 238 H388" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><path d="M218 265 H422" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/><path d="M184 302 H456" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/><path d="M150 351 H490" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="120" cy="196" r="4" fill="#ffe9b0" fill-opacity="0.8"/>
+  <circle cx="520" cy="200" r="3" fill="#ffe9b0" fill-opacity="0.7"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="551.9" cy="31.6" r="0.57" fill="#ffffff" fill-opacity="0.05"/><circle cx="598.7" cy="215.4" r="0.91" fill="#ffffff" fill-opacity="0.06"/><circle cx="627.1" cy="64.3" r="0.90" fill="#ffffff" fill-opacity="0.07"/><circle cx="36.6" cy="347.3" r="0.66" fill="#ffffff" fill-opacity="0.06"/><circle cx="336.3" cy="339.9" r="1.47" fill="#ffffff" fill-opacity="0.06"/><circle cx="167.1" cy="304.4" r="0.92" fill="#ffffff" fill-opacity="0.06"/><circle cx="350.9" cy="249.7" r="0.83" fill="#ffffff" fill-opacity="0.05"/><circle cx="405.6" cy="11.2" r="0.52" fill="#ffffff" fill-opacity="0.07"/><circle cx="607.8" cy="291.2" r="0.77" fill="#ffffff" fill-opacity="0.06"/><circle cx="1.5" cy="338.7" r="0.71" fill="#ffffff" fill-opacity="0.04"/><circle cx="593.5" cy="189.1" r="1.00" fill="#ffffff" fill-opacity="0.07"/><circle cx="456.0" cy="264.7" r="1.20" fill="#ffffff" fill-opacity="0.04"/><circle cx="55.1" cy="134.4" r="1.04" fill="#ffffff" fill-opacity="0.03"/><circle cx="46.6" cy="33.7" r="1.44" fill="#ffffff" fill-opacity="0.04"/><circle cx="138.2" cy="104.8" r="0.73" fill="#ffffff" fill-opacity="0.05"/><circle cx="298.3" cy="236.7" r="1.45" fill="#ffffff" fill-opacity="0.07"/><circle cx="471.5" cy="144.9" r="1.47" fill="#ffffff" fill-opacity="0.08"/><circle cx="81.1" cy="51.6" r="1.19" fill="#ffffff" fill-opacity="0.06"/><circle cx="517.7" cy="165.7" r="0.48" fill="#ffffff" fill-opacity="0.05"/><circle cx="374.9" cy="42.8" r="0.73" fill="#ffffff" fill-opacity="0.06"/><circle cx="71.5" cy="345.1" r="1.13" fill="#ffffff" fill-opacity="0.05"/><circle cx="500.2" cy="161.4" r="1.05" fill="#ffffff" fill-opacity="0.04"/><circle cx="183.6" cy="327.4" r="1.05" fill="#ffffff" fill-opacity="0.06"/><circle cx="535.9" cy="145.2" r="1.27" fill="#ffffff" fill-opacity="0.07"/><circle cx="32.3" cy="103.8" r="0.60" fill="#ffffff" fill-opacity="0.08"/><circle cx="324.0" cy="158.6" r="0.95" fill="#ffffff" fill-opacity="0.07"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">阿甘正传 · 剧照 6</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">路上长镜</text>
+</svg>

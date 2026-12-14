@@ -106,6 +106,7 @@ function zhaoRenderDetail(zhaoData) {
   zhaoInitFavorite();
   zhaoLoadRatingStats();
   zhaoInitMark();
+  zhaoRenderStills();
 }
 
 /** 更新面包屑导航 */
@@ -414,6 +415,164 @@ function zhaoBindReviewForm() {
   });
 
   zhaoResetScore();
+}
+
+/* ============================================================
+   剧照与预告片（仅电影详情页，图书页无此区域）
+   ============================================================ */
+const ZHAO_STILL_COUNT = 6;
+const zhaoStillState = { list: [], index: 0 };
+let zhaoModalBound = false;
+
+/** 剧照文件路径：images/still/mv-序号-第几张.svg（本地 SVG 素材） */
+function zhaoStillSrc(zhaoIndex) {
+  return `images/still/mv-${String(zhaoDetailState.id).padStart(2, '0')}-${zhaoIndex}.svg`;
+}
+
+function zhaoRenderStills() {
+  const zhaoPanel = document.getElementById('zhao_still_panel');
+  const zhaoGrid = document.getElementById('zhao_still_grid');
+  if (!zhaoPanel || !zhaoGrid) {
+    return;
+  }
+  const zhaoTitle = zhaoDetailState.detail ? zhaoDetailState.detail.title : '';
+  zhaoStillState.list = Array.from({ length: ZHAO_STILL_COUNT }, (zhaoUnused, zhaoIdx) => ({
+    index: zhaoIdx + 1,
+    src: zhaoStillSrc(zhaoIdx + 1)
+  }));
+
+  zhaoGrid.innerHTML = zhaoStillState.list
+    .map((zhaoItem) => `
+      <button class="zhao_still_item" type="button" data-still="${zhaoItem.index}" aria-label="查看第 ${zhaoItem.index} 张剧照">
+        <img src="${zhaoItem.src}" alt="${zhaoEscape(zhaoTitle)}剧照 ${zhaoItem.index}" loading="lazy">
+        <span class="zhao_still_tag">${zhaoItem.index}</span>
+      </button>`)
+    .join('');
+
+  // 新增的电影没有对应剧照素材时，自动移除空位；全部加载失败则隐藏整块
+  zhaoGrid.querySelectorAll('.zhao_still_item img').forEach((zhaoImg) => {
+    zhaoImg.addEventListener('error', () => {
+      const zhaoBtn = zhaoImg.closest('.zhao_still_item');
+      if (zhaoBtn) {
+        zhaoBtn.remove();
+      }
+      if (!zhaoGrid.querySelector('.zhao_still_item')) {
+        zhaoPanel.hidden = true;
+      }
+    });
+  });
+
+  zhaoGrid.addEventListener('click', (zhaoEvent) => {
+    const zhaoBtn = zhaoEvent.target.closest('[data-still]');
+    if (zhaoBtn) {
+      zhaoOpenLightbox(Number(zhaoBtn.dataset.still));
+    }
+  });
+
+  const zhaoTrailerBtn = document.getElementById('zhao_trailer_btn');
+  if (zhaoTrailerBtn) {
+    zhaoTrailerBtn.addEventListener('click', zhaoOpenTrailer);
+  }
+}
+
+/** 灯箱 / 预告片弹窗：整个详情页只创建一次，内部切换两种模式 */
+function zhaoEnsureModal() {
+  let zhaoBox = document.getElementById('zhao_lightbox');
+  if (zhaoBox) {
+    return zhaoBox;
+  }
+  zhaoBox = document.createElement('div');
+  zhaoBox.id = 'zhao_lightbox';
+  zhaoBox.className = 'zhao_lightbox';
+  zhaoBox.hidden = true;
+  zhaoBox.innerHTML = `
+    <button class="zhao_lb_close" type="button" id="zhao_lb_close" aria-label="关闭">×</button>
+    <button class="zhao_lb_nav is_prev" type="button" id="zhao_lb_prev" aria-label="上一张">‹</button>
+    <figure class="zhao_lb_figure" id="zhao_lb_figure">
+      <img class="zhao_lb_img" id="zhao_lb_img" src="" alt="">
+      <figcaption class="zhao_lb_caption" id="zhao_lb_caption"></figcaption>
+    </figure>
+    <button class="zhao_lb_nav is_next" type="button" id="zhao_lb_next" aria-label="下一张">›</button>
+    <div class="zhao_trailer_box" id="zhao_trailer_box" hidden>
+      <div class="zhao_trailer_frame">
+        <span class="zhao_trailer_play">${zhaoIcon('play')}</span>
+        <span class="zhao_trailer_tag">预告片占位</span>
+      </div>
+      <p class="zhao_trailer_text" id="zhao_trailer_text"></p>
+    </div>`;
+  document.body.appendChild(zhaoBox);
+
+  if (!zhaoModalBound) {
+    zhaoModalBound = true;
+    document.getElementById('zhao_lb_close').addEventListener('click', () => zhaoShowLightbox(false));
+    document.getElementById('zhao_lb_prev').addEventListener('click', () => zhaoStepLightbox(-1));
+    document.getElementById('zhao_lb_next').addEventListener('click', () => zhaoStepLightbox(1));
+    zhaoBox.addEventListener('click', (zhaoEvent) => {
+      if (zhaoEvent.target === zhaoBox) {
+        zhaoShowLightbox(false);
+      }
+    });
+    document.addEventListener('keydown', (zhaoEvent) => {
+      if (zhaoBox.hidden) {
+        return;
+      }
+      if (zhaoEvent.key === 'Escape') {
+        zhaoShowLightbox(false);
+        return;
+      }
+      if (zhaoBox.classList.contains('is_trailer')) {
+        return;
+      }
+      if (zhaoEvent.key === 'ArrowLeft') {
+        zhaoStepLightbox(-1);
+      }
+      if (zhaoEvent.key === 'ArrowRight') {
+        zhaoStepLightbox(1);
+      }
+    });
+  }
+  return zhaoBox;
+}
+
+function zhaoShowLightbox(zhaoShow) {
+  const zhaoBox = zhaoEnsureModal();
+  zhaoBox.hidden = !zhaoShow;
+  document.body.classList.toggle('zhao_no_scroll', zhaoShow);
+}
+
+function zhaoOpenLightbox(zhaoIndex) {
+  const zhaoBox = zhaoEnsureModal();
+  const zhaoCount = zhaoStillState.list.length || ZHAO_STILL_COUNT;
+  zhaoBox.classList.remove('is_trailer');
+  document.getElementById('zhao_lb_figure').hidden = false;
+  document.getElementById('zhao_trailer_box').hidden = true;
+
+  zhaoStillState.index = Math.min(Math.max(zhaoIndex, 1), zhaoCount);
+  const zhaoTitle = zhaoDetailState.detail ? zhaoDetailState.detail.title : '';
+  const zhaoImg = document.getElementById('zhao_lb_img');
+  zhaoImg.src = zhaoStillSrc(zhaoStillState.index);
+  zhaoImg.alt = `${zhaoTitle}剧照 ${zhaoStillState.index}`;
+  document.getElementById('zhao_lb_caption').textContent = `${zhaoTitle} · 剧照 ${zhaoStillState.index} / ${zhaoCount}`;
+  zhaoShowLightbox(true);
+}
+
+/** 上一张 / 下一张，循环切换 */
+function zhaoStepLightbox(zhaoStep) {
+  const zhaoCount = zhaoStillState.list.length || ZHAO_STILL_COUNT;
+  const zhaoNext = ((zhaoStillState.index - 1 + zhaoStep + zhaoCount) % zhaoCount) + 1;
+  zhaoOpenLightbox(zhaoNext);
+}
+
+/** 预告片占位弹窗：项目未附带视频素材，这里只演示入口与版式 */
+function zhaoOpenTrailer() {
+  const zhaoBox = zhaoEnsureModal();
+  zhaoBox.classList.add('is_trailer');
+  document.getElementById('zhao_lb_figure').hidden = true;
+  document.getElementById('zhao_trailer_box').hidden = false;
+  const zhaoDetail = zhaoDetailState.detail;
+  document.getElementById('zhao_trailer_text').textContent =
+    `${zhaoDetail ? `《${zhaoDetail.title}》` : ''}预告片占位：本项目的图片与图标全部为本地 SVG 素材，未附带官方视频文件，此处用于演示豆瓣详情页「预告片」入口的交互与版式。`;
+  zhaoShowLightbox(true);
 }
 
 /* ============================================================

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="无间道 剧照5 角色特写">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c1440e"/>
+      <stop offset="0.58" stop-color="#170d06"/>
+      <stop offset="1" stop-color="#322114"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="320" cy="150" r="180" fill="url(#glow)"/>
+  <ellipse cx="320" cy="168" rx="70" ry="90" fill="#0a0f18" fill-opacity="0.82"/>
+  <path d="M188 360 Q224 236 320 232 Q416 236 452 360 Z" fill="#0a0f18" fill-opacity="0.88"/>
+  <rect x="0" y="0" width="640" height="360" fill="#170d06" fill-opacity="0.12"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="143.9" cy="237.8" r="0.60" fill="#ffffff" fill-opacity="0.07"/><circle cx="53.1" cy="95.2" r="0.69" fill="#ffffff" fill-opacity="0.04"/><circle cx="307.4" cy="355.6" r="0.77" fill="#ffffff" fill-opacity="0.04"/><circle cx="258.7" cy="1.2" r="1.49" fill="#ffffff" fill-opacity="0.08"/><circle cx="373.4" cy="40.9" r="1.48" fill="#ffffff" fill-opacity="0.05"/><circle cx="27.1" cy="350.2" r="0.57" fill="#ffffff" fill-opacity="0.04"/><circle cx="207.6" cy="351.4" r="1.47" fill="#ffffff" fill-opacity="0.05"/><circle cx="243.2" cy="293.3" r="1.25" fill="#ffffff" fill-opacity="0.07"/><circle cx="78.7" cy="251.4" r="1.06" fill="#ffffff" fill-opacity="0.05"/><circle cx="417.2" cy="88.2" r="1.30" fill="#ffffff" fill-opacity="0.03"/><circle cx="89.4" cy="12.3" r="0.73" fill="#ffffff" fill-opacity="0.06"/><circle cx="248.8" cy="299.4" r="0.77" fill="#ffffff" fill-opacity="0.04"/><circle cx="34.2" cy="171.6" r="0.59" fill="#ffffff" fill-opacity="0.05"/><circle cx="338.5" cy="158.0" r="0.66" fill="#ffffff" fill-opacity="0.08"/><circle cx="324.1" cy="13.9" r="0.45" fill="#ffffff" fill-opacity="0.07"/><circle cx="125.3" cy="121.7" r="1.19" fill="#ffffff" fill-opacity="0.04"/><circle cx="137.2" cy="250.3" r="0.68" fill="#ffffff" fill-opacity="0.03"/><circle cx="91.2" cy="355.2" r="0.81" fill="#ffffff" fill-opacity="0.05"/><circle cx="477.1" cy="178.5" r="0.52" fill="#ffffff" fill-opacity="0.08"/><circle cx="552.3" cy="169.3" r="0.41" fill="#ffffff" fill-opacity="0.07"/><circle cx="616.9" cy="123.1" r="0.41" fill="#ffffff" fill-opacity="0.03"/><circle cx="236.4" cy="222.0" r="0.43" fill="#ffffff" fill-opacity="0.06"/><circle cx="90.3" cy="155.0" r="0.58" fill="#ffffff" fill-opacity="0.08"/><circle cx="407.7" cy="277.6" r="1.06" fill="#ffffff" fill-opacity="0.03"/><circle cx="469.7" cy="132.1" r="0.54" fill="#ffffff" fill-opacity="0.05"/><circle cx="457.9" cy="87.4" r="0.84" fill="#ffffff" fill-opacity="0.03"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">无间道 · 剧照 5</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">角色特写</text>
+</svg>

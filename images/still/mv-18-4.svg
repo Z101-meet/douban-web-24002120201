@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="教父 剧照4 人物同框">
+  <defs>
+    <linearGradient id="sky" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12313a"/>
+      <stop offset="0.58" stop-color="#3fa9f5"/>
+      <stop offset="1" stop-color="#07161b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="378" cy="120" r="150" fill="url(#glow)"/>
+  <rect x="0" y="292" width="640" height="68" fill="#07161b" fill-opacity="0.9"/>
+  
+  <circle cx="250" cy="181" r="19.5" fill="#05080f" fill-opacity="0.88"/>
+  <path d="M224.5 292 Q233.5 214 250 208 Q266.5 214 275.5 292 Z" fill="#05080f" fill-opacity="0.88"/>
+  
+  <circle cx="320" cy="196" r="16.9" fill="#05080f" fill-opacity="0.82"/>
+  <path d="M297.9 292 Q305.7 224 320 219 Q334.3 224 342.1 292 Z" fill="#05080f" fill-opacity="0.82"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="588.5" cy="245.4" r="0.78" fill="#ffffff" fill-opacity="0.04"/><circle cx="551.7" cy="337.7" r="0.53" fill="#ffffff" fill-opacity="0.06"/><circle cx="607.1" cy="304.0" r="0.91" fill="#ffffff" fill-opacity="0.07"/><circle cx="557.1" cy="260.0" r="1.37" fill="#ffffff" fill-opacity="0.06"/><circle cx="536.1" cy="227.8" r="0.95" fill="#ffffff" fill-opacity="0.04"/><circle cx="299.2" cy="336.4" r="0.74" fill="#ffffff" fill-opacity="0.07"/><circle cx="217.6" cy="181.3" r="0.45" fill="#ffffff" fill-opacity="0.04"/><circle cx="141.3" cy="224.6" r="1.20" fill="#ffffff" fill-opacity="0.07"/><circle cx="607.5" cy="195.4" r="1.39" fill="#ffffff" fill-opacity="0.05"/><circle cx="636.6" cy="249.2" r="0.96" fill="#ffffff" fill-opacity="0.05"/><circle cx="433.9" cy="208.1" r="0.92" fill="#ffffff" fill-opacity="0.04"/><circle cx="38.9" cy="121.1" r="1.38" fill="#ffffff" fill-opacity="0.05"/><circle cx="320.8" cy="343.7" r="1.43" fill="#ffffff" fill-opacity="0.05"/><circle cx="560.5" cy="58.2" r="0.85" fill="#ffffff" fill-opacity="0.03"/><circle cx="299.9" cy="353.4" r="1.46" fill="#ffffff" fill-opacity="0.04"/><circle cx="336.8" cy="345.0" r="1.49" fill="#ffffff" fill-opacity="0.05"/><circle cx="307.9" cy="15.0" r="0.61" fill="#ffffff" fill-opacity="0.08"/><circle cx="537.1" cy="52.5" r="1.25" fill="#ffffff" fill-opacity="0.07"/><circle cx="471.4" cy="132.9" r="0.78" fill="#ffffff" fill-opacity="0.05"/><circle cx="102.7" cy="318.5" r="0.94" fill="#ffffff" fill-opacity="0.06"/><circle cx="537.4" cy="178.2" r="1.48" fill="#ffffff" fill-opacity="0.06"/><circle cx="511.1" cy="307.5" r="1.13" fill="#ffffff" fill-opacity="0.07"/><circle cx="371.6" cy="128.6" r="1.48" fill="#ffffff" fill-opacity="0.06"/><circle cx="87.2" cy="250.5" r="0.70" fill="#ffffff" fill-opacity="0.05"/><circle cx="242.7" cy="28.7" r="1.06" fill="#ffffff" fill-opacity="0.05"/><circle cx="261.2" cy="45.4" r="0.75" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">教父 · 剧照 4</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">人物同框</text>
+</svg>

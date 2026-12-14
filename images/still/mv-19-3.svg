@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="触不可及 剧照3 窗边光影">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b120a"/>
+      <stop offset="0.58" stop-color="#1f2a1c"/>
+      <stop offset="1" stop-color="#7cb342"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <path d="M-40 0 L34 0 L170 360 L56 360 Z" fill="#ffffff" fill-opacity="0.08"/><path d="M90 0 L164 0 L300 360 L186 360 Z" fill="#ffffff" fill-opacity="0.09"/><path d="M220 0 L294 0 L430 360 L316 360 Z" fill="#ffffff" fill-opacity="0.08"/><path d="M350 0 L424 0 L560 360 L446 360 Z" fill="#ffffff" fill-opacity="0.07"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#vignette)"/>
+  <rect x="86" y="42" width="188" height="276" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  <path d="M180 42 V318 M86 180 H274" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M420 250 Q470 214 520 250 T640 244 L640 360 L360 360 Z" fill="#05080f" fill-opacity="0.55"/>
+  <rect width="640" height="360" fill="url(#vignette)"/>
+  <circle cx="309.9" cy="283.8" r="1.37" fill="#ffffff" fill-opacity="0.06"/><circle cx="558.2" cy="140.9" r="0.83" fill="#ffffff" fill-opacity="0.04"/><circle cx="219.2" cy="183.2" r="0.80" fill="#ffffff" fill-opacity="0.04"/><circle cx="185.7" cy="219.5" r="0.66" fill="#ffffff" fill-opacity="0.04"/><circle cx="260.2" cy="5.5" r="0.96" fill="#ffffff" fill-opacity="0.04"/><circle cx="576.9" cy="283.3" r="0.76" fill="#ffffff" fill-opacity="0.05"/><circle cx="251.1" cy="101.9" r="1.13" fill="#ffffff" fill-opacity="0.07"/><circle cx="294.0" cy="136.7" r="0.69" fill="#ffffff" fill-opacity="0.04"/><circle cx="555.4" cy="130.1" r="0.55" fill="#ffffff" fill-opacity="0.06"/><circle cx="292.8" cy="170.9" r="1.32" fill="#ffffff" fill-opacity="0.08"/><circle cx="446.3" cy="54.6" r="0.74" fill="#ffffff" fill-opacity="0.04"/><circle cx="581.4" cy="323.5" r="0.92" fill="#ffffff" fill-opacity="0.06"/><circle cx="97.5" cy="306.6" r="0.86" fill="#ffffff" fill-opacity="0.05"/><circle cx="503.8" cy="359.2" r="0.75" fill="#ffffff" fill-opacity="0.06"/><circle cx="441.3" cy="23.7" r="1.48" fill="#ffffff" fill-opacity="0.08"/><circle cx="91.8" cy="28.9" r="0.47" fill="#ffffff" fill-opacity="0.08"/><circle cx="253.2" cy="210.4" r="1.45" fill="#ffffff" fill-opacity="0.05"/><circle cx="562.1" cy="190.5" r="0.79" fill="#ffffff" fill-opacity="0.05"/><circle cx="62.4" cy="297.9" r="0.90" fill="#ffffff" fill-opacity="0.03"/><circle cx="121.1" cy="208.3" r="1.38" fill="#ffffff" fill-opacity="0.07"/><circle cx="90.2" cy="343.9" r="0.66" fill="#ffffff" fill-opacity="0.06"/><circle cx="435.9" cy="273.6" r="0.68" fill="#ffffff" fill-opacity="0.05"/><circle cx="534.1" cy="232.9" r="1.27" fill="#ffffff" fill-opacity="0.07"/><circle cx="92.4" cy="4.1" r="0.74" fill="#ffffff" fill-opacity="0.04"/><circle cx="359.1" cy="196.0" r="0.55" fill="#ffffff" fill-opacity="0.07"/><circle cx="639.1" cy="164.2" r="0.75" fill="#ffffff" fill-opacity="0.03"/>
+  <text x="26" y="332" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.72">触不可及 · 剧照 3</text>
+  <text x="614" y="332" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#ffffff" fill-opacity="0.45">窗边光影</text>
+</svg>
