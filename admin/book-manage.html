@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 后台图书管理：图书列表、搜索、分页与增删改（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>图书管理 · 后台管理 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="../css/zhaoguoqing.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="zhao_admin_body" data-page="book" data-title="图书管理" data-sub="维护图书资料：支持书名 / 作者搜索、分页浏览与新增 / 编辑 / 删除">
+  <div class="zhao_admin">
+    <aside class="zhao_admin_side" id="zhao_admin_side"></aside>
+
+    <div class="zhao_admin_main">
+      <header class="zhao_admin_topbar" id="zhao_admin_topbar"></header>
+
+      <main class="zhao_admin_content">
+        <section class="zhao_admin_card" aria-label="图书列表">
+          <div class="zhao_admin_toolbar">
+            <div class="zhao_admin_search">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-search"></use></svg>
+              <input type="search" id="zhao_book_kw" placeholder="按书名或作者搜索" autocomplete="off">
+            </div>
+            <button class="zhao_admin_btn" type="button" id="zhao_book_search">搜索</button>
+            <button class="zhao_admin_mini" type="button" id="zhao_book_reset">重置</button>
+            <span class="zhao_admin_toolbar_gap"></span>
+            <button class="zhao_admin_btn" type="button" id="zhao_book_add">+ 新增图书</button>
+          </div>
+
+          <div class="zhao_admin_table_wrap">
+            <table class="zhao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>封面</th>
+                  <th>书名</th>
+                  <th>作者</th>
+                  <th>出版社</th>
+                  <th>出版日期</th>
+                  <th>价格</th>
+                  <th>评分</th>
+                  <th>评价数</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhao_book_tbody">
+                <tr class="zhao_admin_loading_row"><td colspan="10">正在加载图书数据…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="zhao_admin_table_foot">
+            <span id="zhao_book_summary">正在加载…</span>
+            <div class="zhao_pagination" id="zhao_book_pagination"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑图书弹窗 -->
+  <div class="zhao_admin_modal" id="zhao_book_modal">
+    <div class="zhao_admin_modal_mask" data-close="1"></div>
+    <div class="zhao_admin_modal_panel">
+      <div class="zhao_admin_modal_head">
+        <h2 id="zhao_book_modal_title">新增图书</h2>
+        <button class="zhao_admin_close" type="button" data-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="zhao_admin_modal_body">
+        <form class="zhao_admin_form_grid" id="zhao_book_form" autocomplete="off">
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_title">书名 *</label>
+            <input class="zhao_form_input" id="zhao_book_title" type="text" placeholder="如：活着">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_author">作者</label>
+            <input class="zhao_form_input" id="zhao_book_author" type="text" placeholder="如：余华">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_publisher">出版社</label>
+            <input class="zhao_form_input" id="zhao_book_publisher" type="text" placeholder="如：作家出版社">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_date">出版日期</label>
+            <input class="zhao_form_input" id="zhao_book_date" type="text" placeholder="如：2012-08-01">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_isbn">ISBN</label>
+            <input class="zhao_form_input" id="zhao_book_isbn" type="text" placeholder="如：9787506365437">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_price">价格（元）</label>
+            <input class="zhao_form_input" id="zhao_book_price" type="number" min="0" step="0.01" placeholder="如：28.00">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_rating">评分（0-10）</label>
+            <input class="zhao_form_input" id="zhao_book_rating" type="number" min="0" max="10" step="0.1" placeholder="如：9.4">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_book_count">评价人数</label>
+            <input class="zhao_form_input" id="zhao_book_count" type="number" min="0" placeholder="如：680000">
+          </div>
+          <div class="zhao_form_item is_full">
+            <label class="zhao_form_label" for="zhao_book_cover">封面路径</label>
+            <input class="zhao_form_input" id="zhao_book_cover" type="text" placeholder="如：images/book/book-01.svg">
+          </div>
+          <div class="zhao_form_item is_full">
+            <label class="zhao_form_label" for="zhao_book_summary">内容简介</label>
+            <textarea class="zhao_form_textarea" id="zhao_book_summary" placeholder="简要描述图书内容"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="zhao_admin_modal_foot">
+        <button class="zhao_admin_btn is_plain" type="button" data-close="1">取消</button>
+        <button class="zhao_admin_btn" type="button" id="zhao_book_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/zhao_common.js"></script>
+  <script src="../js/zhao_admin_common.js"></script>
+  <script src="../js/zhao_admin_book.js"></script>
+</body>
+</html>

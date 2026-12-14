@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 后台电影管理：电影列表、搜索、分页与增删改（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>电影管理 · 后台管理 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="../css/zhaoguoqing.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="zhao_admin_body" data-page="movie" data-title="电影管理" data-sub="维护电影资料：支持关键字搜索、分页浏览与新增 / 编辑 / 删除">
+  <div class="zhao_admin">
+    <aside class="zhao_admin_side" id="zhao_admin_side"></aside>
+
+    <div class="zhao_admin_main">
+      <header class="zhao_admin_topbar" id="zhao_admin_topbar"></header>
+
+      <main class="zhao_admin_content">
+        <section class="zhao_admin_card" aria-label="电影列表">
+          <div class="zhao_admin_toolbar">
+            <div class="zhao_admin_search">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-search"></use></svg>
+              <input type="search" id="zhao_movie_kw" placeholder="按电影名称或导演搜索" autocomplete="off">
+            </div>
+            <button class="zhao_admin_btn" type="button" id="zhao_movie_search">搜索</button>
+            <button class="zhao_admin_mini" type="button" id="zhao_movie_reset">重置</button>
+            <span class="zhao_admin_toolbar_gap"></span>
+            <button class="zhao_admin_btn" type="button" id="zhao_movie_add">+ 新增电影</button>
+          </div>
+
+          <div class="zhao_admin_table_wrap">
+            <table class="zhao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>封面</th>
+                  <th>电影名称</th>
+                  <th>导演</th>
+                  <th>年份</th>
+                  <th>类型</th>
+                  <th>评分</th>
+                  <th>评价数</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhao_movie_tbody">
+                <tr class="zhao_admin_loading_row"><td colspan="9">正在加载电影数据…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="zhao_admin_table_foot">
+            <span id="zhao_movie_summary">正在加载…</span>
+            <div class="zhao_pagination" id="zhao_movie_pagination"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑电影弹窗 -->
+  <div class="zhao_admin_modal" id="zhao_movie_modal">
+    <div class="zhao_admin_modal_mask" data-close="1"></div>
+    <div class="zhao_admin_modal_panel">
+      <div class="zhao_admin_modal_head">
+        <h2 id="zhao_movie_modal_title">新增电影</h2>
+        <button class="zhao_admin_close" type="button" data-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="zhao_admin_modal_body">
+        <form class="zhao_admin_form_grid" id="zhao_movie_form" autocomplete="off">
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_title">电影名称 *</label>
+            <input class="zhao_form_input" id="zhao_movie_title" type="text" placeholder="如：肖申克的救赎">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_original">外文原名</label>
+            <input class="zhao_form_input" id="zhao_movie_original" type="text" placeholder="如：The Shawshank Redemption">
+          </div>
+          <div class="zhao_form_item is_full">
+            <label class="zhao_form_label" for="zhao_movie_cover">封面路径</label>
+            <input class="zhao_form_input" id="zhao_movie_cover" type="text" placeholder="如：images/movie/movie-01.svg">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_director">导演</label>
+            <input class="zhao_form_input" id="zhao_movie_director" type="text" placeholder="如：弗兰克·德拉邦特">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_actors">主演</label>
+            <input class="zhao_form_input" id="zhao_movie_actors" type="text" placeholder="多个演员用 / 分隔">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_year">上映年份</label>
+            <input class="zhao_form_input" id="zhao_movie_year" type="number" min="1900" max="2100" placeholder="如：1994">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_region">制片地区</label>
+            <input class="zhao_form_input" id="zhao_movie_region" type="text" placeholder="如：美国">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_genres">类型</label>
+            <input class="zhao_form_input" id="zhao_movie_genres" type="text" placeholder="多个类型用 / 分隔，如：剧情/犯罪">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_duration">片长（分钟）</label>
+            <input class="zhao_form_input" id="zhao_movie_duration" type="number" min="1" max="600" placeholder="如：142">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_rating">评分（0-10）</label>
+            <input class="zhao_form_input" id="zhao_movie_rating" type="number" min="0" max="10" step="0.1" placeholder="如：9.7">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_movie_count">评价人数</label>
+            <input class="zhao_form_input" id="zhao_movie_count" type="number" min="0" placeholder="如：2800000">
+          </div>
+          <div class="zhao_form_item is_full">
+            <label class="zhao_form_label" for="zhao_movie_summary">剧情简介</label>
+            <textarea class="zhao_form_textarea" id="zhao_movie_summary" placeholder="简要描述剧情"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="zhao_admin_modal_foot">
+        <button class="zhao_admin_btn is_plain" type="button" data-close="1">取消</button>
+        <button class="zhao_admin_btn" type="button" id="zhao_movie_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/zhao_common.js"></script>
+  <script src="../js/zhao_admin_common.js"></script>
+  <script src="../js/zhao_admin_movie.js"></script>
+</body>
+</html>

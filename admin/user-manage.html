@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 后台用户管理：账号搜索、分页、角色与状态维护（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>用户管理 · 后台管理 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="../css/zhaoguoqing.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="zhao_admin_body" data-page="user" data-title="用户管理" data-sub="维护注册账号：支持用户名 / 昵称 / 邮箱搜索，角色与状态调整">
+  <div class="zhao_admin">
+    <aside class="zhao_admin_side" id="zhao_admin_side"></aside>
+
+    <div class="zhao_admin_main">
+      <header class="zhao_admin_topbar" id="zhao_admin_topbar"></header>
+
+      <main class="zhao_admin_content">
+        <section class="zhao_admin_card" aria-label="用户列表">
+          <div class="zhao_admin_toolbar">
+            <div class="zhao_admin_search">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-search"></use></svg>
+              <input type="search" id="zhao_user_kw" placeholder="按用户名 / 昵称 / 邮箱搜索" autocomplete="off">
+            </div>
+            <button class="zhao_admin_btn" type="button" id="zhao_user_search">搜索</button>
+            <button class="zhao_admin_mini" type="button" id="zhao_user_reset">重置</button>
+            <span class="zhao_admin_toolbar_gap"></span>
+            <button class="zhao_admin_btn" type="button" id="zhao_user_add">+ 新增用户</button>
+          </div>
+
+          <div class="zhao_admin_table_wrap">
+            <table class="zhao_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>头像</th>
+                  <th>用户名</th>
+                  <th>昵称</th>
+                  <th>邮箱</th>
+                  <th>手机号</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhao_user_tbody">
+                <tr class="zhao_admin_loading_row"><td colspan="10">正在加载用户数据…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="zhao_admin_table_foot">
+            <span id="zhao_user_summary">正在加载…</span>
+            <div class="zhao_pagination" id="zhao_user_pagination"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑用户弹窗 -->
+  <div class="zhao_admin_modal" id="zhao_user_modal">
+    <div class="zhao_admin_modal_mask" data-close="1"></div>
+    <div class="zhao_admin_modal_panel">
+      <div class="zhao_admin_modal_head">
+        <h2 id="zhao_user_modal_title">新增用户</h2>
+        <button class="zhao_admin_close" type="button" data-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="zhao_admin_modal_body">
+        <form class="zhao_admin_form_grid" id="zhao_user_form" autocomplete="off">
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_username">用户名 *</label>
+            <input class="zhao_form_input" id="zhao_user_username" type="text" placeholder="字母开头，4-16 位">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_password">密码</label>
+            <input class="zhao_form_input" id="zhao_user_password" type="password" placeholder="新增必填，编辑留空则不修改">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_nickname">昵称</label>
+            <input class="zhao_form_input" id="zhao_user_nickname" type="text" placeholder="留空则与用户名一致">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_email">邮箱</label>
+            <input class="zhao_form_input" id="zhao_user_email" type="email" placeholder="如：user@example.com">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_phone">手机号</label>
+            <input class="zhao_form_input" id="zhao_user_phone" type="text" placeholder="11 位手机号">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_role">角色</label>
+            <select class="zhao_form_select" id="zhao_user_role">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_user_status">状态</label>
+            <select class="zhao_form_select" id="zhao_user_status">
+              <option value="1">正常</option>
+              <option value="0">禁用</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="zhao_admin_modal_foot">
+        <button class="zhao_admin_btn is_plain" type="button" data-close="1">取消</button>
+        <button class="zhao_admin_btn" type="button" id="zhao_user_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/zhao_common.js"></script>
+  <script src="../js/zhao_admin_common.js"></script>
+  <script src="../js/zhao_admin_user.js"></script>
+</body>
+</html>

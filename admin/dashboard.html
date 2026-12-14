@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 后台数据仪表盘：电影、图书、用户与互动统计（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>数据仪表盘 · 后台管理 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="../css/zhaoguoqing.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="zhao_admin_body" data-page="dashboard" data-title="数据仪表盘" data-sub="统计电影、图书、用户与互动数据，图表数据全部来自数据库真实统计">
+  <div class="zhao_admin">
+    <aside class="zhao_admin_side" id="zhao_admin_side"></aside>
+
+    <div class="zhao_admin_main">
+      <header class="zhao_admin_topbar" id="zhao_admin_topbar"></header>
+
+      <main class="zhao_admin_content">
+        <div class="zhao_admin_section_head">
+          <div>
+            <h2>核心数据统计</h2>
+            <p>接口：GET /api/admin/stat/overview</p>
+          </div>
+          <button class="zhao_admin_mini" type="button" id="zhao_dashboard_refresh">刷新数据</button>
+        </div>
+
+        <section class="zhao_admin_stats" aria-label="核心统计">
+          <article class="zhao_stat_card">
+            <div class="zhao_stat_head">
+              <span class="zhao_stat_label">电影总数</span>
+              <span class="zhao_stat_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-film"></use></svg></span>
+            </div>
+            <div class="zhao_stat_value" id="zhao_stat_movie">--</div>
+            <div class="zhao_stat_foot">zhao_movies 表记录数</div>
+          </article>
+          <article class="zhao_stat_card is_blue">
+            <div class="zhao_stat_head">
+              <span class="zhao_stat_label">图书总数</span>
+              <span class="zhao_stat_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-book"></use></svg></span>
+            </div>
+            <div class="zhao_stat_value" id="zhao_stat_book">--</div>
+            <div class="zhao_stat_foot">zhao_books 表记录数</div>
+          </article>
+          <article class="zhao_stat_card is_orange">
+            <div class="zhao_stat_head">
+              <span class="zhao_stat_label">注册用户</span>
+              <span class="zhao_stat_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-user"></use></svg></span>
+            </div>
+            <div class="zhao_stat_value" id="zhao_stat_user">--</div>
+            <div class="zhao_stat_foot">含管理员账号</div>
+          </article>
+          <article class="zhao_stat_card is_purple">
+            <div class="zhao_stat_head">
+              <span class="zhao_stat_label">短评总数</span>
+              <span class="zhao_stat_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-message"></use></svg></span>
+            </div>
+            <div class="zhao_stat_value" id="zhao_stat_review">--</div>
+            <div class="zhao_stat_foot">zhao_reviews 表记录数</div>
+          </article>
+          <article class="zhao_stat_card is_red">
+            <div class="zhao_stat_head">
+              <span class="zhao_stat_label">收藏总数</span>
+              <span class="zhao_stat_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-heart"></use></svg></span>
+            </div>
+            <div class="zhao_stat_value" id="zhao_stat_favorite">--</div>
+            <div class="zhao_stat_foot">zhao_favorites 表记录数</div>
+          </article>
+        </section>
+
+        <section class="zhao_admin_charts" aria-label="图表统计">
+          <div class="zhao_admin_card">
+            <div class="zhao_admin_card_head">
+              <h2>近 7 天新增电影 / 图书</h2>
+              <span>按 created_at 日期分组统计</span>
+            </div>
+            <div class="zhao_admin_chart" id="zhao_chart_recent"></div>
+          </div>
+          <div class="zhao_admin_card">
+            <div class="zhao_admin_card_head">
+              <h2>电影类型分布</h2>
+              <span>Top 8 类型</span>
+            </div>
+            <div class="zhao_admin_chart" id="zhao_chart_genre"></div>
+          </div>
+        </section>
+
+        <section class="zhao_admin_charts" aria-label="评分与快捷入口">
+          <div class="zhao_admin_card">
+            <div class="zhao_admin_card_head">
+              <h2>电影评分区间分布</h2>
+              <span>按收录电影评分统计</span>
+            </div>
+            <div class="zhao_admin_chart is_small" id="zhao_chart_rating"></div>
+          </div>
+          <div class="zhao_admin_card">
+            <div class="zhao_admin_card_head">
+              <h2>快捷管理入口</h2>
+              <span>进入对应实体的增删改查</span>
+            </div>
+            <div class="zhao_admin_quick">
+              <a class="zhao_admin_quick_item" href="movie-manage.html">
+                <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-film"></use></svg>
+                <b>电影管理</b>
+                <span>新增 / 编辑 / 删除电影</span>
+              </a>
+              <a class="zhao_admin_quick_item" href="book-manage.html">
+                <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-book"></use></svg>
+                <b>图书管理</b>
+                <span>新增 / 编辑 / 删除图书</span>
+              </a>
+              <a class="zhao_admin_quick_item" href="user-manage.html">
+                <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-user"></use></svg>
+                <b>用户管理</b>
+                <span>账号、角色与状态维护</span>
+              </a>
+            </div>
+            <p class="zhao_admin_tips">
+              图表使用本地 ECharts 渲染（lib/echarts.min.js，不走 CDN），数据来自后台统计接口；
+              未登录访问 <b>/api/admin/*</b> 会返回 401，由前端统一跳转登录页。
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../lib/echarts.min.js"></script>
+  <script src="../js/zhao_common.js"></script>
+  <script src="../js/zhao_admin_common.js"></script>
+  <script src="../js/zhao_admin_dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1008 @@
+/*
+ * 姓名：赵国庆  学号：24002120201
+ * 文件：css/admin.css（后台管理样式表）
+ * 创建时间：2026-12-14
+ * 说明：后台管理端专用样式，配合 css/zhaoguoqing.css 使用。
+ *       包含深色侧边栏、顶栏、统计卡片、ECharts 图表卡、数据表格、
+ *       状态徽章、弹窗表单与响应式布局；全部类名以 zhao_ 前缀命名。
+ */
+
+/* ============================================================
+   1. 后台整体布局
+   ============================================================ */
+.zhao_admin_body {
+  background: #f2f5f3;
+}
+
+.zhao_admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.zhao_admin_side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 236px;
+  width: 236px;
+  height: 100vh;
+  background: linear-gradient(180deg, #142c1c 0%, #0b1a11 100%);
+  color: #c8d6cc;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.zhao_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.zhao_admin_brand_mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #3cb85a 0%, #1b5e26 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(47, 158, 68, 0.4);
+  flex-shrink: 0;
+}
+
+.zhao_admin_brand_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.zhao_admin_brand_text b {
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.zhao_admin_brand_text span {
+  color: #7d9686;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.zhao_admin_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 12px;
+}
+
+.zhao_admin_nav_label {
+  padding: 8px 12px 4px;
+  color: #6b8577;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.zhao_admin_nav_link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #c0d0c5;
+  font-size: 14px;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_nav_link .zhao_icon {
+  width: 17px;
+  height: 17px;
+  opacity: 0.9;
+}
+
+.zhao_admin_nav_link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.zhao_admin_nav_link.is_active {
+  background: linear-gradient(90deg, rgba(47, 158, 68, 0.95) 0%, rgba(47, 158, 68, 0.5) 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.zhao_admin_nav_link.is_active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 3px;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: #86e6a2;
+  transform: translateY(-50%);
+}
+
+.zhao_admin_side_foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.zhao_admin_side_link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: #93a99b;
+  font-size: 13px;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_side_link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.zhao_admin_side_link .zhao_icon {
+  width: 15px;
+  height: 15px;
+}
+
+button.zhao_admin_side_link {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+}
+
+.zhao_admin_main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================================
+   2. 顶栏
+   ============================================================ */
+.zhao_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5ebe6;
+}
+
+.zhao_admin_heading h1 {
+  color: var(--zhao_ink);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.zhao_admin_heading p {
+  color: #8a9a8f;
+  font-size: 12px;
+}
+
+.zhao_admin_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.zhao_admin_user img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #dceade;
+  object-fit: cover;
+}
+
+.zhao_admin_user_info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.zhao_admin_user_info b {
+  color: var(--zhao_ink);
+  font-size: 13px;
+}
+
+.zhao_admin_user_info span {
+  color: #90a095;
+  font-size: 11px;
+}
+
+.zhao_admin_logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 8px;
+  background: #fff;
+  color: #5d6f63;
+  font-size: 12px;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_logout:hover {
+  border-color: var(--zhao_red);
+  color: var(--zhao_red);
+  background: #fdf4f4;
+}
+
+.zhao_admin_logout .zhao_icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============================================================
+   3. 内容区与区块标题
+   ============================================================ */
+.zhao_admin_content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px 48px;
+}
+
+.zhao_admin_section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.zhao_admin_section_head h2 {
+  color: var(--zhao_ink);
+  font-size: 16px;
+}
+
+.zhao_admin_section_head p {
+  color: #93a397;
+  font-size: 12px;
+}
+
+/* ============================================================
+   4. 统计卡片
+   ============================================================ */
+.zhao_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zhao_stat_card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20, 45, 28, 0.06);
+  transition: var(--zhao_transition);
+  animation: zhaoAdminRise 0.5s ease both;
+}
+
+.zhao_stat_card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(20, 45, 28, 0.13);
+}
+
+.zhao_stat_card::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  top: -26px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 158, 68, 0.16) 0%, rgba(47, 158, 68, 0) 70%);
+}
+
+.zhao_stat_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zhao_stat_label {
+  color: #7f9186;
+  font-size: 12px;
+}
+
+.zhao_stat_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--zhao_green_light);
+  color: var(--zhao_green_dark);
+  flex-shrink: 0;
+}
+
+.zhao_stat_icon .zhao_icon {
+  width: 18px;
+  height: 18px;
+}
+
+.zhao_stat_value {
+  margin-top: 12px;
+  color: #16241b;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zhao_stat_foot {
+  margin-top: 2px;
+  color: #a3b1a7;
+  font-size: 11px;
+}
+
+.zhao_stat_card.is_blue .zhao_stat_icon {
+  background: #e7f2ff;
+  color: #1c7ed6;
+}
+
+.zhao_stat_card.is_blue::after {
+  background: radial-gradient(circle, rgba(28, 126, 214, 0.16) 0%, rgba(28, 126, 214, 0) 70%);
+}
+
+.zhao_stat_card.is_orange .zhao_stat_icon {
+  background: #fff3e2;
+  color: #e8890c;
+}
+
+.zhao_stat_card.is_orange::after {
+  background: radial-gradient(circle, rgba(232, 137, 12, 0.18) 0%, rgba(232, 137, 12, 0) 70%);
+}
+
+.zhao_stat_card.is_purple .zhao_stat_icon {
+  background: #f1ecff;
+  color: #7048e8;
+}
+
+.zhao_stat_card.is_purple::after {
+  background: radial-gradient(circle, rgba(112, 72, 232, 0.16) 0%, rgba(112, 72, 232, 0) 70%);
+}
+
+.zhao_stat_card.is_red .zhao_stat_icon {
+  background: #ffecec;
+  color: #e64545;
+}
+
+.zhao_stat_card.is_red::after {
+  background: radial-gradient(circle, rgba(230, 69, 69, 0.16) 0%, rgba(230, 69, 69, 0) 70%);
+}
+
+/* ============================================================
+   5. 图表卡片
+   ============================================================ */
+.zhao_admin_charts {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+.zhao_admin_card {
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20, 45, 28, 0.06);
+  animation: zhaoAdminRise 0.55s ease both;
+}
+
+.zhao_admin_card_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.zhao_admin_card_head h2 {
+  color: var(--zhao_ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.zhao_admin_card_head span {
+  color: #9aab9f;
+  font-size: 11px;
+}
+
+.zhao_admin_chart {
+  width: 100%;
+  height: 300px;
+}
+
+.zhao_admin_chart.is_small {
+  height: 262px;
+}
+
+/* 快捷入口 */
+.zhao_admin_quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.zhao_admin_quick_item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 14px;
+  border: 1px solid #e8efe9;
+  border-radius: 12px;
+  background: #fafdfa;
+  color: #405548;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_quick_item:hover {
+  border-color: var(--zhao_green);
+  background: #f1faf3;
+  color: var(--zhao_green_dark);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(47, 158, 68, 0.14);
+}
+
+.zhao_admin_quick_item .zhao_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.zhao_admin_quick_item b {
+  font-size: 13px;
+}
+
+.zhao_admin_quick_item span {
+  color: #93a397;
+  font-size: 11px;
+}
+
+.zhao_admin_tips {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--zhao_green);
+  border-radius: 0 8px 8px 0;
+  background: #f6fbf7;
+  color: #6d8073;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   6. 表格与工具栏
+   ============================================================ */
+.zhao_admin_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.zhao_admin_toolbar_gap {
+  flex: 1;
+}
+
+.zhao_admin_search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 300px;
+  padding: 0 14px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 999px;
+  background: #fafcfb;
+  color: #9aab9f;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_search:focus-within {
+  border-color: var(--zhao_green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 158, 68, 0.12);
+  color: var(--zhao_green_dark);
+}
+
+.zhao_admin_search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--zhao_text);
+  font-size: 13px;
+}
+
+.zhao_admin_search input::placeholder {
+  color: #a8b6ac;
+}
+
+.zhao_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.zhao_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.zhao_admin_table th {
+  padding: 11px 14px;
+  background: #f4f8f5;
+  color: #6d8073;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.zhao_admin_table th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.zhao_admin_table th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.zhao_admin_table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f4f1;
+  color: #4a5c50;
+  vertical-align: middle;
+}
+
+.zhao_admin_table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.zhao_admin_table tbody tr:hover {
+  background: #f8fcf9;
+}
+
+.zhao_admin_cover {
+  width: 42px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #eef2ef;
+  box-shadow: 0 2px 8px rgba(20, 40, 25, 0.16);
+}
+
+.zhao_admin_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eef2ef;
+}
+
+.zhao_admin_name {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  color: #1f2f24;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.zhao_admin_sub {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  color: #98a89d;
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.zhao_admin_badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef2ef;
+  color: #5d6f63;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.zhao_admin_badge.is_admin {
+  background: #fff2df;
+  color: #b8690a;
+}
+
+.zhao_admin_badge.is_on {
+  background: #e5f7ea;
+  color: #237a33;
+}
+
+.zhao_admin_badge.is_off {
+  background: #fdeaea;
+  color: #c92a2a;
+}
+
+.zhao_admin_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.zhao_admin_mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 7px;
+  background: #fff;
+  color: #5d6f63;
+  font-size: 12px;
+  line-height: 1.6;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_mini:hover {
+  border-color: var(--zhao_green);
+  background: #f2faf4;
+  color: var(--zhao_green_dark);
+}
+
+.zhao_admin_mini.is_danger:hover {
+  border-color: var(--zhao_red);
+  background: #fdf4f4;
+  color: var(--zhao_red);
+}
+
+.zhao_admin_mini[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.zhao_admin_table_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: #8b9b90;
+  font-size: 12px;
+}
+
+.zhao_admin_table_foot .zhao_pagination {
+  margin-top: 0;
+  justify-content: flex-end;
+}
+
+.zhao_admin_loading_row td {
+  padding: 40px 0;
+  color: #9aab9f;
+  text-align: center;
+}
+
+/* ============================================================
+   7. 弹窗与表单
+   ============================================================ */
+.zhao_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_modal.is_open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.zhao_admin_modal_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 24, 15, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+.zhao_admin_modal_panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 720px;
+  max-width: 100%;
+  max-height: calc(100vh - 64px);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(8, 22, 13, 0.32);
+  transform: translateY(20px) scale(0.97);
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_modal.is_open .zhao_admin_modal_panel {
+  transform: translateY(0) scale(1);
+}
+
+.zhao_admin_modal.is_confirm .zhao_admin_modal_panel {
+  width: 420px;
+}
+
+.zhao_admin_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eef3ef;
+}
+
+.zhao_admin_modal_head h2 {
+  color: var(--zhao_ink);
+  font-size: 16px;
+}
+
+.zhao_admin_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #93a397;
+  font-size: 18px;
+  line-height: 1;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_close:hover {
+  background: #f2f6f3;
+  color: var(--zhao_ink);
+  transform: rotate(90deg);
+}
+
+.zhao_admin_modal_body {
+  padding: 20px 22px 4px;
+  overflow-y: auto;
+}
+
+.zhao_admin_modal_body .zhao_form_item:last-child {
+  margin-bottom: 16px;
+}
+
+.zhao_admin_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid #eef3ef;
+}
+
+.zhao_admin_confirm_text {
+  padding-bottom: 8px;
+  color: #4a5c50;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.zhao_admin_form_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.zhao_admin_form_grid .is_full {
+  grid-column: 1 / -1;
+}
+
+.zhao_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--zhao_green);
+  color: #fff;
+  font-size: 13px;
+  transition: var(--zhao_transition);
+}
+
+.zhao_admin_btn:hover {
+  background: var(--zhao_green_dark);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(47, 158, 68, 0.26);
+}
+
+.zhao_admin_btn.is_plain {
+  border: 1px solid var(--zhao_line);
+  background: #fff;
+  color: #5d6f63;
+}
+
+.zhao_admin_btn.is_plain:hover {
+  border-color: #c9d5cd;
+  background: #f7faf8;
+  color: #405548;
+  box-shadow: none;
+}
+
+.zhao_admin_btn.is_danger {
+  background: var(--zhao_red);
+}
+
+.zhao_admin_btn.is_danger:hover {
+  background: #c92a2a;
+  box-shadow: 0 8px 18px rgba(230, 69, 69, 0.28);
+}
+
+.zhao_admin_btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 弹窗打开时锁定页面滚动 */
+body.is_modal_open {
+  overflow: hidden;
+}
+
+/* ============================================================
+   8. 进场动画与滚动条
+   ============================================================ */
+@keyframes zhaoAdminRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zhaoAdminSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zhao_admin_side::-webkit-scrollbar {
+  width: 6px;
+}
+
+.zhao_admin_side::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  border: 0;
+}
+
+/* ============================================================
+   9. 响应式适配
+   ============================================================ */
+@media (max-width: 1280px) {
+  .zhao_admin_stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .zhao_admin_charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .zhao_admin_side {
+    flex-basis: 74px;
+    width: 74px;
+  }
+
+  .zhao_admin_brand {
+    justify-content: center;
+    padding: 20px 8px;
+  }
+
+  .zhao_admin_brand_text,
+  .zhao_admin_nav_label,
+  .zhao_admin_nav_link span,
+  .zhao_admin_side_link span {
+    display: none;
+  }
+
+  .zhao_admin_nav_link,
+  .zhao_admin_side_link {
+    justify-content: center;
+    padding: 12px 8px;
+  }
+
+  .zhao_admin_nav_link.is_active::before {
+    left: -12px;
+  }
+
+  .zhao_admin_content {
+    padding: 20px 18px 40px;
+  }
+
+  .zhao_admin_topbar {
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .zhao_admin_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zhao_admin_quick {
+    grid-template-columns: 1fr;
+  }
+
+  .zhao_admin_user_info,
+  .zhao_admin_logout span {
+    display: none;
+  }
+
+  .zhao_admin_search {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .zhao_admin_form_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zhao_admin_modal {
+    padding: 12px;
+  }
+
+  .zhao_admin_heading p {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .zhao_admin_stats {
+    grid-template-columns: 1fr;
+  }
+
+  .zhao_stat_value {
+    font-size: 24px;
+  }
+}
