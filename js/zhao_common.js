@@ -57,15 +57,25 @@ function zhaoLogout() {
   }, 500);
 }
 
+/**
+ * 生成登录页地址（带站内回跳参数）
+ * 说明：回跳地址取完整路径（去掉开头的 /），这样 admin/ 子目录页面登录后
+ *       仍能回到 admin/xxx.html，而不是丢失目录层级。
+ */
+function zhaoLoginUrl() {
+  const zhaoRedirect = encodeURIComponent(`${window.location.pathname.replace(/^\//, '')}${window.location.search}`);
+  const zhaoPrefix = /\/admin\//.test(window.location.pathname) ? '../' : '';
+  return `${zhaoPrefix}login.html?redirect=${zhaoRedirect}`;
+}
+
 /** 需要登录的操作：未登录时跳转登录页并带上回跳地址 */
 function zhaoRequireLogin() {
   if (zhaoIsLogin()) {
     return true;
   }
-  const zhaoBack = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
   zhaoToast('请先登录后再操作', 'error');
   setTimeout(() => {
-    window.location.href = `login.html?redirect=${zhaoBack}`;
+    window.location.href = zhaoLoginUrl();
   }, 600);
   return false;
 }
@@ -121,10 +131,9 @@ async function zhaoRequest(zhaoPath, zhaoOptions = {}) {
     if (zhaoResponse.status === 401 || zhaoPayload.code === 401) {
       zhaoClearAuth();
       if (!silent401 && !/login\.html|register\.html/.test(window.location.pathname)) {
-        const zhaoBack = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
         zhaoToast('登录已失效，请重新登录', 'error');
         setTimeout(() => {
-          window.location.href = `login.html?redirect=${zhaoBack}`;
+          window.location.href = zhaoLoginUrl();
         }, 700);
       }
       const zhaoAuthError = new Error(zhaoPayload.message || '未登录或登录已失效');
