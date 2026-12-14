@@ -22,7 +22,7 @@
 - **图表**：ECharts 5.5.1（本地文件 `lib/echarts.min.js` 引入，不走 CDN），数据来自后台统计接口
 - **图标**：自定义 SVG sprite 图标方案（全本地，≥3 处）
 - **动效**：CSS transition/animation + Canvas 粒子动画（≥3 处，覆盖 ≥2 种技术）
-- **LLM**：AI 智能客服，服务端调用大模型 API，密钥存放于 `backend/.env`（不提交）
+- **LLM**：AI 智能客服（全站右下角悬浮入口，支持快捷问题与多轮对话），服务端调用大模型 API，密钥存放于 `backend/.env`（不提交）；未配置密钥或调用失败时自动降级为本地知识库回复
 - **鉴权**：登录返回 token 存 localStorage，管理接口统一校验，未登录返回 401
 
 ## 三、页面清单
@@ -40,7 +40,7 @@
 | 7 | login.html | 登录页 | 必选 | 已完成（阶段4） |
 | 8 | register.html | 注册页 | 必选 | 已完成（阶段4） |
 | 9 | profile.html | 个人中心（我的） | 必选 | 已完成（阶段4） |
-| 10 | about.html | 关于页 | 自选 | 待开发 |
+| 10 | about.html | 关于页 | 自选 | 已完成（阶段6） |
 
 后台（admin/，单独计算）：
 
