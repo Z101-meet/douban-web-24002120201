@@ -705,8 +705,11 @@ function zhaoIcon(zhaoName, zhaoClass = '') {
    ============================================================ */
 const ZHAO_NAV_ITEMS = [
   { key: 'index', text: '首页', href: 'index.html' },
+  { key: 'book', text: '读书', href: 'book.html' },
   { key: 'movie', text: '电影', href: 'movie.html' },
-  { key: 'book', text: '图书', href: 'book.html' },
+  { key: 'music', text: '音乐', href: 'music.html' },
+  { key: 'city', text: '同城', href: 'city.html' },
+  { key: 'group', text: '小组', href: 'group.html' },
   { key: 'about', text: '关于', href: 'about.html' }
 ];
 
@@ -804,6 +807,9 @@ function zhaoRenderFooter() {
               <li><a href="index.html">首页推荐</a></li>
               <li><a href="movie.html">电影榜单</a></li>
               <li><a href="book.html">图书榜单</a></li>
+              <li><a href="music.html">影视原声</a></li>
+              <li><a href="city.html">同城活动</a></li>
+              <li><a href="group.html">讨论小组</a></li>
               <li><a href="search.html">搜索发现</a></li>
             </ul>
           </div>
