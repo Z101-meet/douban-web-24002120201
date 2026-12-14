@@ -36,10 +36,10 @@
 | 3 | movie-detail.html | 电影详情页 | 三级（URL 传参） | 已完成（阶段3） |
 | 4 | book.html | 图书列表页 | 二级 | 已完成（阶段3） |
 | 5 | book-detail.html | 图书详情页 | 三级（URL 传参） | 已完成（阶段3） |
-| 6 | search.html | 搜索结果页 | 自选 | 待开发 |
-| 7 | login.html | 登录页 | 必选 | 待开发 |
-| 8 | register.html | 注册页 | 必选 | 待开发 |
-| 9 | profile.html | 个人中心（我的） | 必选 | 待开发 |
+| 6 | search.html | 搜索结果页 | 自选 | 已完成（阶段4） |
+| 7 | login.html | 登录页 | 必选 | 已完成（阶段4） |
+| 8 | register.html | 注册页 | 必选 | 已完成（阶段4） |
+| 9 | profile.html | 个人中心（我的） | 必选 | 已完成（阶段4） |
 | 10 | about.html | 关于页 | 自选 | 待开发 |
 
 后台（admin/，单独计算）：仪表盘 dashboard.html、电影管理、图书管理、用户管理。
