@@ -1,11 +1,670 @@
 /*
  * 姓名：赵国庆  学号：24002120201
- * 文件：zhao_common.js（全站公共脚本）
- * 创建时间：2026-12-10
- * 说明：豆瓣 PC 端模仿项目公共脚本。包含：
- *       1. zhaoRequest() 统一请求封装（自动携带 token、统一处理 401）
- *       2. API_BASE 配置与静态演示模式回退
- *       3. 登录态工具（zhaoGetToken / zhaoGetUser / zhaoLogout）
- *       4. 页头导航与页脚渲染、返回顶部（滚动监听）
- *       阶段 2 起填充完整内容。
+ * 文件：js/zhao_common.js（全站公共脚本）
+ * 创建时间：2026-12-10  最后修改：2026-12-14
+ * 说明：豆瓣 PC 端模仿项目公共脚本。职责：
+ *       1. zhaoRequest() 统一请求封装（自动携带 token、统一处理 401、失败回退静态数据）
+ *       2. 登录态工具（token / 用户信息读写、退出登录）
+ *       3. 自定义 SVG 图标 sprite 注入（<symbol> + <use>，全本地无外链）
+ *       4. 页头导航、页脚、返回顶部、滚动入场动画、轻提示等公共 UI
  */
+
+/* ============================================================
+   一、基础配置与登录态
+   ============================================================ */
+const ZHAO_API_BASE = ''; // 与后端同源部署，留空即可
+const ZHAO_TOKEN_KEY = 'zhao_douban_token';
+const ZHAO_USER_KEY = 'zhao_douban_user';
+const ZHAO_PAGE = (document.body && document.body.dataset.page) || '';
+
+/** 读取本地 token */
+function zhaoGetToken() {
+  return localStorage.getItem(ZHAO_TOKEN_KEY) || '';
+}
+
+/** 保存登录态 */
+function zhaoSaveAuth(zhaoToken, zhaoUser) {
+  localStorage.setItem(ZHAO_TOKEN_KEY, zhaoToken);
+  localStorage.setItem(ZHAO_USER_KEY, JSON.stringify(zhaoUser));
+}
+
+/** 读取缓存的用户信息 */
+function zhaoGetUser() {
+  try {
+    return JSON.parse(localStorage.getItem(ZHAO_USER_KEY) || 'null');
+  } catch (zhaoError) {
+    return null;
+  }
+}
+
+/** 是否已登录 */
+function zhaoIsLogin() {
+  return Boolean(zhaoGetToken());
+}
+
+/** 清除登录态 */
+function zhaoClearAuth() {
+  localStorage.removeItem(ZHAO_TOKEN_KEY);
+  localStorage.removeItem(ZHAO_USER_KEY);
+}
+
+/** 退出登录并回到首页 */
+function zhaoLogout() {
+  zhaoClearAuth();
+  zhaoToast('已退出登录');
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 500);
+}
+
+/** 需要登录的操作：未登录时跳转登录页并带上回跳地址 */
+function zhaoRequireLogin() {
+  if (zhaoIsLogin()) {
+    return true;
+  }
+  const zhaoBack = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+  zhaoToast('请先登录后再操作', 'error');
+  setTimeout(() => {
+    window.location.href = `login.html?redirect=${zhaoBack}`;
+  }, 600);
+  return false;
+}
+
+/* ============================================================
+   二、统一请求封装
+   ============================================================ */
+
+/** 把参数对象序列化为查询串（自动跳过空值） */
+function zhaoQueryString(zhaoParams = {}) {
+  return Object.keys(zhaoParams)
+    .filter((zhaoKey) => zhaoParams[zhaoKey] !== undefined && zhaoParams[zhaoKey] !== null && zhaoParams[zhaoKey] !== '')
+    .map((zhaoKey) => `${encodeURIComponent(zhaoKey)}=${encodeURIComponent(zhaoParams[zhaoKey])}`)
+    .join('&');
+}
+
+/**
+ * 统一请求方法
+ * @param {string} zhaoPath 接口路径，如 /api/movies/list?page=1
+ * @param {object} zhaoOptions method / body / timeout / fallback / silent401
+ * @returns {Promise<any>} 直接返回后端 data 字段；请求失败且提供 fallback 时返回静态演示数据
+ */
+async function zhaoRequest(zhaoPath, zhaoOptions = {}) {
+  const {
+    method = 'GET',
+    body = null,
+    timeout = 6000,
+    fallback = null,
+    silent401 = false
+  } = zhaoOptions;
+
+  const zhaoHeaders = {};
+  const zhaoToken = zhaoGetToken();
+  if (zhaoToken) {
+    zhaoHeaders.Authorization = `Bearer ${zhaoToken}`;
+  }
+  if (body) {
+    zhaoHeaders['Content-Type'] = 'application/json';
+  }
+
+  const zhaoController = new AbortController();
+  const zhaoTimer = setTimeout(() => zhaoController.abort(), timeout);
+
+  try {
+    const zhaoResponse = await fetch(`${ZHAO_API_BASE}${zhaoPath}`, {
+      method,
+      headers: zhaoHeaders,
+      body: body ? JSON.stringify(body) : undefined,
+      signal: zhaoController.signal
+    });
+    const zhaoPayload = await zhaoResponse.json();
+
+    if (zhaoResponse.status === 401 || zhaoPayload.code === 401) {
+      zhaoClearAuth();
+      if (!silent401 && !/login\.html|register\.html/.test(window.location.pathname)) {
+        const zhaoBack = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+        zhaoToast('登录已失效，请重新登录', 'error');
+        setTimeout(() => {
+          window.location.href = `login.html?redirect=${zhaoBack}`;
+        }, 700);
+      }
+      const zhaoAuthError = new Error(zhaoPayload.message || '未登录或登录已失效');
+      zhaoAuthError.code = 401;
+      throw zhaoAuthError;
+    }
+
+    if (zhaoPayload.code !== 0) {
+      const zhaoBizError = new Error(zhaoPayload.message || '请求失败');
+      zhaoBizError.code = zhaoPayload.code;
+      throw zhaoBizError;
+    }
+    return zhaoPayload.data;
+  } catch (zhaoError) {
+    if (zhaoError.code === 401) {
+      throw zhaoError;
+    }
+    // 后端不可用（如纯静态托管、未启动服务）时回退到 data/*.json 演示数据
+    if (typeof fallback === 'function') {
+      return fallback();
+    }
+    throw zhaoError;
+  } finally {
+    clearTimeout(zhaoTimer);
+  }
+}
+
+/* ============================================================
+   三、静态演示数据回退（Netlify 等纯静态托管时使用）
+   ============================================================ */
+const ZHAO_STATIC_CACHE = new Map();
+
+/** 读取 data 目录下的静态 JSON（带内存缓存） */
+async function zhaoLoadStatic(zhaoName) {
+  if (ZHAO_STATIC_CACHE.has(zhaoName)) {
+    return ZHAO_STATIC_CACHE.get(zhaoName);
+  }
+  const zhaoResponse = await fetch(`data/${zhaoName}.json`, { cache: 'no-cache' });
+  if (!zhaoResponse.ok) {
+    throw new Error(`静态数据 data/${zhaoName}.json 加载失败`);
+  }
+  const zhaoJson = await zhaoResponse.json();
+  ZHAO_STATIC_CACHE.set(zhaoName, zhaoJson);
+  return zhaoJson;
+}
+
+/** 静态分页助手 */
+function zhaoStaticPage(zhaoList, zhaoPage, zhaoSize) {
+  const zhaoTotal = zhaoList.length;
+  const zhaoStart = (zhaoPage - 1) * zhaoSize;
+  return { total: zhaoTotal, page: zhaoPage, size: zhaoSize, list: zhaoList.slice(zhaoStart, zhaoStart + zhaoSize) };
+}
+
+/** 电影列表静态回退：支持分类筛选、排序与分页 */
+async function zhaoStaticMovieList(zhaoParams = {}) {
+  const zhaoData = await zhaoLoadStatic('movies');
+  const zhaoPage = Number(zhaoParams.page) || 1;
+  const zhaoSize = Number(zhaoParams.size) || 8;
+  const zhaoGenre = (zhaoParams.genre || '').trim();
+  const zhaoSorter = {
+    latest: (a, b) => String(b.created_at).localeCompare(String(a.created_at)),
+    rating: (a, b) => b.rating - a.rating,
+    hot: (a, b) => b.rating_count - a.rating_count
+  };
+  let zhaoList = zhaoData.list.slice();
+  if (zhaoGenre) {
+    zhaoList = zhaoList.filter((zhaoItem) => String(zhaoItem.genres).includes(zhaoGenre));
+  }
+  zhaoList.sort(zhaoSorter[zhaoParams.sort] || zhaoSorter.latest);
+  return zhaoStaticPage(zhaoList, zhaoPage, zhaoSize);
+}
+
+/** 图书列表静态回退 */
+async function zhaoStaticBookList(zhaoParams = {}) {
+  const zhaoData = await zhaoLoadStatic('books');
+  const zhaoPage = Number(zhaoParams.page) || 1;
+  const zhaoSize = Number(zhaoParams.size) || 8;
+  const zhaoSorter = {
+    latest: (a, b) => String(b.created_at).localeCompare(String(a.created_at)),
+    rating: (a, b) => b.rating - a.rating,
+    hot: (a, b) => b.rating_count - a.rating_count
+  };
+  const zhaoList = zhaoData.list.slice().sort(zhaoSorter[zhaoParams.sort] || zhaoSorter.latest);
+  return zhaoStaticPage(zhaoList, zhaoPage, zhaoSize);
+}
+
+/** 电影 / 图书详情静态回退（含关联推荐） */
+async function zhaoStaticDetail(zhaoType, zhaoId) {
+  const zhaoData = await zhaoLoadStatic(zhaoType === 'movie' ? 'movies' : 'books');
+  const zhaoKey = zhaoType === 'movie' ? 'movie_id' : 'book_id';
+  const zhaoItem = zhaoData.list.find((zhaoRow) => Number(zhaoRow[zhaoKey]) === Number(zhaoId));
+  if (!zhaoItem) {
+    throw new Error('条目不存在');
+  }
+  let zhaoReviewCount = 0;
+  try {
+    const zhaoReviews = await zhaoLoadStatic('reviews');
+    zhaoReviewCount = zhaoReviews.list.filter((zhaoRow) => zhaoRow.type === zhaoType && Number(zhaoRow.item_id) === Number(zhaoId)).length;
+  } catch (zhaoError) {
+    zhaoReviewCount = 0;
+  }
+  const zhaoRelated = zhaoData.list
+    .filter((zhaoRow) => Number(zhaoRow[zhaoKey]) !== Number(zhaoId) && (zhaoType === 'movie' ? zhaoRow.genres === zhaoItem.genres : zhaoRow.author === zhaoItem.author))
+    .sort((a, b) => b.rating - a.rating)
+    .slice(0, 6);
+  return { ...zhaoItem, review_count: zhaoReviewCount, favorite_count: 0, related: zhaoRelated };
+}
+
+/* ============================================================
+   四、接口调用集合（页面脚本只调用 zhaoApi，不直接写 fetch）
+   ============================================================ */
+const zhaoApi = {
+  movies: {
+    list(zhaoParams = {}) {
+      return zhaoRequest(`/api/movies/list?${zhaoQueryString(zhaoParams)}`, {
+        fallback: () => zhaoStaticMovieList(zhaoParams)
+      });
+    },
+    hot(zhaoLimit = 8) {
+      return zhaoRequest(`/api/movies/hot?limit=${zhaoLimit}`, {
+        fallback: async () => {
+          const zhaoData = await zhaoLoadStatic('movies');
+          return { list: zhaoData.list.slice().sort((a, b) => b.rating - a.rating).slice(0, zhaoLimit) };
+        }
+      });
+    },
+    genres() {
+      return zhaoRequest('/api/movies/genres', {
+        fallback: async () => {
+          const zhaoData = await zhaoLoadStatic('movies');
+          const zhaoCounter = new Map();
+          zhaoData.list.forEach((zhaoRow) => {
+            String(zhaoRow.genres || '').split('/').forEach((zhaoName) => {
+              const zhaoGenre = zhaoName.trim();
+              if (zhaoGenre) {
+                zhaoCounter.set(zhaoGenre, (zhaoCounter.get(zhaoGenre) || 0) + 1);
+              }
+            });
+          });
+          return {
+            list: [...zhaoCounter.entries()]
+              .map(([name, count]) => ({ name, count }))
+              .sort((a, b) => b.count - a.count)
+          };
+        }
+      });
+    },
+    detail(zhaoId) {
+      return zhaoRequest(`/api/movies/detail?id=${zhaoId}`, {
+        fallback: () => zhaoStaticDetail('movie', zhaoId)
+      });
+    },
+    search(zhaoParams = {}) {
+      return zhaoRequest(`/api/movies/search?${zhaoQueryString(zhaoParams)}`, {
+        fallback: async () => {
+          const zhaoData = await zhaoLoadStatic('movies');
+          const zhaoKeyword = String(zhaoParams.kw || '').trim();
+          const zhaoMatched = zhaoData.list.filter((zhaoRow) =>
+            [zhaoRow.title, zhaoRow.director, zhaoRow.actors, zhaoRow.genres].some((zhaoField) => String(zhaoField || '').includes(zhaoKeyword))
+          );
+          return { ...zhaoStaticPage(zhaoMatched, Number(zhaoParams.page) || 1, Number(zhaoParams.size) || 8), keyword: zhaoKeyword };
+        }
+      });
+    }
+  },
+  books: {
+    list(zhaoParams = {}) {
+      return zhaoRequest(`/api/books/list?${zhaoQueryString(zhaoParams)}`, {
+        fallback: () => zhaoStaticBookList(zhaoParams)
+      });
+    },
+    hot(zhaoLimit = 6) {
+      return zhaoRequest(`/api/books/hot?limit=${zhaoLimit}`, {
+        fallback: async () => {
+          const zhaoData = await zhaoLoadStatic('books');
+          return { list: zhaoData.list.slice().sort((a, b) => b.rating - a.rating).slice(0, zhaoLimit) };
+        }
+      });
+    },
+    detail(zhaoId) {
+      return zhaoRequest(`/api/books/detail?id=${zhaoId}`, {
+        fallback: () => zhaoStaticDetail('book', zhaoId)
+      });
+    },
+    search(zhaoParams = {}) {
+      return zhaoRequest(`/api/books/search?${zhaoQueryString(zhaoParams)}`, {
+        fallback: async () => {
+          const zhaoData = await zhaoLoadStatic('books');
+          const zhaoKeyword = String(zhaoParams.kw || '').trim();
+          const zhaoMatched = zhaoData.list.filter((zhaoRow) =>
+            [zhaoRow.title, zhaoRow.author, zhaoRow.publisher].some((zhaoField) => String(zhaoField || '').includes(zhaoKeyword))
+          );
+          return { ...zhaoStaticPage(zhaoMatched, Number(zhaoParams.page) || 1, Number(zhaoParams.size) || 8), keyword: zhaoKeyword };
+        }
+      });
+    }
+  },
+  user: {
+    captcha() {
+      return zhaoRequest('/api/user/captcha');
+    },
+    login(zhaoBody) {
+      return zhaoRequest('/api/user/login', { method: 'POST', body: zhaoBody, silent401: true });
+    },
+    register(zhaoBody) {
+      return zhaoRequest('/api/user/register', { method: 'POST', body: zhaoBody });
+    },
+    info() {
+      return zhaoRequest('/api/user/info', { silent401: true });
+    },
+    updateProfile(zhaoBody) {
+      return zhaoRequest('/api/user/info', { method: 'PUT', body: zhaoBody });
+    }
+  },
+  favorite: {
+    check(zhaoId, zhaoType = 'movie') {
+      return zhaoRequest(`/api/favorite/check?type=${zhaoType}&id=${zhaoId}`, { silent401: true });
+    },
+    toggle(zhaoId, zhaoType = 'movie') {
+      return zhaoRequest('/api/favorite/toggle', { method: 'POST', body: { id: zhaoId, type: zhaoType } });
+    }
+  }
+};
+
+/* ============================================================
+   五、通用格式化工具
+   ============================================================ */
+
+/** HTML 转义，防止动态内容破坏结构 */
+function zhaoEscape(zhaoValue) {
+  return String(zhaoValue === undefined || zhaoValue === null ? '' : zhaoValue)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** 评分转五角星（四舍五入到半星，简化为整星 + 灰色实心） */
+function zhaoStars(zhaoRating) {
+  const zhaoFull = Math.round(Number(zhaoRating) / 2);
+  let zhaoHtml = '';
+  for (let zhaoIndex = 0; zhaoIndex < 5; zhaoIndex += 1) {
+    zhaoHtml += `<span${zhaoIndex < zhaoFull ? '' : ' class="is_off"'}>★</span>`;
+  }
+  return zhaoHtml;
+}
+
+/** 大数字格式化：12345 → 1.2万 */
+function zhaoFormatCount(zhaoNumber) {
+  const zhaoValue = Number(zhaoNumber) || 0;
+  if (zhaoValue >= 10000) {
+    return `${(zhaoValue / 10000).toFixed(1)}万`;
+  }
+  return String(zhaoValue);
+}
+
+/** 获取 URL 查询参数 */
+function zhaoQuery(zhaoName) {
+  return new URLSearchParams(window.location.search).get(zhaoName) || '';
+}
+
+/** 轻提示 */
+function zhaoToast(zhaoMessage, zhaoType = 'success') {
+  let zhaoBox = document.getElementById('zhao_toast');
+  if (!zhaoBox) {
+    zhaoBox = document.createElement('div');
+    zhaoBox.id = 'zhao_toast';
+    zhaoBox.className = 'zhao_toast';
+    document.body.appendChild(zhaoBox);
+  }
+  zhaoBox.textContent = zhaoMessage;
+  zhaoBox.className = `zhao_toast is_show${zhaoType === 'error' ? ' is_error' : ''}`;
+  clearTimeout(zhaoBox.zhaoTimer);
+  zhaoBox.zhaoTimer = setTimeout(() => {
+    zhaoBox.className = 'zhao_toast';
+  }, 2200);
+}
+
+/* ============================================================
+   六、自定义 SVG 图标 sprite（<symbol> + <use>）
+   ============================================================ */
+const ZHAO_ICON_SPRITE = `
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="zhao-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="11" cy="11" r="7"></circle><path d="M16.6 16.6 21 21"></path>
+  </symbol>
+  <symbol id="zhao-icon-star" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.4l5.9-.8z"></path>
+  </symbol>
+  <symbol id="zhao-icon-play" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8 5.2v13.6L19.5 12z"></path>
+  </symbol>
+  <symbol id="zhao-icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 3.2C19.5 15.4 12 20 12 20z"></path>
+  </symbol>
+  <symbol id="zhao-icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 5l-7 7 7 7"></path>
+  </symbol>
+  <symbol id="zhao-icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 5l7 7-7 7"></path>
+  </symbol>
+  <symbol id="zhao-icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
+  </symbol>
+  <symbol id="zhao-icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6l6 6-6 6"></path>
+  </symbol>
+  <symbol id="zhao-icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+  </symbol>
+  <symbol id="zhao-icon-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 12h18M3 8h4M3 16h4M17 8h4M17 16h4"></path>
+  </symbol>
+  <symbol id="zhao-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M8 7h8M8 11h6"></path>
+  </symbol>
+  <symbol id="zhao-icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path>
+  </symbol>
+  <symbol id="zhao-icon-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M12 21s6.5-5.7 6.5-10.5A6.5 6.5 0 0 0 5.5 10.5C5.5 15.3 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.4"></circle>
+  </symbol>
+  <symbol id="zhao-icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="M9 8l-4 4 4 4M5 12h9"></path>
+  </symbol>
+  <symbol id="zhao-icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="3.5" y="3.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"></rect>
+    <rect x="3.5" y="13.5" width="7" height="7" rx="1.4"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"></rect>
+  </symbol>
+  <symbol id="zhao-icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M20 15.5a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"></path><path d="M8 9h8M8 13h5"></path>
+  </symbol>
+</svg>`;
+
+/** 注入图标 sprite（每个页面只需一次） */
+function zhaoInjectSprite() {
+  if (document.getElementById('zhao_icon_sprite')) {
+    return;
+  }
+  const zhaoSprite = document.createElement('div');
+  zhaoSprite.id = 'zhao_icon_sprite';
+  zhaoSprite.innerHTML = ZHAO_ICON_SPRITE;
+  document.body.insertBefore(zhaoSprite, document.body.firstChild);
+}
+
+/** 生成 <use> 图标字符串 */
+function zhaoIcon(zhaoName, zhaoClass = '') {
+  return `<svg class="zhao_icon ${zhaoClass}" aria-hidden="true"><use href="#zhao-icon-${zhaoName}"></use></svg>`;
+}
+
+/* ============================================================
+   七、页头 / 页脚渲染
+   ============================================================ */
+const ZHAO_NAV_ITEMS = [
+  { key: 'index', text: '首页', href: 'index.html' },
+  { key: 'movie', text: '电影', href: 'movie.html' },
+  { key: 'book', text: '图书', href: 'book.html' },
+  { key: 'about', text: '关于', href: 'about.html' }
+];
+
+/** 渲染页头（根据登录态切换用户区） */
+function zhaoRenderHeader() {
+  const zhaoHost = document.getElementById('zhao_header');
+  if (!zhaoHost) {
+    return;
+  }
+
+  const zhaoNavHtml = ZHAO_NAV_ITEMS.map((zhaoItem) => {
+    const zhaoActive = zhaoItem.key === ZHAO_PAGE ? ' is_active' : '';
+    return `<a class="zhao_nav_link${zhaoActive}" href="${zhaoItem.href}">${zhaoItem.text}</a>`;
+  }).join('');
+
+  const zhaoUser = zhaoGetUser();
+  let zhaoUserHtml = '';
+  if (zhaoIsLogin() && zhaoUser) {
+    const zhaoAvatar = zhaoEscape(zhaoUser.avatar || 'images/avatar/avatar-default.svg');
+    const zhaoAdminEntry = zhaoUser.role === 'admin'
+      ? `<a href="admin/dashboard.html">${zhaoIcon('grid')}后台管理</a>`
+      : '';
+    zhaoUserHtml = `
+      <div class="zhao_user_dropdown" id="zhao_user_dropdown">
+        <button class="zhao_user_trigger" type="button" aria-label="用户菜单">
+          <img class="zhao_user_avatar" src="${zhaoAvatar}" alt="${zhaoEscape(zhaoUser.nickname)}">
+          <span class="zhao_user_name">${zhaoEscape(zhaoUser.nickname)}</span>
+        </button>
+        <div class="zhao_user_menu">
+          <a href="profile.html">${zhaoIcon('user')}个人中心</a>
+          <a href="profile.html#favorite">${zhaoIcon('heart')}我的收藏</a>
+          ${zhaoAdminEntry}
+          <button type="button" id="zhao_logout_btn">${zhaoIcon('logout')}退出登录</button>
+        </div>
+      </div>`;
+  } else {
+    zhaoUserHtml = `
+      <a class="zhao_user_link" href="login.html">登录</a>
+      <a class="zhao_user_link is_primary" href="register.html">注册</a>`;
+  }
+
+  zhaoHost.innerHTML = `
+    <header class="zhao_header">
+      <div class="zhao_container zhao_header_inner">
+        <a class="zhao_logo" href="index.html" aria-label="豆瓣首页">
+          <span class="zhao_logo_mark">豆</span>
+          <span class="zhao_logo_text">豆瓣</span>
+          <span class="zhao_logo_sub">zhao</span>
+        </a>
+        <nav class="zhao_nav">${zhaoNavHtml}</nav>
+        <form class="zhao_header_search" id="zhao_header_search" action="search.html" method="get">
+          ${zhaoIcon('search')}
+          <input type="search" name="kw" placeholder="搜索电影、图书、人" autocomplete="off">
+        </form>
+        <div class="zhao_user_area">${zhaoUserHtml}</div>
+      </div>
+    </header>`;
+
+  const zhaoSearchForm = document.getElementById('zhao_header_search');
+  if (zhaoSearchForm) {
+    zhaoSearchForm.addEventListener('submit', (zhaoEvent) => {
+      zhaoEvent.preventDefault();
+      const zhaoKeyword = zhaoSearchForm.querySelector('input').value.trim();
+      if (!zhaoKeyword) {
+        zhaoToast('请输入搜索关键词', 'error');
+        return;
+      }
+      window.location.href = `search.html?kw=${encodeURIComponent(zhaoKeyword)}`;
+    });
+  }
+
+  const zhaoLogoutBtn = document.getElementById('zhao_logout_btn');
+  if (zhaoLogoutBtn) {
+    zhaoLogoutBtn.addEventListener('click', zhaoLogout);
+  }
+}
+
+/** 渲染页脚 */
+function zhaoRenderFooter() {
+  const zhaoHost = document.getElementById('zhao_footer');
+  if (!zhaoHost) {
+    return;
+  }
+  zhaoHost.innerHTML = `
+    <footer class="zhao_footer">
+      <div class="zhao_container">
+        <div class="zhao_footer_top">
+          <div>
+            <div class="zhao_footer_brand"><span class="zhao_logo_mark">豆</span>豆瓣 · 课程项目</div>
+            <p class="zhao_footer_desc">本项目为《高级网页设计I》三级项目作品，以豆瓣 PC 端为参照，使用原生 HTML / CSS / JavaScript 与 Express + SQLite 实现，仅供教学演示使用。</p>
+          </div>
+          <div class="zhao_footer_col">
+            <h4>浏览</h4>
+            <ul>
+              <li><a href="index.html">首页推荐</a></li>
+              <li><a href="movie.html">电影榜单</a></li>
+              <li><a href="book.html">图书榜单</a></li>
+              <li><a href="search.html">搜索发现</a></li>
+            </ul>
+          </div>
+          <div class="zhao_footer_col">
+            <h4>我的豆瓣</h4>
+            <ul>
+              <li><a href="profile.html">个人中心</a></li>
+              <li><a href="profile.html#favorite">我的收藏</a></li>
+              <li><a href="login.html">登录</a></li>
+              <li><a href="register.html">注册</a></li>
+            </ul>
+          </div>
+          <div class="zhao_footer_col">
+            <h4>关于</h4>
+            <ul>
+              <li><a href="about.html">项目说明</a></li>
+              <li><a href="about.html#tech">技术栈</a></li>
+              <li><a href="24002120201-赵国庆-interface.md">接口文档</a></li>
+              <li><a href="24002120201-赵国庆-database.md">数据库文档</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="zhao_footer_bottom">
+          <span>© 2026 豆瓣模仿 · 赵国庆 24002120201 · 计算机24001</span>
+          <span>《高级网页设计I》三级项目 · 课程号 52001CC0DM · 仅供学习交流</span>
+        </div>
+      </div>
+    </footer>`;
+}
+
+/* ============================================================
+   八、返回顶部 / 滚动入场动画
+   ============================================================ */
+function zhaoInitBackTop() {
+  if (document.getElementById('zhao_backtop')) {
+    return;
+  }
+  const zhaoBtn = document.createElement('button');
+  zhaoBtn.id = 'zhao_backtop';
+  zhaoBtn.className = 'zhao_backtop';
+  zhaoBtn.type = 'button';
+  zhaoBtn.setAttribute('aria-label', '返回顶部');
+  zhaoBtn.innerHTML = zhaoIcon('arrow-up');
+  document.body.appendChild(zhaoBtn);
+
+  const zhaoOnScroll = () => {
+    zhaoBtn.classList.toggle('is_show', window.scrollY > 320);
+  };
+  window.addEventListener('scroll', zhaoOnScroll, { passive: true });
+  zhaoOnScroll();
+
+  zhaoBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+let zhaoRevealObserver = null;
+
+/** 初始化滚动入场动画（动态插入的内容可再次调用） */
+function zhaoInitReveal(zhaoRoot = document) {
+  const zhaoNodes = zhaoRoot.querySelectorAll('.zhao_reveal:not(.is_show)');
+  if (!('IntersectionObserver' in window)) {
+    zhaoNodes.forEach((zhaoNode) => zhaoNode.classList.add('is_show'));
+    return;
+  }
+  if (!zhaoRevealObserver) {
+    zhaoRevealObserver = new IntersectionObserver((zhaoEntries) => {
+      zhaoEntries.forEach((zhaoEntry) => {
+        if (zhaoEntry.isIntersecting) {
+          zhaoEntry.target.classList.add('is_show');
+          zhaoRevealObserver.unobserve(zhaoEntry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+  }
+  zhaoNodes.forEach((zhaoNode) => zhaoRevealObserver.observe(zhaoNode));
+}
+
+/* ============================================================
+   九、公共初始化（DOM 就绪后自动执行）
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  zhaoInjectSprite();
+  zhaoRenderHeader();
+  zhaoRenderFooter();
+  zhaoInitBackTop();
+  zhaoInitReveal();
+});
