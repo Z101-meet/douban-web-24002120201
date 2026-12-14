@@ -31,6 +31,7 @@ zhaoApp.use('/api/user', require('./routes/user-routes'));
 zhaoApp.use('/api/favorite', require('./routes/favorite-routes'));
 zhaoApp.use('/api/review', require('./routes/review-routes'));
 zhaoApp.use('/api/mark', require('./routes/mark-routes'));
+zhaoApp.use('/api/feed', require('./routes/feed-routes'));
 zhaoApp.use('/api/admin', require('./routes/admin-routes'));
 zhaoApp.use('/api/chat', require('./routes/chat-routes'));
 
