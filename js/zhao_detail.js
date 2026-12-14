@@ -443,9 +443,10 @@ function zhaoRenderStills() {
 
   zhaoGrid.innerHTML = zhaoStillState.list
     .map((zhaoItem) => `
-      <button class="zhao_still_item" type="button" data-still="${zhaoItem.index}" aria-label="查看第 ${zhaoItem.index} 张剧照">
+      <button class="zhao_still_item" type="button" data-still="${zhaoItem.index}" aria-label="查看《${zhaoEscape(zhaoTitle)}》第 ${zhaoItem.index} 张剧照">
         <img src="${zhaoItem.src}" alt="${zhaoEscape(zhaoTitle)}剧照 ${zhaoItem.index}" loading="lazy">
         <span class="zhao_still_tag">${zhaoItem.index}</span>
+        <span class="zhao_still_tip">${zhaoEscape(zhaoTitle)} · 剧照 ${zhaoItem.index}</span>
       </button>`)
     .join('');
 
