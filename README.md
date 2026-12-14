@@ -46,11 +46,26 @@
 
 ## 四、本地运行步骤
 
-1. 环境要求：Node.js ≥ 18
+1. 环境要求：Node.js ≥ 18（使用内置 `node:sqlite`，无需编译数据库依赖）
 2. 安装后端依赖：`cd backend && npm install`
-3. 启动服务：`node server.js`（首次启动自动建库并写入测试数据）
-4. 浏览器访问：`http://localhost:3000`（后台入口 `/admin/dashboard.html`）
-5. 接口测试：可用 Apifox / Postman，接口文档见 `24002120201-赵国庆-interface.md`
+3. 配置环境变量：复制 `backend/.env.example` 为 `backend/.env`（大模型密钥选填）
+4. 启动服务：`node server.js`（首次启动自动建库并写入测试数据）
+5. 浏览器访问：`http://localhost:3000`（后台入口 `/admin/dashboard.html`）
+6. 接口测试：可用 Apifox / Postman，接口文档见 `24002120201-赵国庆-interface.md`
+
+**测试账号**
+
+| 用户名 | 密码 | 角色 |
+|--------|------|------|
+| admin | 123456 | 管理员（可进后台） |
+| zhaomovie | a123456 | 普通用户 |
+| zhaobook | a123456 | 普通用户 |
+| zhaofilm | a123456 | 普通用户 |
+
+**数据库**
+
+- SQLite 文件：`backend/data/zhao_douban.db`（不纳入 Git）
+- 重建方式：执行根目录 `24002120201-赵国庆.sql`，或运行 `cd backend && node db/init-db.js`
 
 > 纯静态托管环境（如 Netlify）下，前端自动回退读取 `data/` 目录 JSON 演示数据，页面功能可预览；完整功能（登录、后台管理、AI 客服）请以本地 Node 运行为准。
 
