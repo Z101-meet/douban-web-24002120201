@@ -3020,6 +3020,77 @@ button {
   }
 }
 
+/* ---------- 项目页面导航（首页）与接口提示 ---------- */
+.zhao_api_note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--zhao_green);
+  border-radius: 8px;
+  background: var(--zhao_green_light);
+  color: var(--zhao_gray);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.zhao_api_note code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--zhao_green_dark);
+  font-size: 12px;
+  font-family: Consolas, Monaco, monospace;
+}
+
+.zhao_api_note a {
+  color: var(--zhao_green_dark);
+  text-decoration: underline;
+}
+
+.zhao_nav_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.zhao_nav_card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 16px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 10px;
+  background: var(--zhao_white);
+  transition: var(--zhao_transition);
+}
+
+.zhao_nav_card:hover {
+  transform: translateY(-2px);
+  border-color: var(--zhao_green);
+  box-shadow: var(--zhao_shadow_hover);
+}
+
+.zhao_nav_card_name {
+  color: var(--zhao_ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.zhao_nav_card_meta {
+  color: var(--zhao_light);
+  font-size: 12px;
+}
+
+.zhao_nav_card.is_admin .zhao_nav_card_name::after {
+  content: '后台';
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--zhao_green_light);
+  color: var(--zhao_green_dark);
+  font-size: 11px;
+  font-weight: 400;
+}
+
 @media (max-width: 1200px) {
   .zhao_grid.is_wide {
     grid-template-columns: repeat(4, minmax(0, 1fr));
