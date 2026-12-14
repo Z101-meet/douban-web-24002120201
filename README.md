@@ -57,7 +57,7 @@
 ## 五、发布地址
 
 - Gitee：https://gitee.com/zhaoguoqing0201/douban-web-24002120201
-- GitHub：（待推送）
+- GitHub：https://github.com/Z101-meet/douban-web-24002120201
 - Netlify：（待部署）
 
 ## 六、Git 提交说明
