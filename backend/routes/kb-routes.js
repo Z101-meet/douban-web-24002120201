@@ -4,7 +4,7 @@
  * 创建时间：2026-12-14
  * 大模型：DeepSeek-V4.1-Flash
  * 说明：AI 知识库（RAG）接口。
- *       1. POST /api/kb/upload：前端把文件读成 Base64 提交，后端解析 docx / pptx / txt / md，
+ *       1. POST /api/kb/upload：前端把文件读成 Base64 提交，后端解析 doc / docx / ppt / pptx / txt / md，
  *          切块后写入知识库文件表与片段表（同名文件自动覆盖）；
  *       2. GET  /api/kb/list：知识库文件列表（含片段数）；
  *       3. DELETE /api/kb/file/:id：删除知识库文件（需登录，防止误删预置文件）；
@@ -129,7 +129,7 @@ router.post('/ask', async (req, res) => {
   const topK = Math.min(5, Math.max(1, Number(body.topK) || 3));
   const chunks = zhaoListKbChunks();
   if (!chunks.length) {
-    return zhaoSendFail(res, '知识库还没有文件，请先上传 docx / pptx / txt / md 文件');
+    return zhaoSendFail(res, '知识库还没有文件，请先上传 doc / docx / ppt / pptx / txt / md 文件');
   }
 
   const keywords = zhaoKeywords(question);

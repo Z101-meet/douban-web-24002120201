@@ -48,6 +48,12 @@ zhaoApp.use((req, res, next) => {
   return next();
 });
 
+// 接口访问日志与限流（只作用于 /api）
+const { zhaoAccessLog } = require('./middleware/access-log');
+const { zhaoRateLimit } = require('./middleware/rate-limit');
+zhaoApp.use(zhaoAccessLog);
+zhaoApp.use(zhaoRateLimit);
+
 // 接口路由
 zhaoApp.use('/api/movies', require('./routes/movie-routes'));
 zhaoApp.use('/api/books', require('./routes/book-routes'));
@@ -67,6 +73,11 @@ zhaoApp.use(express.static(ZHAO_WEB_ROOT, { extensions: ['html'] }));
 // 接口 404
 zhaoApp.use('/api', (req, res) => {
   res.status(404).json({ code: 404, message: `接口不存在：${req.method} ${req.originalUrl}`, data: null });
+});
+
+// 页面 404：非接口路径统一返回站内 404 页面
+zhaoApp.use((req, res) => {
+  res.status(404).sendFile(path.join(ZHAO_WEB_ROOT, '404.html'));
 });
 
 // 统一异常处理
