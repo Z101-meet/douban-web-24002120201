@@ -56,10 +56,10 @@
           <p>一个可真实运行的评分社区，而不是静态展示页面</p>
         </div>
         <div class="zhao_about_stats">
-          <div class="zhao_about_stat"><b data-count="14">0</b><span>页面总数（前台 10 + 后台 4）</span></div>
-          <div class="zhao_about_stat"><b data-count="31">0</b><span>后端接口（统一 code/message/data）</span></div>
-          <div class="zhao_about_stat"><b data-count="7">0</b><span>数据库表（用户 / 电影 / 图书 / 短评 / 有用 / 标记 / 收藏）</span></div>
-          <div class="zhao_about_stat"><b data-count="7">0</b><span>开发阶段（阶段 0 – 阶段 6）</span></div>
+          <div class="zhao_about_stat"><b data-count="18">0</b><span>页面总数（前台 14 + 后台 4）</span></div>
+          <div class="zhao_about_stat"><b data-count="36">0</b><span>后端接口（统一 code/message/data）</span></div>
+          <div class="zhao_about_stat"><b data-count="9">0</b><span>数据库表（电影 / 图书 / 用户 / 短评 / 标记 / 收藏 / 知识库等）</span></div>
+          <div class="zhao_about_stat"><b data-count="11">0</b><span>开发阶段（阶段 0 – 阶段 10）</span></div>
         </div>
         <p class="zhao_about_note">
           本站所有数据都存放在 SQLite 数据库中，封面与头像是本地生成的 SVG 素材；页面不引入任何框架、任何 CDN，
@@ -104,7 +104,7 @@
             <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-message"></use></svg></span>
             <h3>后端服务</h3>
             <ul>
-              <li>Node.js + Express，7 个路由模块</li>
+              <li>Node.js + Express，8 个路由模块</li>
               <li>统一响应 <code>{code, message, data}</code></li>
               <li>HMAC 签名 token 鉴权，未登录 401</li>
             </ul>
@@ -113,7 +113,7 @@
             <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-book"></use></svg></span>
             <h3>数据存储</h3>
             <ul>
-              <li>SQLite 真实数据库，5 张 zhao_ 前缀表</li>
+              <li>SQLite 真实数据库，9 张 zhao_ 前缀表</li>
               <li>密码使用 scrypt 加盐哈希存储</li>
               <li>提供 SQL 导出文件可一键重建</li>
             </ul>
@@ -124,7 +124,7 @@
             <ul>
               <li>ECharts 5.5.1 本地文件引入</li>
               <li>后台仪表盘统计图数据来自数据库</li>
-              <li>大模型 AI 客服，未配置密钥时本地兜底</li>
+              <li>大模型 AI 客服与知识库问答（RAG），未配置密钥时站内检索兜底</li>
             </ul>
           </article>
         </div>
@@ -133,7 +133,7 @@
       <section class="zhao_about_section zhao_reveal" id="pages">
         <div class="zhao_about_section_head">
           <h2>页面清单</h2>
-          <p>前台 10 页 + 后台 4 页，均可通过导航或链接访问</p>
+          <p>前台 14 页 + 后台 4 页，共 18 页，均可通过导航或链接访问</p>
         </div>
         <div class="zhao_about_table_wrap">
           <table class="zhao_about_table">
@@ -151,6 +151,10 @@
               <tr><td>注册</td><td>register.html</td><td>前后端一致的校验规则、注册后引导登录</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>个人中心</td><td>profile.html</td><td>资料修改、我的收藏（电影 / 图书）、我的短评</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>关于</td><td>about.html</td><td>项目说明、技术栈、评分点对照、开发过程</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>音乐频道</td><td>music.html</td><td>影视原声专辑墙、评分 / 热度 / 最新排序</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>同城频道</td><td>city.html</td><td>日期块式活动列表、城市筛选胶囊</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>小组频道</td><td>group.html</td><td>双列小组卡片、最新话题跳转搜索</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>AI 助手与知识库</td><td>ai.html</td><td>多轮对话、模型切换、知识库上传 / 删除、检索问答与引用片段</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>后台仪表盘</td><td>admin/dashboard.html</td><td>核心统计卡 + 3 个 ECharts 图表（真实数据）</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>电影管理</td><td>admin/movie-manage.html</td><td>列表、搜索、分页、新增 / 编辑 / 删除</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>图书管理</td><td>admin/book-manage.html</td><td>列表、搜索、分页、新增 / 编辑 / 删除</td><td><span class="zhao_about_status">已完成</span></td></tr>
@@ -171,9 +175,9 @@
               <tr><th>评分项</th><th>要求</th><th>本站实现</th></tr>
             </thead>
             <tbody>
-              <tr><td>页面数量</td><td>前端不少于 8 个页面</td><td>前台 13 个 + 后台 4 个，共 17 个</td></tr>
+              <tr><td>页面数量</td><td>前端不少于 8 个页面</td><td>前台 14 个 + 后台 4 个，共 18 个</td></tr>
               <tr><td>豆瓣还原度</td><td>核心版式与功能贴近豆瓣 PC 端</td><td>七项频道导航（首页 / 读书 / 电影 / 音乐 / 同城 / 小组 / 关于）、详情页评分分布直方图、想看 / 在看 / 看过标记、短评有用数与发表时间、剧照灯箱、预告片入口、首页友邻广播与条目详情版式</td></tr>
-              <tr><td>接口数量</td><td>不少于 5 个接口</td><td>31 个接口，覆盖列表、详情、搜索、登录、收藏、短评、标记、后台与 AI</td></tr>
+              <tr><td>接口数量</td><td>不少于 5 个接口</td><td>36 个接口，覆盖列表、详情、搜索、登录、收藏、短评、标记、后台、AI 与知识库</td></tr>
               <tr><td>JavaScript 效果</td><td>不少于 6 处</td><td>轮播、选项卡、筛选排序、分页、数字滚动、滚动入场、客服对话等</td></tr>
               <tr><td>动画效果</td><td>不少于 3 处，覆盖 2 种技术</td><td>CSS transition 过渡、@keyframes 关键帧、Canvas 粒子动画</td></tr>
               <tr><td>自定义图标</td><td>不少于 3 个</td><td>自建 SVG sprite 共 14 个图标，全站通过 &lt;use&gt; 引用</td></tr>
@@ -181,7 +185,9 @@
               <tr><td>后台管理</td><td>不少于 3 个实体 CRUD</td><td>电影 / 图书 / 用户三个实体，含搜索、分页与弹窗表单</td></tr>
               <tr><td>权限拦截</td><td>未登录访问后台被拦截</td><td>后台接口统一返回 HTTP 401，后台页面自动跳转登录页</td></tr>
               <tr><td>ECharts 图表</td><td>图表数据真实</td><td>仪表盘 3 个图表的统计全部来自 SQLite 真实查询</td></tr>
-              <tr><td>LLM 调用</td><td>接入大模型</td><td>服务端调用兼容 OpenAI 协议的大模型，密钥仅存于后端 .env</td></tr>
+              <tr><td>LLM 调用</td><td>接入大模型</td><td>服务端调用兼容 OpenAI 协议的大模型，支持多模型切换，密钥仅存于后端 .env，控制台打印收发数据</td></tr>
+              <tr><td>扩展技术</td><td>超出基础要求的扩展</td><td>知识库（RAG）问答、手写 docx / pptx 解析（Node 内置 zlib）、ECharts 真实数据仪表盘、Canvas 粒子、密码加盐哈希、图形验证码、双模式部署回退</td></tr>
+              <tr><td>创新性</td><td>有自己的想法</td><td>把 AI 客服升级为「站内数据检索 + 大模型」双模式；知识库支持上传解析、切块检索与引用溯源，可切换模型对比回答效果</td></tr>
             </tbody>
           </table>
         </div>
@@ -232,6 +238,10 @@
           <div class="zhao_timeline_item">
             <b>阶段 9 · 频道导航</b>
             <p>按豆瓣补全顶部频道：新增音乐、同城、小组三个频道页，导航扩到首页 / 读书 / 电影 / 音乐 / 同城 / 小组 / 关于七项并适配窄屏换行。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 10 · AI 助手与知识库</b>
+            <p>新增 ai.html 完整对话页（多轮对话、模型切换、快捷提问），后端扩展多模型配置；完成知识库上传、docx / pptx / txt 解析切块入库、检索问答与引用溯源，并同步接口 / 数据库 / README 文档。</p>
           </div>
         </div>
       </section>

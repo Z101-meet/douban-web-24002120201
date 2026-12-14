@@ -1,7 +1,7 @@
 -- =============================================================
 -- 《高级网页设计I》三级项目 —— 豆瓣 PC 端模仿与制作
 -- 姓名：赵国庆    学号：24002120201    班级：计算机24001
--- 导出时间：2026-12-14 11:10:46
+-- 导出时间：2026-12-14 15:36:28
 -- 数据库：SQLite    说明：按本文件顺序执行即可完整重建数据库
 -- 说明：本文件由 backend/db/export-sql.js 从 backend/data/zhao_douban.db 自动导出
 -- =============================================================
@@ -24,18 +24,18 @@ CREATE TABLE zhao_users (
   created_at TEXT    NOT NULL
 );
 
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (1, 'admin', 'scrypt$c35e378f9b4409af2712bef9da65bbb0$4d1002dbc366033c26d14168cdb4205e255b94895a6215fc9692307b32f871d532186fc271d1e235c6efcc57fc623a38da1c599eefb918fb5b7e6f1b57febfe4', '管理员·赵国庆', 'admin@douban-demo.cn', '13800000001', 'images/avatar/avatar-default.svg', 'admin', 1, '2026-11-14 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (2, 'zhaomovie', 'scrypt$4812314dc28a7545dd549cb8407d398c$d685d9a39697a1a938f11d49875eb10a033cf786a2e8656b5b7c23035291cc6eee5ba068156a90e0120499f2d30ed18e3aa1fdcde755c79f7db6e0fafdb8a05d', '光影捕手', 'movie@douban-demo.cn', '13800000002', 'images/avatar/avatar-02.svg', 'user', 1, '2026-12-08 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (3, 'zhaobook', 'scrypt$dd21c8c55e869bb315f26638244f3a47$4c5ff387ffe0b062f1b9fb3af89ea74e621b8e02fb110aa18e1e83284dd6ba2ba5d9ef168215911bddef984909caa7608c2a2be0038dc860e32f72422d856c3b', '深夜书虫', 'book@douban-demo.cn', '13800000003', 'images/avatar/avatar-03.svg', 'user', 1, '2026-12-10 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (4, 'zhaofilm', 'scrypt$1a25db284395f486188c9d68ef0c09c6$f66edccb1336ffd44d81703cc3568e992a40eb5d3304795ab1110dcdb42bf5326dffc0edbc59f122c3e853c76839e43a8f77b10384f464ff5eed6a72181f9279', '胶片爱好者', 'film@douban-demo.cn', '13800000004', 'images/avatar/avatar-04.svg', 'user', 1, '2026-12-13 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (5, 'jiangxiaoyu', 'scrypt$44e85ea8d73a5cdc7dc9530609aaf95e$3a74fffe8904e2f25a2ec93a2f8f4bee77e039a26ed085ae0fa2cb41c22cabf648231d663f89f3c17248f17039a7708283940cff4b94b765789b2c4a5ff37dd9', '江声', 'jiangxiaoyu@douban-demo.cn', '13800000005', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-20 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (6, 'amovie', 'scrypt$fc3ea42ef87bc1706a223754f63ba6a5$f5a6260dfa17ab3447f311bd8d4139cc996761c73fd8d90642c743f1acc016339afa6c39465a1f7c6ab2d83f72e3ab13baa848b09da94f4a5f7cdd8af5c21007', '阿甘的巧克力', 'amovie@douban-demo.cn', '13800000006', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-21 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (7, 'lengyue', 'scrypt$ea69e88c56226c637a460809de78c6d5$701977fe0f7bb81afdc631f6712cb47fb610492e72d86ca8297c8d95c2c95d5a5ca447b8531aa5b7ff58b1c873a10c71bcc600cb2a2ead8c54beae6913df26c4', '冷月葬花魂', 'lengyue@douban-demo.cn', '13800000007', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-22 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (8, 'xiaowang', 'scrypt$ee6dbe38d522352285cbb8c7686af07d$ec2eda809c699c98b54bb0aa91c2d903a91dc78b2a7dc1023b07e6cca1b3b51827b1f33cdf31d56eef3bd3caa19b08593630f30c606d900982cce9e18426dff1', '王二', 'xiaowang@douban-demo.cn', '13800000008', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-23 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (9, 'yefeng', 'scrypt$9633ce9c63be10ebc3d957809fec4d84$00cf57b1b7e385d79c2b2414d90a5383dd2c40054b8abccfa293537b2b7ebf366af7688286fb198e34354203d87720f81c1355682d4b4973dde8e2d1e3811e98', '夜风', 'yefeng@douban-demo.cn', '13800000009', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-24 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (10, 'shudong', 'scrypt$e0610ac4e2dbf222b50149edba918687$20adc350851101561b387ab794da6a0494f50b0b41ce25482f19991ace1248bf59ee2260187f2b9e8a06b7f48a015d913c71b691f96d321a359b4c443ac6698d', '书洞', 'shudong@douban-demo.cn', '13800000010', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-25 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (11, 'nanfeng', 'scrypt$efcd85ef1846fe7caa016bdc3982177d$d7b95049fc4eb4099a8bd303a62d0df26b5e174d866560e58db88bb2b69eeefe7ddea9dde37a6aea1e77d7998a3d43ac774e98830bd938901192e929656686c1', '南风', 'nanfeng@douban-demo.cn', '13800000011', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-26 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (12, 'qingqing', 'scrypt$2797eee54e934f66eab6575b5aecc128$18042dc96bba48a9396a905d539034706c459fce53a5dd7673cb218c35eb0772cb5124eb947dbe4f0de61ab6c7989d7c4945885e6492d62b41d5f2bb9b767862', '青青子衿', 'qingqing@douban-demo.cn', '13800000012', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-27 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (1, 'admin', 'scrypt$3800f47ea16ce799863921a173ce64b5$cae28738bc18b47c711840290a152edd55c5b3c18e0c262ed6edaf1b26a9ae031f2c127147c8179364a089f95fe9724d8af78d46a9a142d144129cd29f270bac', '管理员·赵国庆', 'admin@douban-demo.cn', '13800000001', 'images/avatar/avatar-default.svg', 'admin', 1, '2026-11-14 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (2, 'zhaomovie', 'scrypt$94fe6d6679865e68f3e2ecfe22f956dd$8e6b696ba3b1dfeb12c818f2d5fc8c93c07f79818ac5942d87690c14dcc5fdf679d6e238af94a02a1600ca28ef00a2da23570dd8213121674b5f59c1ab391fc2', '光影捕手', 'movie@douban-demo.cn', '13800000002', 'images/avatar/avatar-02.svg', 'user', 1, '2026-12-08 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (3, 'zhaobook', 'scrypt$c6cb3205d97c59b9f30a3aa9b7cfd106$9fbb2f3b21117ba9de464b8bca67c02d2f8e910d0b471acdc725b66c23d28905653c1c060039b20852046d2aaab3472e3b0e89f5d7e6cd486a16205c3dc6de41', '深夜书虫', 'book@douban-demo.cn', '13800000003', 'images/avatar/avatar-03.svg', 'user', 1, '2026-12-10 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (4, 'zhaofilm', 'scrypt$d8a99edcbcd1560fe7a51dc4ba7cf4a8$4c67dd87f2c3878b359d38dfd3147d9c2c346106e019cb018c297c325a3c4331034ebc54c2f97d485f351cee262b9ebf6330d0e10ad78af953e0f0ac617d7cb0', '胶片爱好者', 'film@douban-demo.cn', '13800000004', 'images/avatar/avatar-04.svg', 'user', 1, '2026-12-13 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (5, 'jiangxiaoyu', 'scrypt$97217c8954652d83d7b9f7a606064e82$c46806e65dfc2ad5d9c429d70533b9fb6eb2b21aa72641b35eaa9360fc50f5c1782803ab36fcdf20fec0eec498bb62b01b658ad2b1aa3f7bbcd2969f17799ac7', '江声', 'jiangxiaoyu@douban-demo.cn', '13800000005', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-20 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (6, 'amovie', 'scrypt$57c68912687c51e792a4075f158ef8c5$ba158c9fe7cce9a2eaecbc1a352261063dfaaea369145342462e3688b2fbcf22182262e84a7867ed61b2ab5b0f163e2fd8da03df9e822205077b1a7b8e95a08b', '阿甘的巧克力', 'amovie@douban-demo.cn', '13800000006', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-21 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (7, 'lengyue', 'scrypt$9043a64f13e6887f60f1ceeeeae9efea$28898ade0286ad55ef215eef359380143ce72b17ac22efa7a8b6c5860e77dacc8b41900f0c14ca38917177aae64658747a89f50556c7aae1b9ee802f22cf3790', '冷月葬花魂', 'lengyue@douban-demo.cn', '13800000007', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-22 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (8, 'xiaowang', 'scrypt$d2235330abe078a5df42283a4025f34a$776e379dca9b16c9948296d6a171be168e865536300dcdf432e36dbe5ca698c26fc849493fc484720943dd1948e848bd6940f84eb6d7f75beba0f9fc1091c603', '王二', 'xiaowang@douban-demo.cn', '13800000008', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-23 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (9, 'yefeng', 'scrypt$0f36b3d512d3b906e09454ec4461d447$88a677df02b3bed2236e2f9cb3bf7b3dc04cf043ee84f49c1c4c5004d1530ab7506ce41f138ad0227c0035792f4d06e8e577e87bf26d5cd197eade932fd05ecc', '夜风', 'yefeng@douban-demo.cn', '13800000009', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-24 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (10, 'shudong', 'scrypt$351dbb3a8e7c46545b4cfb146c97e52d$acbcbf7476ce862cca6469c911158e801ce86c71073b697b2577254debc07f2d9f11d802e432039e20dcc6e998cb10f036ca0b75a0149c6dd3004983c0445d68', '书洞', 'shudong@douban-demo.cn', '13800000010', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-25 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (11, 'nanfeng', 'scrypt$afe1e2ab4133bf53071e9f268240e63e$9eb2e52bc6d524c52dca9b451ba29e098acaed85f59adf6c9f9af59a4c75a1adfa888bd3f3207975f73e0aed4a07e5f37d2e2d6b3f1ca3ad4647128acbe021bf', '南风', 'nanfeng@douban-demo.cn', '13800000011', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-26 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (12, 'qingqing', 'scrypt$e4d753d53ca1c89f403761d8223792eb$fd2ffde7e7c51e83c9ec239c322263d2620116ce4c5c2475ea1bc91243b6b02c45b37c297742c12213783483be227de057452e81e62872d5bd7f6341e5bed07d', '青青子衿', 'qingqing@douban-demo.cn', '13800000012', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-27 10:20:00');
 -- zhao_users：共 12 条测试数据
 
 -- ---------- 表：zhao_movies ----------
@@ -654,10 +654,62 @@ INSERT INTO zhao_favorites (fav_id, user_id, movie_id, book_id, created_at) VALU
 INSERT INTO zhao_favorites (fav_id, user_id, movie_id, book_id, created_at) VALUES (8, 4, 12, NULL, '2026-12-13 10:20:00');
 -- zhao_favorites：共 8 条测试数据
 
+-- ---------- 表：zhao_kb_files ----------
+DROP TABLE IF EXISTS zhao_kb_files;
+CREATE TABLE zhao_kb_files (
+  file_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  file_name   TEXT    NOT NULL,
+  file_type   TEXT    NOT NULL,
+  file_size   INTEGER NOT NULL DEFAULT 0,
+  chunk_count INTEGER NOT NULL DEFAULT 0,
+  char_count  INTEGER NOT NULL DEFAULT 0,
+  source      TEXT    NOT NULL DEFAULT 'upload',
+  created_at  TEXT    NOT NULL
+);
+
+INSERT INTO zhao_kb_files (file_id, file_name, file_type, file_size, chunk_count, char_count, source, created_at) VALUES (1, '豆瓣模仿站使用指南.txt', 'txt', 3896, 8, 1698, 'preset', '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_files (file_id, file_name, file_type, file_size, chunk_count, char_count, source, created_at) VALUES (2, '常见问题FAQ.md', 'md', 3357, 6, 1329, 'preset', '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_files (file_id, file_name, file_type, file_size, chunk_count, char_count, source, created_at) VALUES (3, '答辩部署说明.docx', 'docx', 711, 1, 226, 'upload', '2026-12-14 23:36:00');
+INSERT INTO zhao_kb_files (file_id, file_name, file_type, file_size, chunk_count, char_count, source, created_at) VALUES (4, '项目答辩幻灯片.pptx', 'pptx', 1341, 1, 184, 'upload', '2026-12-14 23:36:00');
+INSERT INTO zhao_kb_files (file_id, file_name, file_type, file_size, chunk_count, char_count, source, created_at) VALUES (5, '答辩注意事项.txt', 'txt', 211, 1, 77, 'upload', '2026-12-14 23:36:00');
+-- zhao_kb_files：共 5 条测试数据
+
+-- ---------- 表：zhao_kb_chunks ----------
+DROP TABLE IF EXISTS zhao_kb_chunks;
+CREATE TABLE zhao_kb_chunks (
+  chunk_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  file_id     INTEGER NOT NULL,
+  chunk_index INTEGER NOT NULL,
+  content     TEXT    NOT NULL,
+  char_count  INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT    NOT NULL,
+  FOREIGN KEY (file_id) REFERENCES zhao_kb_files (file_id) ON DELETE CASCADE
+);
+
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (1, 1, 1, '豆瓣 PC 端模仿站 · 使用指南一、项目简介本项目是《高级网页设计I》三级项目作品，项目名称「豆瓣 PC 端模仿与制作」，作者赵国庆，学号 24002120201。项目以豆瓣 PC 端为参照对象，使用原生 HTML、CSS、JavaScript 编写前端，后端使用 Node.js + Express + SQLite，不引入 Vue、React、jQuery、Bootstrap 等任何第三方框架或 CDN 资源。二、页面结构全站共 18 个页面。', 226, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (2, 1, 2, 'strap 等任何第三方框架或 CDN 资源。二、页面结构全站共 18 个页面。前台 14 个：首页 index.html、电影列表 movie.html、电影详情 movie-detail.html、图书列表 book.html、图书详情 book-detail.html、音乐频道 music.html、同城频道 city.html、小组频道 group.html、搜索页 search.html、登录 login.html、注册 register.html、个人中心 profile.html、AI 助手与知识库 ai.html、关于 about.html。', 282, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (3, 1, 3, 'le.html、AI 助手与知识库 ai.html、关于 about.html。后台 4 个：数据仪表盘 admin/dashboard.html、电影管理 admin/movie-manage.html、图书管理 admin/book-manage.html、用户管理 admin/user-manage.html。首页底部「项目页面导航」可以直达每一个页面。三、账号与登录点击右上角「登录 / 注册」进入账号页。注册要求用户名以字母开头，长度 4 到 16 位，密码必须同时包含字母和数字；', 247, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (4, 1, 4, '。注册要求用户名以字母开头，长度 4 到 16 位，密码必须同时包含字母和数字；登录需要输入 4 位图形验证码，验证码 120 秒内有效，点击图片可以刷新。登录成功后 token 保存在浏览器 localStorage，默认有效期 2 小时，过期后访问需要登录的页面会自动跳回登录页。四、收藏与观看标记在电影或图书详情页，登录后点击「加入收藏」即可收藏条目，个人中心「我的收藏」可以统一查看和取消。详情页收藏按钮下方有想看、在看、看过三个状态按钮，图书为想读、在读、读过，点击即可标记，再点一次取消标记。', 252, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (5, 1, 5, '在看、看过三个状态按钮，图书为想读、在读、读过，点击即可标记，再点一次取消标记。未登录点击这些按钮会提示先登录。五、短评与评分详情页可以写短评：选择 1 到 5 星并填写不少于 5 个字即可提交。每条短评右上角显示发表时间，下方有「有用」按钮，同一用户对同一条短评只能点一次。详情页「评分分布」按 5 星到 1 星统计人数与占比，数据由短评表实时计算，不是写死的静态图片。六、频道内容顶部导航有读书、电影、音乐、同城、小组五个频道。音乐频道是按电影评分排序的影视原声榜；同城频道是线下观影会与读书会，可以按城市筛选；', 258, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (6, 1, 6, '频道是按电影评分排序的影视原声榜；同城频道是线下观影会与读书会，可以按城市筛选；小组频道是讨论小组与最新话题；搜索页支持按关键词搜索电影和图书，并对关键词做高亮标记。七、后台管理管理员登录后，右上角用户菜单会出现「后台管理」入口。后台包含数据仪表盘和电影、图书、用户三个管理模块，均支持新增、编辑、删除、搜索与分页，仪表盘图表由统计接口的真实数据驱动。未登录或非管理员访问后台接口会返回 401 并被前端拦截。八、技术说明', 211, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (7, 1, 7, '数据驱动。未登录或非管理员访问后台接口会返回 401 并被前端拦截。八、技术说明后端所有接口以 /api 为前缀，端口 3000，统一返回 { code, message, data } 结构，code 为 0 表示成功，非 0 表示失败。前端所有请求由 js/zhao_common.js 的 zhaoRequest 统一封装，自动携带 token 并统一处理 401 与错误提示。数据库为 SQLite，共 9 张表：用户、电影、图书、短评、短评有用、观看标记、收藏、知识库文件、知识库片段。九、AI 助手与知识库', 259, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (8, 1, 8, '、短评、短评有用、观看标记、收藏、知识库文件、知识库片段。九、AI 助手与知识库全站右下角有 AI 智能客服挂件，可以询问高分电影、图书与使用问题。ai.html 提供完整的 AI 对话页面，支持多轮对话、模型切换、快捷提问；右侧知识库面板支持上传 docx、pptx、txt、md 文件，系统会解析正文、切块入库，提问时先检索知识库片段再交给大模型组织回答。浏览器控制台会打印发送给大模型的数据和接收到的数据，便于课程演示与检查。', 216, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (9, 2, 1, '# 豆瓣模仿站 · 常见问题 FAQ## 账号相关**问：注册时提示用户名不合法怎么办？**答：用户名必须以字母开头，只能包含字母、数字和下划线，长度 4 到 16 位。密码必须同时包含字母与数字，长度不少于 6 位。**问：登录验证码看不清？**答：点击验证码图片即可刷新，验证码 4 位，120 秒内有效，超时后需要刷新重新输入。**问：登录状态为什么会失效？**答：登录 token 默认有效期 2 小时，过期后访问个人中心、后台等需要登录的页面会自动跳转到登录页，重新登录即可。## 收藏与标记', 251, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (10, 2, 2, '个人中心、后台等需要登录的页面会自动跳转到登录页，重新登录即可。## 收藏与标记**问：怎样收藏一部电影？**答：登录后进入电影详情页，点击封面右侧的「加入收藏」按钮。收藏成功后在个人中心「我的收藏」列表可以看到，也可以在那里取消收藏。**问：想看、在看、看过有什么区别？**答：这是三种观看状态标记，互斥保存，点击其中一个会把状态改成它，再点一次取消标记。图书详情页对应的是想读、在读、读过。## 短评与评分**问：短评有字数要求吗？**答：有。', 224, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (11, 2, 3, '对应的是想读、在读、读过。## 短评与评分**问：短评有字数要求吗？**答：有。评分需要选择 1 到 5 星，短评正文不少于 5 个字，提交后立即出现在详情页短评区，并参与评分分布的统计。**问：评分分布是怎么算的？**答：评分分布按 5 星到 1 星分别统计短评条数与占比，数据由短评表实时聚合，新增或删除短评后分布会立刻变化。**问：「有用」按钮可以重复点吗？**答：不可以。同一用户对同一条短评只能点一次有用，重复点击不会重复计数。## 页面与导航**问：全站一共有多少个页面？**', 244, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (12, 2, 4, '次有用，重复点击不会重复计数。## 页面与导航**问：全站一共有多少个页面？**答：共 18 个页面，前台 14 个、后台 4 个。首页底部的「项目页面导航」以卡片形式列出全部页面入口，点击即可直达。**问：详情页地址里的 id 是什么？**答：详情页通过 URL 查询参数传参，例如 movie-detail.html?id=3 表示电影主键为 3 的条目，页面加载后调用接口按 id 查询数据。## 后台管理**问：为什么看不到「后台管理」入口？**答：只有角色为管理员（admin）的账号登录后才会显示入口。', 257, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (13, 2, 5, '后台管理」入口？**答：只有角色为管理员（admin）的账号登录后才会显示入口。普通用户只能访问前台页面。**问：后台能改哪些内容？**答：后台可以管理电影、图书、用户三类数据，都支持新增、编辑、删除、关键词搜索与分页；仪表盘展示条目数量、评分分布等统计图表。## AI 助手与知识库**问：AI 助手在没有密钥时还能用吗？**答：可以。未配置大模型密钥或调用失败时，系统会自动降级为「站内检索问答」，通过真实 SQL 查询电影、图书、短评数据来组织回答，内容依然与站内数据一致。**问：知识库支持哪些文件格式？**', 258, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (14, 2, 6, '短评数据来组织回答，内容依然与站内数据一致。**问：知识库支持哪些文件格式？**答：支持 docx、pptx、txt、md。旧版 .doc 与 .ppt 是二进制格式，需要在 Office 中另存为 docx 或 pptx；PDF 需要先转成 txt 或 docx 再上传。**问：知识库问答是怎么工作的？**答：上传文件后系统会解析正文并按段落切块入库。提问时先把问题拆成关键词，在全部片段中打分排序取前 3 条，拼成上下文交给大模型回答，并在回答下方列出引用的知识库片段。', 238, '2026-12-14 23:35:50');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (15, 3, 1, '赵国庆的项目部署说明一、运行环境：Node.js 24 以上，使用 node backend/server.js 启动，端口 3000。二、部署方式：本项目已发布到 Netlify 静态托管，使用 data 目录的 JSON 演示数据；腾讯云部署使用 Express 托管全部页面与接口。三、知识库文件支持 docx、pptx、txt、md 四种格式，上传后会自动切块入库。四、常见故障：端口被占用时先结束旧的 node 进程，再重新启动服务。', 222, '2026-12-14 23:36:00');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (16, 4, 1, '【第 1 页】 第一页：项目概况项目名称豆瓣 PC 端模仿与制作，作者赵国庆，学号 24002120201。【第 2 页】 第二页：技术选型前端原生 HTML CSS JavaScript，后端 Node.js 与 Express，数据库 SQLite。【第 3 页】 第三页：答辩要点强调评分项里的动画、扩展技术与创新性，现场演示 AI 客服与知识库问答。', 179, '2026-12-14 23:36:00');
+INSERT INTO zhao_kb_chunks (chunk_id, file_id, chunk_index, content, char_count, created_at) VALUES (17, 5, 1, '答辩注意事项演示前先启动后端服务，确认端口 3000 可以访问。演示顺序：首页动画、电影与图书列表、详情页短评与剧照、后台图表、AI 客服与知识库问答。', 76, '2026-12-14 23:36:00');
+-- zhao_kb_chunks：共 17 条测试数据
+
 -- ---------- 索引 ----------
 CREATE INDEX idx_books_title    ON zhao_books (title);
 CREATE UNIQUE INDEX idx_fav_user_book  ON zhao_favorites (user_id, book_id);
 CREATE UNIQUE INDEX idx_fav_user_movie ON zhao_favorites (user_id, movie_id);
+CREATE INDEX idx_kb_chunks_file ON zhao_kb_chunks (file_id);
 CREATE INDEX idx_mark_item ON zhao_marks (item_type, item_id);
 CREATE UNIQUE INDEX idx_mark_user_item ON zhao_marks (user_id, item_type, item_id);
 CREATE INDEX idx_movies_genres  ON zhao_movies (genres);
