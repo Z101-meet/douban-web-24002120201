@@ -734,6 +734,7 @@ button {
   font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .zhao_stat_num small {
@@ -858,7 +859,7 @@ button {
    ============================================================ */
 .zhao_grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 26px 22px;
 }
 
@@ -1473,7 +1474,7 @@ button {
   }
 
   .zhao_grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1534,7 +1535,7 @@ button {
   }
 
   .zhao_grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .zhao_rank {
@@ -1548,12 +1549,20 @@ button {
 
 @media (max-width: 720px) {
   .zhao_grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px 14px;
   }
 
   .zhao_stats_inner {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zhao_stat_item {
+    padding: 20px 12px;
+  }
+
+  .zhao_stat_num {
+    font-size: 23px;
   }
 
   .zhao_stat_item:nth-child(2) {
@@ -1762,7 +1771,7 @@ button {
 }
 
 .zhao_grid.is_wide {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 32px 26px;
 }
 
@@ -1771,7 +1780,7 @@ button {
 }
 
 .zhao_grid.is_related {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 /* ---------- 详情页 ---------- */
@@ -2102,11 +2111,11 @@ button {
 
 @media (max-width: 1200px) {
   .zhao_grid.is_wide {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .zhao_grid.is_related {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -2122,11 +2131,11 @@ button {
   }
 
   .zhao_grid.is_wide {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .zhao_grid.is_related {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .zhao_panel {
@@ -2159,7 +2168,15 @@ button {
 
   .zhao_grid.is_wide,
   .zhao_grid.is_related {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .zhao_grid,
+  .zhao_grid.is_wide,
+  .zhao_grid.is_related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
