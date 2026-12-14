@@ -1,0 +1,97 @@
+/*
+ * 姓名：赵国庆  学号：24002120201
+ * 文件：db/schema.js
+ * 创建时间：2026-12-14
+ * 说明：建表 SQL 定义（按执行顺序）。init-db.js 建库与 export-sql.js 导出 SQL 共用本文件，
+ *       保证数据库可按文档重建。共计 5 个实体：电影、图书、用户、评论、收藏。
+ */
+
+const ZHAO_SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS zhao_users (
+  user_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  username   TEXT    NOT NULL UNIQUE,
+  password   TEXT    NOT NULL,
+  nickname   TEXT    NOT NULL,
+  email      TEXT,
+  phone      TEXT,
+  avatar     TEXT,
+  role       TEXT    NOT NULL DEFAULT 'user',
+  status     INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS zhao_movies (
+  movie_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  title          TEXT    NOT NULL,
+  original_title TEXT,
+  cover          TEXT,
+  director       TEXT,
+  actors         TEXT,
+  year           INTEGER,
+  region         TEXT,
+  genres         TEXT,
+  duration       INTEGER,
+  rating         REAL,
+  rating_count   INTEGER,
+  summary        TEXT,
+  created_at     TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS zhao_books (
+  book_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  title        TEXT    NOT NULL,
+  author       TEXT,
+  publisher    TEXT,
+  publish_date TEXT,
+  cover        TEXT,
+  isbn         TEXT,
+  price        REAL,
+  rating       REAL,
+  rating_count INTEGER,
+  summary      TEXT,
+  created_at   TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS zhao_reviews (
+  review_id  INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  movie_id   INTEGER,
+  book_id    INTEGER,
+  score      INTEGER NOT NULL,
+  content    TEXT    NOT NULL,
+  created_at TEXT    NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE,
+  FOREIGN KEY (movie_id) REFERENCES zhao_movies (movie_id) ON DELETE CASCADE,
+  FOREIGN KEY (book_id) REFERENCES zhao_books (book_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS zhao_favorites (
+  fav_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  movie_id   INTEGER,
+  book_id    INTEGER,
+  created_at TEXT    NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE,
+  FOREIGN KEY (movie_id) REFERENCES zhao_movies (movie_id) ON DELETE CASCADE,
+  FOREIGN KEY (book_id) REFERENCES zhao_books (book_id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_movies_title   ON zhao_movies (title);
+CREATE INDEX IF NOT EXISTS idx_movies_genres  ON zhao_movies (genres);
+CREATE INDEX IF NOT EXISTS idx_books_title    ON zhao_books (title);
+CREATE INDEX IF NOT EXISTS idx_reviews_movie  ON zhao_reviews (movie_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_book   ON zhao_reviews (book_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_movie ON zhao_favorites (user_id, movie_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_book  ON zhao_favorites (user_id, book_id);
+`;
+
+/** 建表语句列表（供导出 SQL 与初始化复用，顺序即执行顺序） */
+const ZHAO_TABLE_NAMES = [
+  'zhao_users',
+  'zhao_movies',
+  'zhao_books',
+  'zhao_reviews',
+  'zhao_favorites'
+];
+
+module.exports = { ZHAO_SCHEMA_SQL, ZHAO_TABLE_NAMES };

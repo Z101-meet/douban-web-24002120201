@@ -1,0 +1,16 @@
+{
+  "name": "zhao-douban-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高级网页设计I三级项目 - 豆瓣PC端模仿 后端接口服务（Express + SQLite）",
+  "author": "赵国庆 24002120201",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init": "node db/init-db.js",
+    "export": "node db/export-sql.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
