@@ -129,8 +129,12 @@
 
 ## 四、本地运行步骤
 
-1. 环境要求：Node.js ≥ 18（使用内置 `node:sqlite`，无需编译数据库依赖）
-2. 安装后端依赖：`cd backend && npm install`
+**最快方式（推荐）**：双击根目录 [start-server.bat](start-server.bat)，脚本会自动安装依赖、启动服务并打开 http://localhost:3000/index.html（关闭窗口即停止服务）。
+
+手动方式：
+
+1. 环境要求：Node.js ≥ 24（本项目在 v24.18.0 上验证通过，使用内置 `node:sqlite`，无需编译数据库依赖）
+2. 安装后端依赖：`cd backend && npm install`（后端仅 `express` 一个第三方依赖）
 3. 配置环境变量：复制 `backend/.env.example` 为 `backend/.env`（大模型密钥选填）
 4. 启动服务：`node server.js`（首次启动自动建库并写入测试数据）
 5. 浏览器访问：`http://localhost:3000`（后台入口 `/admin/dashboard.html`）
