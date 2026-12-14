@@ -80,7 +80,7 @@ router.get('/hot', (req, res) => {
   const db = zhaoGetDb();
   const limit = Math.min(20, Number(req.query.limit) || 8);
   const list = db
-    .prepare('SELECT movie_id, title, original_title, cover, rating, year, genres, summary FROM zhao_movies ORDER BY rating DESC LIMIT ?')
+    .prepare('SELECT movie_id, title, original_title, cover, rating, rating_count, year, region, genres, duration, summary FROM zhao_movies ORDER BY rating DESC LIMIT ?')
     .all(limit);
   zhaoSendOk(res, { list });
 });

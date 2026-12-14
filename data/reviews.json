@@ -1,0 +1,152 @@
+{
+  "说明": "短评静态演示数据（详情页回退时用于展示评论数与评论列表）",
+  "作者": "赵国庆 24002120201",
+  "导出时间": "2026-12-14 14:17:15",
+  "total": 12,
+  "list": [
+    {
+      "review_id": 12,
+      "type": "book",
+      "item_id": 10,
+      "score": 4,
+      "content": "视角宏大，把七万年压缩进一本书，读完会对「人类」这个词产生陌生感。",
+      "created_at": "2026-12-13 10:20:00",
+      "user_id": 2,
+      "username": "zhaomovie",
+      "nickname": "光影捕手",
+      "avatar": "images/avatar/avatar-02.svg"
+    },
+    {
+      "review_id": 7,
+      "type": "movie",
+      "item_id": 24,
+      "score": 5,
+      "content": "笑着进去，哭着出来。程勇在法庭上的那段话，把这个时代的疼都说了。",
+      "created_at": "2026-12-13 10:20:00",
+      "user_id": 2,
+      "username": "zhaomovie",
+      "nickname": "光影捕手",
+      "avatar": "images/avatar/avatar-02.svg"
+    },
+    {
+      "review_id": 11,
+      "type": "book",
+      "item_id": 16,
+      "score": 5,
+      "content": "每次重读都有新发现，判词与诗句像谜面，曹雪芹把一整个时代缝进了大观园。",
+      "created_at": "2026-12-12 10:20:00",
+      "user_id": 3,
+      "username": "zhaobook",
+      "nickname": "深夜书虫",
+      "avatar": "images/avatar/avatar-03.svg"
+    },
+    {
+      "review_id": 6,
+      "type": "movie",
+      "item_id": 12,
+      "score": 5,
+      "content": "天台那场戏，两个身份错位的人对视，谁都没有赢。港片黄金时代的巅峰。",
+      "created_at": "2026-12-12 10:20:00",
+      "user_id": 3,
+      "username": "zhaobook",
+      "nickname": "深夜书虫",
+      "avatar": "images/avatar/avatar-03.svg"
+    },
+    {
+      "review_id": 10,
+      "type": "book",
+      "item_id": 6,
+      "score": 5,
+      "content": "两条线并行推进，越读到后面越冷。东野圭吾把「共犯」写成了最深的羁绊。",
+      "created_at": "2026-12-11 10:20:00",
+      "user_id": 4,
+      "username": "zhaofilm",
+      "nickname": "胶片爱好者",
+      "avatar": "images/avatar/avatar-04.svg"
+    },
+    {
+      "review_id": 5,
+      "type": "movie",
+      "item_id": 8,
+      "score": 4,
+      "content": "结构精巧到像一枚齿轮，梦境层层嵌套，最后那个陀螺转得人心慌。",
+      "created_at": "2026-12-11 10:20:00",
+      "user_id": 4,
+      "username": "zhaofilm",
+      "nickname": "胶片爱好者",
+      "avatar": "images/avatar/avatar-04.svg"
+    },
+    {
+      "review_id": 9,
+      "type": "book",
+      "item_id": 3,
+      "score": 5,
+      "content": "黑暗森林法则一出来，整个宇宙的写法都被改写了。中国科幻的天花板。",
+      "created_at": "2026-12-10 10:20:00",
+      "user_id": 2,
+      "username": "zhaomovie",
+      "nickname": "光影捕手",
+      "avatar": "images/avatar/avatar-02.svg"
+    },
+    {
+      "review_id": 4,
+      "type": "movie",
+      "item_id": 6,
+      "score": 5,
+      "content": "小时候看是奇幻冒险，长大后再看全是成年人的隐喻：名字、工作、贪欲，还有回不去的来路。",
+      "created_at": "2026-12-10 10:20:00",
+      "user_id": 2,
+      "username": "zhaomovie",
+      "nickname": "光影捕手",
+      "avatar": "images/avatar/avatar-02.svg"
+    },
+    {
+      "review_id": 3,
+      "type": "movie",
+      "item_id": 2,
+      "score": 5,
+      "content": "张国荣的程蝶衣是华语影史最无法复制的角色，人戏不分四个字被他演成了命。",
+      "created_at": "2026-12-09 10:20:00",
+      "user_id": 3,
+      "username": "zhaobook",
+      "nickname": "深夜书虫",
+      "avatar": "images/avatar/avatar-03.svg"
+    },
+    {
+      "review_id": 2,
+      "type": "movie",
+      "item_id": 1,
+      "score": 5,
+      "content": "每年重看一遍，每次都在安迪爬出下水道张开双臂的那一幕起鸡皮疙瘩。",
+      "created_at": "2026-12-09 10:20:00",
+      "user_id": 4,
+      "username": "zhaofilm",
+      "nickname": "胶片爱好者",
+      "avatar": "images/avatar/avatar-04.svg"
+    },
+    {
+      "review_id": 8,
+      "type": "book",
+      "item_id": 1,
+      "score": 5,
+      "content": "余华的笔冷得像刀，读完《活着》才明白，活着不需要理由，活着本身就是理由。",
+      "created_at": "2026-12-08 10:20:00",
+      "user_id": 3,
+      "username": "zhaobook",
+      "nickname": "深夜书虫",
+      "avatar": "images/avatar/avatar-03.svg"
+    },
+    {
+      "review_id": 1,
+      "type": "movie",
+      "item_id": 1,
+      "score": 5,
+      "content": "希望是美好的事物，也许是人间至善，而美好的事物永不消逝。二十年凿出的那条隧道，是我看过最浪漫的坚持。",
+      "created_at": "2026-12-08 10:20:00",
+      "user_id": 2,
+      "username": "zhaomovie",
+      "nickname": "光影捕手",
+      "avatar": "images/avatar/avatar-02.svg"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣 PC 端模仿 —— 电影、图书推荐与评分社区（高级网页设计I 三级项目，赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣 · 首页推荐 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="index">
+  <!-- 公共页头（由 js/zhao_common.js 渲染） -->
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <!-- ==================== 首页轮播（Hero） ==================== -->
+    <section class="zhao_hero" id="zhao_hero">
+      <canvas id="zhao_hero_canvas" class="zhao_hero_canvas" aria-hidden="true"></canvas>
+      <div class="zhao_container zhao_hero_inner" id="zhao_hero_slides">
+        <div class="zhao_hero_slide is_active">
+          <div class="zhao_hero_text">
+            <span class="zhao_hero_badge">正在加载推荐内容…</span>
+            <h1 class="zhao_hero_title">豆瓣 · 好电影与好书</h1>
+            <p class="zhao_hero_desc">正在从后端接口读取数据，请稍候。</p>
+          </div>
+        </div>
+      </div>
+      <button class="zhao_hero_arrow is_prev" id="zhao_hero_prev" type="button" aria-label="上一张">
+        <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-left"></use></svg>
+      </button>
+      <button class="zhao_hero_arrow is_next" id="zhao_hero_next" type="button" aria-label="下一张">
+        <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-right"></use></svg>
+      </button>
+      <div class="zhao_hero_dots" id="zhao_hero_dots"></div>
+    </section>
+
+    <!-- ==================== 数据统计条 ==================== -->
+    <section class="zhao_stats" aria-label="站点数据统计">
+      <div class="zhao_container">
+        <div class="zhao_stats_inner">
+          <div class="zhao_stat_item">
+            <div class="zhao_stat_num" data-stat="movies">0</div>
+            <div class="zhao_stat_label">收录电影</div>
+          </div>
+          <div class="zhao_stat_item">
+            <div class="zhao_stat_num" data-stat="books">0</div>
+            <div class="zhao_stat_label">收录图书</div>
+          </div>
+          <div class="zhao_stat_item">
+            <div class="zhao_stat_num" data-stat="genres">0</div>
+            <div class="zhao_stat_label">电影分类</div>
+          </div>
+          <div class="zhao_stat_item">
+            <div class="zhao_stat_num" data-stat="ratings">0</div>
+            <div class="zhao_stat_label">累计评价（人次）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="zhao_container">
+      <!-- ==================== 电影推荐 ==================== -->
+      <section class="zhao_section zhao_reveal">
+        <div class="zhao_section_head">
+          <h2 class="zhao_section_title">电影推荐<small>为你挑选值得看的好片</small></h2>
+          <div class="zhao_tabs" id="zhao_movie_tabs" role="tablist">
+            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">热门推荐</button>
+            <button class="zhao_tab" type="button" data-sort="latest" role="tab">最新上映</button>
+            <button class="zhao_tab" type="button" data-sort="rating" role="tab">高分榜单</button>
+          </div>
+          <a class="zhao_section_more" href="movie.html">全部电影
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
+          </a>
+        </div>
+        <div class="zhao_grid" id="zhao_movie_grid">
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 图书推荐 ==================== -->
+      <section class="zhao_section zhao_reveal">
+        <div class="zhao_section_head">
+          <h2 class="zhao_section_title">图书推荐<small>深夜书单，慢慢读</small></h2>
+          <div class="zhao_tabs" id="zhao_book_tabs" role="tablist">
+            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">最受关注</button>
+            <button class="zhao_tab" type="button" data-sort="rating" role="tab">高分好书</button>
+          </div>
+          <a class="zhao_section_more" href="book.html">全部图书
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
+          </a>
+        </div>
+        <div class="zhao_grid" id="zhao_book_grid">
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+          <div class="zhao_skeleton" style="height: 236px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 电影口碑榜 ==================== -->
+      <section class="zhao_section zhao_reveal">
+        <div class="zhao_section_head">
+          <h2 class="zhao_section_title">电影口碑榜<small>评分由高到低</small></h2>
+          <a class="zhao_section_more" href="movie.html?sort=rating">查看完整榜单
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
+          </a>
+        </div>
+        <div class="zhao_rank" id="zhao_rank_list">
+          <div class="zhao_skeleton" style="height: 84px; grid-column: span 2;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 分类浏览 ==================== -->
+      <section class="zhao_section zhao_reveal">
+        <div class="zhao_section_head">
+          <h2 class="zhao_section_title">分类浏览<small>按类型发现电影</small></h2>
+        </div>
+        <div class="zhao_genres" id="zhao_genre_list">
+          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
+          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
+          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 公共页脚（由 js/zhao_common.js 渲染） -->
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_index.js"></script>
+</body>
+</html>
