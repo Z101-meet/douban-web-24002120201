@@ -174,7 +174,9 @@ async function zhaoAiSend(zhaoText) {
       console.log('[AI 接收] POST /api/chat/ai 响应体：', JSON.stringify(zhaoData, null, 2));
 
       zhaoRemoveTyping();
-      const zhaoSource = zhaoData.source === 'llm' ? `大模型生成 · ${zhaoData.model}` : '站内检索问答 · 未调用大模型';
+      const zhaoSource = zhaoData.source === 'llm'
+        ? `大模型生成 · ${zhaoData.model}${zhaoData.cached ? ' · 命中缓存' : ''}`
+        : '站内检索问答 · 未调用大模型';
       zhaoAiAppend('assistant', zhaoAiFormat(zhaoData.reply), zhaoSource);
       if (zhaoData.notice) {
         console.warn('[AI 提示]', zhaoData.notice);
@@ -194,7 +196,7 @@ async function zhaoAiSend(zhaoText) {
       zhaoRemoveTyping();
       const zhaoHits = zhaoData.hits || [];
       const zhaoSource = zhaoData.source === 'llm'
-        ? `知识库检索 ${zhaoHits.length} 段 + ${zhaoData.model}`
+        ? `知识库检索 ${zhaoHits.length} 段 + ${zhaoData.model}${zhaoData.cached ? ' · 命中缓存' : ''}`
         : `知识库检索 ${zhaoHits.length} 段 · 未调用大模型`;
       zhaoAiAppend('assistant', zhaoAiFormat(zhaoData.answer), zhaoSource, zhaoAiHits(zhaoHits));
       if (zhaoData.notice) {
