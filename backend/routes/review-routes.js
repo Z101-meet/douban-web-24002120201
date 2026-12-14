@@ -36,6 +36,29 @@ router.get('/list', (req, res) => {
   zhaoSendOk(res, { total, page, size, avg_score: avg ? Number(avg.toFixed(1)) : 0, list });
 });
 
+/** 我的短评：联表取电影 / 图书标题与封面（个人中心使用） */
+router.get('/my', zhaoRequireAuth, (req, res) => {
+  const db = zhaoGetDb();
+  const { page, size, offset } = zhaoParsePage(req.query);
+  const userId = req.zhaoUser.user_id;
+  const total = db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews WHERE user_id = ?').get(userId).c;
+  const list = db
+    .prepare(
+      `SELECT r.review_id, r.score, r.content, r.created_at,
+              CASE WHEN r.movie_id IS NOT NULL THEN 'movie' ELSE 'book' END AS type,
+              COALESCE(r.movie_id, r.book_id) AS item_id,
+              COALESCE(m.title, b.title) AS title,
+              COALESCE(m.cover, b.cover) AS cover
+       FROM zhao_reviews r
+       LEFT JOIN zhao_movies m ON m.movie_id = r.movie_id
+       LEFT JOIN zhao_books b ON b.book_id = r.book_id
+       WHERE r.user_id = ?
+       ORDER BY r.created_at DESC LIMIT ? OFFSET ?`
+    )
+    .all(userId, size, offset);
+  zhaoSendOk(res, { total, page, size, list });
+});
+
 /** 发表评论 */
 router.post('/add', zhaoRequireAuth, (req, res) => {
   const { id, type = 'movie', score = 5, content = '' } = req.body || {};
