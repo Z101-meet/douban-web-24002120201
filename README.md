@@ -32,10 +32,10 @@
 | # | 文件 | 名称 | 层级 | 状态 |
 |---|------|------|------|------|
 | 1 | index.html | 首页 | 一级 | 已完成（阶段2） |
-| 2 | movie.html | 电影列表页 | 二级 | 待开发 |
-| 3 | movie-detail.html | 电影详情页 | 三级（URL 传参） | 待开发 |
-| 4 | book.html | 图书列表页 | 二级 | 待开发 |
-| 5 | book-detail.html | 图书详情页 | 三级（URL 传参） | 待开发 |
+| 2 | movie.html | 电影列表页 | 二级 | 已完成（阶段3） |
+| 3 | movie-detail.html | 电影详情页 | 三级（URL 传参） | 已完成（阶段3） |
+| 4 | book.html | 图书列表页 | 二级 | 已完成（阶段3） |
+| 5 | book-detail.html | 图书详情页 | 三级（URL 传参） | 已完成（阶段3） |
 | 6 | search.html | 搜索结果页 | 自选 | 待开发 |
 | 7 | login.html | 登录页 | 必选 | 待开发 |
 | 8 | register.html | 注册页 | 必选 | 待开发 |
