@@ -84,7 +84,7 @@
 
 - Gitee：https://gitee.com/zhaoguoqing0201/douban-web-24002120201
 - GitHub：https://github.com/Z101-meet/douban-web-24002120201
-- Netlify：（待部署）
+- Netlify：https://glittery-arithmetic-7d2a49.netlify.app/ （纯静态演示，列表与详情读取 `data/*.json` 回退数据）
 
 ## 六、Git 提交说明
 
