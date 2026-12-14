@@ -26,6 +26,7 @@
 | 条目详情页评分区与「5 星→1 星」占比条 | 均分 + 星级 + **评分分布直方图**（真实短评聚合） | `movie-detail.html`、`book-detail.html` |
 | 「想看 / 在看 / 看过」（图书为想读 / 在读 / 读过） | 三态标记按钮，登录后写入数据库，可再次点击取消 | `/api/mark/*` |
 | 短评的星级、发表时间与「有用」 | 短评列表含星级、日期、有用数，点击「有用」+1 并置灰 | `/api/review/stats`、`/api/review/useful` |
+| 电影详情页的剧照图集与预告片入口 | 每部电影 6 张本地 SVG 剧照，点击开灯箱（← → 切换、Esc 关闭），另有预告片占位弹窗 | `images/still/`、`js/zhao_detail.js` |
 | 个人中心（我的收藏 / 我的短评） | 侧栏视图切换 + 分页列表 + 资料修改 | `profile.html` |
 | 登录注册与图形验证码 | 验证码 + scrypt 密码加密 + token 鉴权 | `login.html`、`register.html` |
 
