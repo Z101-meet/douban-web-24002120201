@@ -1,0 +1,54 @@
+/*
+ * 姓名：赵国庆  学号：24002120201
+ * 文件：server.js
+ * 创建时间：2026-12-14
+ * 说明：Express 服务入口。职责：
+ *       1. 首次启动时若数据库不存在则自动建库并写入测试数据
+ *       2. 静态托管前端页面（项目根目录），实现前后端同源访问
+ *       3. 挂载全部接口路由，统一 404 与异常处理
+ */
+const path = require('path');
+const fs = require('fs');
+const express = require('express');
+const zhaoConfig = require('./config');
+const { ZHAO_DB_FILE } = require('./db/database');
+
+// 首次启动自动初始化数据库
+if (!fs.existsSync(ZHAO_DB_FILE)) {
+  const { zhaoInitDatabase } = require('./db/init-db');
+  const counts = zhaoInitDatabase();
+  console.log(`[init] 已自动创建数据库并写入测试数据：电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 用户 ${counts.users} 条`);
+}
+
+const zhaoApp = express();
+zhaoApp.use(express.json({ limit: '1mb' }));
+zhaoApp.use(express.urlencoded({ extended: false }));
+
+// 接口路由
+zhaoApp.use('/api/movies', require('./routes/movie-routes'));
+zhaoApp.use('/api/books', require('./routes/book-routes'));
+zhaoApp.use('/api/user', require('./routes/user-routes'));
+zhaoApp.use('/api/favorite', require('./routes/favorite-routes'));
+zhaoApp.use('/api/review', require('./routes/review-routes'));
+zhaoApp.use('/api/admin', require('./routes/admin-routes'));
+zhaoApp.use('/api/chat', require('./routes/chat-routes'));
+
+// 前端静态资源（项目根目录）
+const ZHAO_WEB_ROOT = path.join(__dirname, '..');
+zhaoApp.use(express.static(ZHAO_WEB_ROOT, { extensions: ['html'] }));
+
+// 接口 404
+zhaoApp.use('/api', (req, res) => {
+  res.status(404).json({ code: 404, message: `接口不存在：${req.method} ${req.originalUrl}`, data: null });
+});
+
+// 统一异常处理
+zhaoApp.use((error, req, res, next) => {
+  console.error('[error]', error);
+  res.status(500).json({ code: 500, message: '服务器内部错误', data: null });
+});
+
+zhaoApp.listen(zhaoConfig.port, () => {
+  console.log(`服务已启动：http://localhost:${zhaoConfig.port}`);
+  console.log(`后台入口：http://localhost:${zhaoConfig.port}/admin/dashboard.html`);
+});
