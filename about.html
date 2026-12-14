@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 项目说明：技术栈、页面清单、评分点对照与开发过程（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>关于项目 · 技术栈与开发过程 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="about">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <section class="zhao_about_hero">
+      <div class="zhao_container zhao_about_hero_inner">
+        <div>
+          <span class="zhao_about_tag">《高级网页设计I》三级项目 · 课程号 52001CC0DM</span>
+          <h1 class="zhao_about_title">豆瓣 PC 端模仿与制作</h1>
+          <p class="zhao_about_desc">
+            以豆瓣 PC 端为模仿对象，使用原生 HTML / CSS / JavaScript 与 Express + SQLite 从零实现一个
+            影视 / 图书评分社区：前台 10 个页面 + 后台 4 个管理页面，共 26 个接口，图表数据真实来自数据库，
+            并接入大模型实现 AI 智能客服问答。
+          </p>
+          <div class="zhao_about_actions">
+            <a class="zhao_btn" href="index.html">进入首页</a>
+            <a class="zhao_btn is_ghost" href="#tech">查看技术栈</a>
+            <button class="zhao_btn is_light" type="button" id="zhao_about_chat">咨询 AI 客服</button>
+          </div>
+        </div>
+        <div class="zhao_about_card">
+          <h3>项目信息</h3>
+          <div class="zhao_about_info">
+            <div class="zhao_about_info_row"><span>姓名</span><b>赵国庆</b></div>
+            <div class="zhao_about_info_row"><span>学号</span><b>24002120201</b></div>
+            <div class="zhao_about_info_row"><span>班级</span><b>计算机24001</b></div>
+            <div class="zhao_about_info_row"><span>选题来源</span><b>给定题目：豆瓣</b></div>
+            <div class="zhao_about_info_row"><span>所选端</span><b>PC 端</b></div>
+            <div class="zhao_about_info_row"><span>后端路径</span><b>路径 A（Express + SQLite）</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="zhao_container zhao_about_main">
+      <section class="zhao_about_section zhao_reveal">
+        <div class="zhao_about_section_head">
+          <h2>项目概况</h2>
+          <p>一个可真实运行的评分社区，而不是静态展示页面</p>
+        </div>
+        <div class="zhao_about_stats">
+          <div class="zhao_about_stat"><b data-count="14">0</b><span>页面总数（前台 10 + 后台 4）</span></div>
+          <div class="zhao_about_stat"><b data-count="26">0</b><span>后端接口（统一 code/message/data）</span></div>
+          <div class="zhao_about_stat"><b data-count="5">0</b><span>数据库表（用户 / 电影 / 图书 / 短评 / 收藏）</span></div>
+          <div class="zhao_about_stat"><b data-count="7">0</b><span>开发阶段（阶段 0 – 阶段 6）</span></div>
+        </div>
+        <p class="zhao_about_note">
+          本站所有数据都存放在 SQLite 数据库中，封面与头像是本地生成的 SVG 素材；页面不引入任何框架、任何 CDN，
+          图标使用自建 SVG sprite，动画使用 CSS transition / @keyframes 与 Canvas 实现。
+        </p>
+      </section>
+
+      <section class="zhao_about_section zhao_reveal" id="tech">
+        <div class="zhao_about_section_head">
+          <h2>技术栈</h2>
+          <p>全部为课程要求范围内的原生技术实现</p>
+        </div>
+        <div class="zhao_about_grid">
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-grid"></use></svg></span>
+            <h3>页面与语义化结构</h3>
+            <ul>
+              <li>HTML5 语义标签与合理层级</li>
+              <li>前台页面覆盖一级 / 二级 / 三级层级</li>
+              <li>详情页通过 URL 参数传参</li>
+            </ul>
+          </article>
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-star"></use></svg></span>
+            <h3>样式与布局</h3>
+            <ul>
+              <li>Flex + Grid 响应式布局</li>
+              <li>CSS 变量统一主题色与圆角阴影</li>
+              <li>媒体查询适配窄屏</li>
+            </ul>
+          </article>
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-play"></use></svg></span>
+            <h3>交互脚本</h3>
+            <ul>
+              <li>原生 ES6+，无 jQuery / 框架</li>
+              <li>统一请求封装，自动携带 token</li>
+              <li>轮播、选项卡、分页、滚动入场等效果</li>
+            </ul>
+          </article>
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-message"></use></svg></span>
+            <h3>后端服务</h3>
+            <ul>
+              <li>Node.js + Express，7 个路由模块</li>
+              <li>统一响应 <code>{code, message, data}</code></li>
+              <li>HMAC 签名 token 鉴权，未登录 401</li>
+            </ul>
+          </article>
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-book"></use></svg></span>
+            <h3>数据存储</h3>
+            <ul>
+              <li>SQLite 真实数据库，5 张 zhao_ 前缀表</li>
+              <li>密码使用 scrypt 加盐哈希存储</li>
+              <li>提供 SQL 导出文件可一键重建</li>
+            </ul>
+          </article>
+          <article class="zhao_tech_card">
+            <span class="zhao_tech_icon"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-film"></use></svg></span>
+            <h3>图表与 AI</h3>
+            <ul>
+              <li>ECharts 5.5.1 本地文件引入</li>
+              <li>后台仪表盘统计图数据来自数据库</li>
+              <li>大模型 AI 客服，未配置密钥时本地兜底</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="zhao_about_section zhao_reveal" id="pages">
+        <div class="zhao_about_section_head">
+          <h2>页面清单</h2>
+          <p>前台 10 页 + 后台 4 页，均可通过导航或链接访问</p>
+        </div>
+        <div class="zhao_about_table_wrap">
+          <table class="zhao_about_table">
+            <thead>
+              <tr><th>页面</th><th>文件</th><th>主要功能</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>首页</td><td>index.html</td><td>焦点轮播、推荐选项卡、口碑榜、分类入口、Canvas 粒子背景</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>电影列表</td><td>movie.html</td><td>类型筛选、排序切换、分页，条件同步地址栏</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>电影详情</td><td>movie-detail.html</td><td>海报信息、收藏切换、短评分页、相关推荐</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>图书列表</td><td>book.html</td><td>排序切换、分页、卡片式列表</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>图书详情</td><td>book-detail.html</td><td>出版信息、收藏切换、短评与推荐</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>搜索</td><td>search.html</td><td>电影 / 图书结果切换、关键词高亮、分页</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>登录</td><td>login.html</td><td>图形验证码、失败重试、登录后按 redirect 回跳</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>注册</td><td>register.html</td><td>前后端一致的校验规则、注册后引导登录</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>个人中心</td><td>profile.html</td><td>资料修改、我的收藏（电影 / 图书）、我的短评</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>关于</td><td>about.html</td><td>项目说明、技术栈、评分点对照、开发过程</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>后台仪表盘</td><td>admin/dashboard.html</td><td>核心统计卡 + 3 个 ECharts 图表（真实数据）</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>电影管理</td><td>admin/movie-manage.html</td><td>列表、搜索、分页、新增 / 编辑 / 删除</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>图书管理</td><td>admin/book-manage.html</td><td>列表、搜索、分页、新增 / 编辑 / 删除</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>用户管理</td><td>admin/user-manage.html</td><td>账号搜索、角色与状态维护、删除保护</td><td><span class="zhao_about_status">已完成</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="zhao_about_section zhao_reveal" id="score">
+        <div class="zhao_about_section_head">
+          <h2>评分点对照</h2>
+          <p>对照课程评分要求逐项自查的实现情况</p>
+        </div>
+        <div class="zhao_about_table_wrap">
+          <table class="zhao_about_table">
+            <thead>
+              <tr><th>评分项</th><th>要求</th><th>本站实现</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>页面数量</td><td>前端不少于 8 个页面</td><td>前台 10 个 + 后台 4 个，共 14 个</td></tr>
+              <tr><td>接口数量</td><td>不少于 5 个接口</td><td>26 个接口，覆盖列表、详情、搜索、登录、收藏、短评、后台与 AI</td></tr>
+              <tr><td>JavaScript 效果</td><td>不少于 6 处</td><td>轮播、选项卡、筛选排序、分页、数字滚动、滚动入场、客服对话等</td></tr>
+              <tr><td>动画效果</td><td>不少于 3 处，覆盖 2 种技术</td><td>CSS transition 过渡、@keyframes 关键帧、Canvas 粒子动画</td></tr>
+              <tr><td>自定义图标</td><td>不少于 3 个</td><td>自建 SVG sprite 共 14 个图标，全站通过 &lt;use&gt; 引用</td></tr>
+              <tr><td>密码与验证码</td><td>密码加密、图形验证码</td><td>scrypt 加盐哈希；服务端生成 SVG 图形验证码，120 秒有效</td></tr>
+              <tr><td>后台管理</td><td>不少于 3 个实体 CRUD</td><td>电影 / 图书 / 用户三个实体，含搜索、分页与弹窗表单</td></tr>
+              <tr><td>权限拦截</td><td>未登录访问后台被拦截</td><td>后台接口统一返回 HTTP 401，后台页面自动跳转登录页</td></tr>
+              <tr><td>ECharts 图表</td><td>图表数据真实</td><td>仪表盘 3 个图表的统计全部来自 SQLite 真实查询</td></tr>
+              <tr><td>LLM 调用</td><td>接入大模型</td><td>服务端调用兼容 OpenAI 协议的大模型，密钥仅存于后端 .env</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="zhao_about_section zhao_reveal" id="timeline">
+        <div class="zhao_about_section_head">
+          <h2>开发过程</h2>
+          <p>按阶段推进，每个阶段结束都提交一次 Git 记录</p>
+        </div>
+        <div class="zhao_timeline">
+          <div class="zhao_timeline_item">
+            <b>阶段 0 · 项目骨架</b>
+            <p>确立目录结构、命名规范（zhao_ 前缀）与代码风格，编写 README 与 .gitignore。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 1 · 数据库与接口</b>
+            <p>SQLite 建 5 张表并写入测试数据，完成后端 26 个接口与 token 鉴权、密码加密、图形验证码。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 2 · 公共资源与首页</b>
+            <p>生成 46 个本地 SVG 素材，编写全站公共样式与公共脚本，完成首页轮播、选项卡与 Canvas 动效。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 3 · 列表与详情页</b>
+            <p>电影 / 图书列表支持筛选排序分页，详情页支持收藏切换与分页短评、相关推荐。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 4 · 账号与搜索</b>
+            <p>登录注册、个人中心（资料 / 收藏 / 短评）与搜索结果页，打通完整登录态链路。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 5 · 后台管理</b>
+            <p>ECharts 仪表盘与电影 / 图书 / 用户三个实体的增删改查，未登录访问返回 401。</p>
+          </div>
+          <div class="zhao_timeline_item">
+            <b>阶段 6 · 关于页与 AI 客服</b>
+            <p>补充项目说明页，并在全站加入悬浮 AI 智能客服，支持多轮对话与离线兜底回复。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="zhao_about_section zhao_reveal" id="docs">
+        <div class="zhao_about_section_head">
+          <h2>文档与源码</h2>
+          <p>课程要求的三份文档与仓库地址</p>
+        </div>
+        <div class="zhao_about_links">
+          <a class="zhao_about_link" href="https://gitee.com/zhaoguoqing0201/douban-web-24002120201" target="_blank" rel="noopener">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-right"></use></svg>Gitee 仓库
+          </a>
+          <a class="zhao_about_link" href="https://github.com/Z101-meet/douban-web-24002120201" target="_blank" rel="noopener">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-right"></use></svg>GitHub 仓库
+          </a>
+          <a class="zhao_about_link" href="24002120201-赵国庆-interface.md">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-message"></use></svg>接口文档
+          </a>
+          <a class="zhao_about_link" href="24002120201-赵国庆-database.md">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-book"></use></svg>数据库文档
+          </a>
+          <a class="zhao_about_link" href="24002120201-赵国庆.sql">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-grid"></use></svg>SQL 初始化脚本
+          </a>
+          <a class="zhao_about_link" href="README.md">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-film"></use></svg>README 说明
+          </a>
+          <a class="zhao_about_link" href="admin/dashboard.html">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-grid"></use></svg>后台仪表盘
+          </a>
+          <a class="zhao_about_link" href="24002120201-赵国庆-prompt.md">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-edit"></use></svg>AI 提示词记录
+          </a>
+        </div>
+        <p class="zhao_about_note">
+          本站为《高级网页设计I》课程作业，仅用于教学演示与学习交流，不用于任何商业用途；
+          「豆瓣」及相关内容的著作权归原权利人所有。页面中的电影与图书信息为演示数据。
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_about.js"></script>
+</body>
+</html>

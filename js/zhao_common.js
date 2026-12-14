@@ -786,7 +786,183 @@ function zhaoInitReveal(zhaoRoot = document) {
 }
 
 /* ============================================================
-   九、公共初始化（DOM 就绪后自动执行）
+   九、AI 智能客服挂件（全站悬浮，后台页面不显示）
+   ============================================================ */
+const ZHAO_CHAT_QUICK = ['推荐几部高分电影', '有哪些高分图书', '怎么收藏条目', '后台管理在哪里'];
+
+const zhaoChatState = { history: [], sending: false, inited: false };
+
+/** 生成一条对话气泡 */
+function zhaoChatBubble(zhaoRole, zhaoText, zhaoMeta = '') {
+  const zhaoContent = zhaoEscape(zhaoText).replace(/\n/g, '<br>');
+  return `<div class="zhao_chat_msg${zhaoRole === 'user' ? ' is_user' : ''}">
+    <span class="zhao_chat_msg_avatar">${zhaoRole === 'user' ? '我' : 'AI'}</span>
+    <div class="zhao_chat_msg_main">
+      <div class="zhao_chat_bubble">${zhaoContent}</div>
+      ${zhaoMeta ? `<div class="zhao_chat_meta">${zhaoEscape(zhaoMeta)}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+/** 滚动到对话底部 */
+function zhaoChatScroll() {
+  const zhaoBody = document.getElementById('zhao_chat_body');
+  if (zhaoBody) {
+    zhaoBody.scrollTop = zhaoBody.scrollHeight;
+  }
+}
+
+/** 展开 / 收起客服面板 */
+function zhaoToggleChat(zhaoOpen) {
+  const zhaoBox = document.getElementById('zhao_chat');
+  const zhaoPanel = document.getElementById('zhao_chat_panel');
+  if (!zhaoBox || !zhaoPanel) {
+    return;
+  }
+  zhaoBox.classList.toggle('is_open', zhaoOpen);
+  zhaoPanel.setAttribute('aria-hidden', zhaoOpen ? 'false' : 'true');
+  if (zhaoOpen) {
+    zhaoChatScroll();
+    setTimeout(() => document.getElementById('zhao_chat_input').focus(), 260);
+  }
+}
+
+/** 离线兜底回复：后端不可用（纯静态托管）时仍能演示客服问答 */
+function zhaoChatOfflineReply(zhaoMessage) {
+  const zhaoText = String(zhaoMessage || '');
+  if (/收藏/.test(zhaoText)) {
+    return '登录后在电影或图书详情页点击「收藏」按钮即可加入我的收藏，个人中心可统一查看。';
+  }
+  if (/登录|注册|账号/.test(zhaoText)) {
+    return '点击右上角「登录 / 注册」进入账号页，登录需要输入 4 位图形验证码。';
+  }
+  if (/评分|短评|评论/.test(zhaoText)) {
+    return '在详情页底部选择星级并填写不少于 5 个字的短评即可提交。';
+  }
+  if (/后台|管理/.test(zhaoText)) {
+    return '管理员登录后可在右上角用户菜单进入后台，管理电影、图书、用户并查看统计图表。';
+  }
+  if (/图书|书/.test(zhaoText)) {
+    return '图书页按评分与热度排序，详情页有内容简介与读者短评，可以先从《活着》《乡土中国》看起。';
+  }
+  return '当前为离线演示模式，可以先看看《肖申克的救赎》《我不是药神》等高口碑电影，启动后端服务后可获得大模型回答。';
+}
+
+/** 发送问题 */
+async function zhaoChatSend(zhaoText) {
+  const zhaoMessage = String(zhaoText || '').trim();
+  if (!zhaoMessage || zhaoChatState.sending) {
+    return;
+  }
+  zhaoChatState.sending = true;
+  const zhaoBody = document.getElementById('zhao_chat_body');
+  const zhaoInput = document.getElementById('zhao_chat_input');
+  const zhaoSend = document.getElementById('zhao_chat_send');
+  const zhaoQuick = document.getElementById('zhao_chat_quick');
+
+  if (zhaoQuick) {
+    zhaoQuick.remove();
+  }
+  zhaoInput.value = '';
+  zhaoBody.insertAdjacentHTML('beforeend', zhaoChatBubble('user', zhaoMessage));
+  zhaoBody.insertAdjacentHTML('beforeend', `
+    <div class="zhao_chat_msg" id="zhao_chat_typing">
+      <span class="zhao_chat_msg_avatar">AI</span>
+      <div class="zhao_chat_msg_main"><div class="zhao_chat_bubble"><span class="zhao_chat_typing"><i></i><i></i><i></i></span></div></div>
+    </div>`);
+  zhaoChatScroll();
+  zhaoSend.disabled = true;
+  zhaoSend.textContent = '思考中';
+
+  const zhaoRemoveTyping = () => {
+    const zhaoTyping = document.getElementById('zhao_chat_typing');
+    if (zhaoTyping) {
+      zhaoTyping.remove();
+    }
+  };
+
+  try {
+    const zhaoData = await zhaoRequest('/api/chat/ai', {
+      method: 'POST',
+      timeout: 25000,
+      body: { message: zhaoMessage, history: zhaoChatState.history.slice(-6) }
+    });
+    zhaoRemoveTyping();
+    const zhaoMeta = zhaoData.source === 'llm' ? `${zhaoData.model} 生成` : '本地知识库回复';
+    zhaoBody.insertAdjacentHTML('beforeend', zhaoChatBubble('assistant', zhaoData.reply, zhaoMeta));
+    zhaoChatState.history.push({ role: 'user', content: zhaoMessage }, { role: 'assistant', content: zhaoData.reply });
+  } catch (zhaoError) {
+    zhaoRemoveTyping();
+    const zhaoReply = zhaoChatOfflineReply(zhaoMessage);
+    zhaoBody.insertAdjacentHTML('beforeend', zhaoChatBubble('assistant', zhaoReply, '离线演示回复'));
+  } finally {
+    zhaoChatState.sending = false;
+    zhaoSend.disabled = false;
+    zhaoSend.textContent = '发送';
+    zhaoChatScroll();
+    zhaoInput.focus();
+  }
+}
+
+/** 初始化客服挂件 */
+function zhaoInitChat() {
+  if (zhaoChatState.inited || /\/admin\//.test(window.location.pathname)) {
+    return;
+  }
+  zhaoChatState.inited = true;
+
+  const zhaoBox = document.createElement('div');
+  zhaoBox.className = 'zhao_chat';
+  zhaoBox.id = 'zhao_chat';
+  zhaoBox.innerHTML = `
+    <button class="zhao_chat_trigger" type="button" id="zhao_chat_trigger" aria-label="打开 AI 智能客服">
+      ${zhaoIcon('message')}<span class="zhao_chat_badge">AI</span>
+    </button>
+    <section class="zhao_chat_panel" id="zhao_chat_panel" aria-label="AI 智能客服" aria-hidden="true">
+      <header class="zhao_chat_head">
+        <div class="zhao_chat_head_main">
+          <span class="zhao_chat_avatar">AI</span>
+          <div>
+            <b>豆瓣智能客服</b>
+            <span>大模型驱动 · 可问电影 / 图书 / 使用问题</span>
+          </div>
+        </div>
+        <button class="zhao_chat_close" type="button" id="zhao_chat_close" aria-label="收起客服">×</button>
+      </header>
+      <div class="zhao_chat_body" id="zhao_chat_body"></div>
+      <form class="zhao_chat_form" id="zhao_chat_form">
+        <input type="text" id="zhao_chat_input" placeholder="例如：推荐几部高分电影" maxlength="120" autocomplete="off">
+        <button class="zhao_chat_send" type="submit" id="zhao_chat_send">发送</button>
+      </form>
+      <p class="zhao_chat_tip">回答由大模型生成，仅供参考</p>
+    </section>`;
+  document.body.appendChild(zhaoBox);
+
+  const zhaoBody = document.getElementById('zhao_chat_body');
+  zhaoBody.innerHTML = zhaoChatBubble('assistant', '你好，我是站内 AI 智能客服。可以帮你找高分电影 / 图书，也能解答评分、收藏、登录等问题。')
+    + `<div class="zhao_chat_quick" id="zhao_chat_quick">${ZHAO_CHAT_QUICK.map((zhaoQuestion) => `<button class="zhao_chat_chip" type="button" data-q="${zhaoEscape(zhaoQuestion)}">${zhaoEscape(zhaoQuestion)}</button>`).join('')}</div>`;
+
+  document.getElementById('zhao_chat_trigger').addEventListener('click', () => zhaoToggleChat(true));
+  document.getElementById('zhao_chat_close').addEventListener('click', () => zhaoToggleChat(false));
+  document.getElementById('zhao_chat_form').addEventListener('submit', (zhaoEvent) => {
+    zhaoEvent.preventDefault();
+    zhaoChatSend(document.getElementById('zhao_chat_input').value);
+  });
+  zhaoBody.addEventListener('click', (zhaoEvent) => {
+    const zhaoChip = zhaoEvent.target.closest('[data-q]');
+    if (zhaoChip) {
+      zhaoChatSend(zhaoChip.dataset.q);
+    }
+  });
+  document.addEventListener('keydown', (zhaoEvent) => {
+    if (zhaoEvent.key === 'Escape') {
+      zhaoToggleChat(false);
+    }
+  });
+}
+
+/* ============================================================
+   十、公共初始化（DOM 就绪后自动执行）
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   zhaoInjectSprite();
@@ -794,4 +970,5 @@ document.addEventListener('DOMContentLoaded', () => {
   zhaoRenderFooter();
   zhaoInitBackTop();
   zhaoInitReveal();
+  zhaoInitChat();
 });
