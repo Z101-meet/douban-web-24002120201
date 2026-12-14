@@ -3,7 +3,7 @@
  * 文件：db/schema.js
  * 创建时间：2026-12-14
  * 说明：建表 SQL 定义（按执行顺序）。init-db.js 建库与 export-sql.js 导出 SQL 共用本文件，
- *       保证数据库可按文档重建。共计 5 个实体：电影、图书、用户、评论、收藏。
+ *       保证数据库可按文档重建。共计 7 个实体：电影、图书、用户、评论、评论有用、观看标记、收藏。
  */
 
 const ZHAO_SCHEMA_SQL = `
@@ -53,16 +53,37 @@ CREATE TABLE IF NOT EXISTS zhao_books (
 );
 
 CREATE TABLE IF NOT EXISTS zhao_reviews (
-  review_id  INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id    INTEGER NOT NULL,
-  movie_id   INTEGER,
-  book_id    INTEGER,
-  score      INTEGER NOT NULL,
-  content    TEXT    NOT NULL,
-  created_at TEXT    NOT NULL,
+  review_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id      INTEGER NOT NULL,
+  movie_id     INTEGER,
+  book_id      INTEGER,
+  score        INTEGER NOT NULL,
+  content      TEXT    NOT NULL,
+  useful_count INTEGER NOT NULL DEFAULT 0,
+  created_at   TEXT    NOT NULL,
   FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE,
   FOREIGN KEY (movie_id) REFERENCES zhao_movies (movie_id) ON DELETE CASCADE,
   FOREIGN KEY (book_id) REFERENCES zhao_books (book_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS zhao_review_useful (
+  useful_id  INTEGER PRIMARY KEY AUTOINCREMENT,
+  review_id  INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  created_at TEXT    NOT NULL,
+  FOREIGN KEY (review_id) REFERENCES zhao_reviews (review_id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS zhao_marks (
+  mark_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  item_type  TEXT    NOT NULL,
+  item_id    INTEGER NOT NULL,
+  status     TEXT    NOT NULL,
+  created_at TEXT    NOT NULL,
+  updated_at TEXT    NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS zhao_favorites (
@@ -81,6 +102,9 @@ CREATE INDEX IF NOT EXISTS idx_movies_genres  ON zhao_movies (genres);
 CREATE INDEX IF NOT EXISTS idx_books_title    ON zhao_books (title);
 CREATE INDEX IF NOT EXISTS idx_reviews_movie  ON zhao_reviews (movie_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_book   ON zhao_reviews (book_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_useful_review_user ON zhao_review_useful (review_id, user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_mark_user_item ON zhao_marks (user_id, item_type, item_id);
+CREATE INDEX IF NOT EXISTS idx_mark_item ON zhao_marks (item_type, item_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_movie ON zhao_favorites (user_id, movie_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_book  ON zhao_favorites (user_id, book_id);
 `;
@@ -91,6 +115,8 @@ const ZHAO_TABLE_NAMES = [
   'zhao_movies',
   'zhao_books',
   'zhao_reviews',
+  'zhao_review_useful',
+  'zhao_marks',
   'zhao_favorites'
 ];
 

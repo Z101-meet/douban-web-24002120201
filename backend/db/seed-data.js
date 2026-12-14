@@ -2,8 +2,9 @@
  * 姓名：赵国庆  学号：24002120201
  * 文件：db/seed-data.js
  * 创建时间：2026-12-14
- * 说明：数据库测试数据。电影 24 条、图书 18 条、用户 4 条、评论 12 条、收藏 8 条，
- *       数据量满足列表分页与仪表盘图表展示需要。封面图统一指向本地 images 目录（全本地资源）。
+ * 说明：数据库测试数据。电影 24 条、图书 18 条、用户 12 条、短评 400+ 条（由模板
+ *       确定性生成，含评分分布、有用数与发表时间）、观看标记 12 条、收藏 8 条。
+ *       封面图统一指向本地 images 目录（全本地资源）。
  */
 
 /** 相对今天推算日期字符串，便于仪表盘「近 7 天新增」图表展示真实趋势 */
@@ -255,27 +256,244 @@ const ZHAO_BOOKS = [
   }
 ];
 
-const ZHAO_USERS = [
+const ZHAO_BASE_USERS = [
   { username: 'admin', password: '123456', nickname: '管理员·赵国庆', email: 'admin@douban-demo.cn', phone: '13800000001', avatar: 'images/avatar/avatar-default.svg', role: 'admin', created_at: zhaoDaysAgo(30) },
   { username: 'zhaomovie', password: 'a123456', nickname: '光影捕手', email: 'movie@douban-demo.cn', phone: '13800000002', avatar: 'images/avatar/avatar-02.svg', role: 'user', created_at: zhaoDaysAgo(6) },
   { username: 'zhaobook', password: 'a123456', nickname: '深夜书虫', email: 'book@douban-demo.cn', phone: '13800000003', avatar: 'images/avatar/avatar-03.svg', role: 'user', created_at: zhaoDaysAgo(4) },
   { username: 'zhaofilm', password: 'a123456', nickname: '胶片爱好者', email: 'film@douban-demo.cn', phone: '13800000004', avatar: 'images/avatar/avatar-04.svg', role: 'user', created_at: zhaoDaysAgo(1) }
 ];
 
-/** 评论数据：movie 序号 / book 序号用 1 起始下标引用上面的数组 */
-const ZHAO_REVIEWS = [
-  { user: 'zhaomovie', type: 'movie', index: 1, score: 5, content: '希望是美好的事物，也许是人间至善，而美好的事物永不消逝。二十年凿出的那条隧道，是我看过最浪漫的坚持。', created_at: zhaoDaysAgo(6) },
-  { user: 'zhaofilm', type: 'movie', index: 1, score: 5, content: '每年重看一遍，每次都在安迪爬出下水道张开双臂的那一幕起鸡皮疙瘩。', created_at: zhaoDaysAgo(5) },
-  { user: 'zhaobook', type: 'movie', index: 2, score: 5, content: '张国荣的程蝶衣是华语影史最无法复制的角色，人戏不分四个字被他演成了命。', created_at: zhaoDaysAgo(5) },
-  { user: 'zhaomovie', type: 'movie', index: 6, score: 5, content: '小时候看是奇幻冒险，长大后再看全是成年人的隐喻：名字、工作、贪欲，还有回不去的来路。', created_at: zhaoDaysAgo(4) },
-  { user: 'zhaofilm', type: 'movie', index: 8, score: 4, content: '结构精巧到像一枚齿轮，梦境层层嵌套，最后那个陀螺转得人心慌。', created_at: zhaoDaysAgo(3) },
-  { user: 'zhaobook', type: 'movie', index: 12, score: 5, content: '天台那场戏，两个身份错位的人对视，谁都没有赢。港片黄金时代的巅峰。', created_at: zhaoDaysAgo(2) },
-  { user: 'zhaomovie', type: 'movie', index: 24, score: 5, content: '笑着进去，哭着出来。程勇在法庭上的那段话，把这个时代的疼都说了。', created_at: zhaoDaysAgo(1) },
-  { user: 'zhaobook', type: 'book', index: 1, score: 5, content: '余华的笔冷得像刀，读完《活着》才明白，活着不需要理由，活着本身就是理由。', created_at: zhaoDaysAgo(6) },
-  { user: 'zhaomovie', type: 'book', index: 3, score: 5, content: '黑暗森林法则一出来，整个宇宙的写法都被改写了。中国科幻的天花板。', created_at: zhaoDaysAgo(4) },
-  { user: 'zhaofilm', type: 'book', index: 6, score: 5, content: '两条线并行推进，越读到后面越冷。东野圭吾把「共犯」写成了最深的羁绊。', created_at: zhaoDaysAgo(3) },
-  { user: 'zhaobook', type: 'book', index: 16, score: 5, content: '每次重读都有新发现，判词与诗句像谜面，曹雪芹把一整个时代缝进了大观园。', created_at: zhaoDaysAgo(2) },
-  { user: 'zhaomovie', type: 'book', index: 10, score: 4, content: '视角宏大，把七万年压缩进一本书，读完会对「人类」这个词产生陌生感。', created_at: zhaoDaysAgo(1) }
+/** 短评作者（演示用友邻），密码统一 a123456，头像复用本地 4 张 SVG */
+const ZHAO_REVIEWER_NAMES = [
+  ['jiangxiaoyu', '江声'],
+  ['amovie', '阿甘的巧克力'],
+  ['lengyue', '冷月葬花魂'],
+  ['xiaowang', '王二'],
+  ['yefeng', '夜风'],
+  ['shudong', '书洞'],
+  ['nanfeng', '南风'],
+  ['qingqing', '青青子衿']
+];
+
+const ZHAO_EXTRA_USERS = ZHAO_REVIEWER_NAMES.map(([username, nickname], index) => ({
+  username,
+  password: 'a123456',
+  nickname,
+  email: `${username}@douban-demo.cn`,
+  phone: `138000000${String(5 + index).padStart(2, '0')}`,
+  avatar: `images/avatar/avatar-0${2 + (index % 3)}.svg`,
+  role: 'user',
+  created_at: zhaoDaysAgo(24 - index)
+}));
+
+const ZHAO_USERS = ZHAO_BASE_USERS.concat(ZHAO_EXTRA_USERS);
+
+/** 确定性伪随机：同一条目每次生成的数据完全一致，保证数据库可重复重建 */
+function zhaoRandom(seed) {
+  let value = (seed + 1) * 9301 + 49297;
+  return () => {
+    value = (value * 9301 + 49297) % 233280;
+    return value / 233280;
+  };
+}
+
+/** 按条目评分给出 5→1 星的人数权重，让评分分布与条目均分保持一致 */
+function zhaoScoreWeights(rating) {
+  if (rating >= 9.4) return [78, 16, 4, 1, 1];
+  if (rating >= 9.0) return [62, 25, 9, 3, 1];
+  if (rating >= 8.6) return [46, 30, 16, 5, 3];
+  return [33, 30, 23, 9, 5];
+}
+
+/** 按权重把 total 个评分名额分配到 5→1 星，并用确定性随机打乱顺序 */
+function zhaoBuildScores(random, total, rating) {
+  const weights = zhaoScoreWeights(Number(rating) || 8);
+  const scores = [];
+  weights.forEach((weight, position) => {
+    const count = Math.round((total * weight) / 100);
+    for (let cursor = 0; cursor < count; cursor += 1) {
+      scores.push(5 - position);
+    }
+  });
+  while (scores.length < total) {
+    scores.push(5);
+  }
+  scores.length = total;
+  for (let cursor = scores.length - 1; cursor > 0; cursor -= 1) {
+    const swap = Math.floor(random() * (cursor + 1));
+    [scores[cursor], scores[swap]] = [scores[swap], scores[cursor]];
+  }
+  return scores;
+}
+
+/** 短评文案模板：按星级区分「开头 + 结尾」两段组合，保证同一条目内文案不重复 */
+const ZHAO_MOVIE_TEMPLATES = {
+  5: {
+    heads: [
+      '《{title}》是那种看完会沉默很久的电影，',
+      '二刷依然震撼，{title}的每个细节都在为结尾服务，',
+      '摄影、配乐、表演全部在线，',
+      '把很重的情感拍得毫不费力，',
+      '散场后一个人走了两站路才缓过来，',
+      '这些年看过不少同类型的片子，{title}仍是最好的那一档，'
+    ],
+    tails: [
+      '情绪一直压到最后一刻才炸开。',
+      '没有一处是废笔。',
+      '值得一张大银幕的票。',
+      '后劲比想象中大得多。',
+      '看完只想安静地坐一会儿。'
+    ]
+  },
+  4: {
+    heads: [
+      '整体很扎实，{title}中段稍微拖了一点，',
+      '故事讲得清楚，人物也立得住，',
+      '喜欢它对情绪的克制，',
+      '剧本有想法，表演也在线，',
+      '技术层面几乎挑不出毛病，'
+    ],
+    tails: [
+      '但瑕不掩瑜，值得一张电影票。',
+      '是这个档期里少见的稳。',
+      '差一点点就能到满分。',
+      '不靠煽情取胜，反而更有力量。'
+    ]
+  },
+  3: {
+    heads: [
+      '中规中矩，{title}该有的都有，',
+      '视听不错，剧本偏平，',
+      '前半小时很抓人，后半段有点泄气，',
+      '完成度尚可，只是缺少记忆点，'
+    ],
+    tails: [
+      '就是少了点让人记住的瞬间。',
+      '适合周末在家随便看看。',
+      '只能算合格。'
+    ]
+  },
+  2: {
+    heads: [
+      '期待值被抬得太高了，',
+      '设定挺有意思，可惜没讲透，',
+      '宣传比正片好看，'
+    ],
+    tails: ['节奏让我有点坐不住。', '停在及格线以下。']
+  },
+  1: {
+    heads: ['不太合我的胃口，', '从头到尾都没进入状态，'],
+    tails: ['看了半小时就开始走神。', '可惜了这么好的题材。', '不是我的菜。']
+  }
+};
+
+const ZHAO_BOOK_TEMPLATES = {
+  5: {
+    heads: [
+      '《{title}》是那种读完之后会安静很久的书，',
+      '一口气读到凌晨，',
+      '文字干净有力量，',
+      '读之前以为是任务，读之后变成了享受，',
+      '合上书的那一刻有点失落，',
+      '很久没有遇到这么诚实的文字了，'
+    ],
+    tails: [
+      '很多句子想抄下来。',
+      '值得反复重读。',
+      '把很难讲的东西讲得特别诚实。',
+      '{title}推荐给每一个人。',
+      '让我舍不得读完。'
+    ]
+  },
+  4: {
+    heads: [
+      '结构扎实，观点清晰，',
+      '读起来很顺，作者的分寸感很好，',
+      '有些段落特别打动我，',
+      '视角不大但写得很深，'
+    ],
+    tails: [
+      '中间几章略啰嗦，但整体很值得。',
+      '适合慢慢看。',
+      '不是完美的书，但确实是好书。'
+    ]
+  },
+  3: {
+    heads: ['中规中矩，', '题材不错，展开一般，', '信息量够，文笔普通，'],
+    tails: ['该讲的都讲了，深度上差了一口气。', '适合通勤路上翻。', '读完记住的不多。', '读完印象不深。']
+  },
+  2: {
+    heads: ['期待太高，读下来有点失望，', '前半本还行，后面越来越散，'],
+    tails: ['论证撑不起这个题目。', '最后几十页基本是跳着看的。', '可能是我没读懂。']
+  },
+  1: {
+    heads: ['文风不太适应，', '和宣传的完全不是一回事，'],
+    tails: ['翻了几十页就放下了。', '读得很痛苦，只能放弃。', '买了有点后悔。']
+  }
+};
+
+/** 生成某个条目的短评列表（9~12 条，评分分布贴合条目均分，文案不重复） */
+function zhaoBuildItemReviews(type, index, item) {
+  const random = zhaoRandom(index * 7 + (type === 'book' ? 31 : 3));
+  const reviewerNames = ZHAO_BASE_USERS.slice(1).concat(ZHAO_EXTRA_USERS).map((user) => user.username);
+  const templates = type === 'book' ? ZHAO_BOOK_TEMPLATES : ZHAO_MOVIE_TEMPLATES;
+  const count = 9 + (index % 4);
+  const scores = zhaoBuildScores(random, count, item.rating);
+  const list = [];
+  for (let cursor = 0; cursor < count; cursor += 1) {
+    const score = scores[cursor];
+    const template = templates[score];
+    const head = template.heads[(index + cursor) % template.heads.length];
+    const tail = template.tails[(index * 2 + cursor) % template.tails.length];
+    list.push({
+      user: reviewerNames[(index * 3 + cursor) % reviewerNames.length],
+      type,
+      index,
+      score,
+      content: `${head}${tail}`.replace(/\{title\}/g, item.title),
+      useful_count: ((index * 13 + cursor * 7) % 46) + (score === 5 ? 12 : 0),
+      created_at: zhaoDaysAgo(1 + ((index * 5 + cursor * 3) % 40), 8 + ((index + cursor) % 12), (cursor * 7) % 60)
+    });
+  }
+  return list;
+}
+
+/** 精选短评：为首页热门条目手写的真实感短评 */
+const ZHAO_FEATURED_REVIEWS = [
+  { user: 'zhaomovie', type: 'movie', index: 1, score: 5, useful_count: 128, content: '希望是美好的事物，也许是人间至善，而美好的事物永不消逝。二十年凿出的那条隧道，是我看过最浪漫的坚持。', created_at: zhaoDaysAgo(6) },
+  { user: 'zhaofilm', type: 'movie', index: 1, score: 5, useful_count: 86, content: '每年重看一遍，每次都在安迪爬出下水道张开双臂的那一幕起鸡皮疙瘩。', created_at: zhaoDaysAgo(5) },
+  { user: 'zhaobook', type: 'movie', index: 2, score: 5, useful_count: 74, content: '张国荣的程蝶衣是华语影史最无法复制的角色，人戏不分四个字被他演成了命。', created_at: zhaoDaysAgo(5) },
+  { user: 'zhaomovie', type: 'movie', index: 6, score: 5, useful_count: 65, content: '小时候看是奇幻冒险，长大后再看全是成年人的隐喻：名字、工作、贪欲，还有回不去的来路。', created_at: zhaoDaysAgo(4) },
+  { user: 'zhaofilm', type: 'movie', index: 8, score: 4, useful_count: 41, content: '结构精巧到像一枚齿轮，梦境层层嵌套，最后那个陀螺转得人心慌。', created_at: zhaoDaysAgo(3) },
+  { user: 'zhaobook', type: 'movie', index: 12, score: 5, useful_count: 59, content: '天台那场戏，两个身份错位的人对视，谁都没有赢。港片黄金时代的巅峰。', created_at: zhaoDaysAgo(2) },
+  { user: 'zhaomovie', type: 'movie', index: 24, score: 5, useful_count: 97, content: '笑着进去，哭着出来。程勇在法庭上的那段话，把这个时代的疼都说了。', created_at: zhaoDaysAgo(1) },
+  { user: 'zhaobook', type: 'book', index: 1, score: 5, useful_count: 112, content: '余华的笔冷得像刀，读完《活着》才明白，活着不需要理由，活着本身就是理由。', created_at: zhaoDaysAgo(6) },
+  { user: 'zhaomovie', type: 'book', index: 3, score: 5, useful_count: 88, content: '黑暗森林法则一出来，整个宇宙的写法都被改写了。中国科幻的天花板。', created_at: zhaoDaysAgo(4) },
+  { user: 'zhaofilm', type: 'book', index: 6, score: 5, useful_count: 53, content: '两条线并行推进，越读到后面越冷。东野圭吾把「共犯」写成了最深的羁绊。', created_at: zhaoDaysAgo(3) },
+  { user: 'zhaobook', type: 'book', index: 16, score: 5, useful_count: 76, content: '每次重读都有新发现，判词与诗句像谜面，曹雪芹把一整个时代缝进了大观园。', created_at: zhaoDaysAgo(2) },
+  { user: 'zhaomovie', type: 'book', index: 10, score: 4, useful_count: 34, content: '视角宏大，把七万年压缩进一本书，读完会对「人类」这个词产生陌生感。', created_at: zhaoDaysAgo(1) }
+];
+
+/** 全部短评 = 精选短评 + 每个条目批量生成的短评（movie 序号 / book 序号均从 1 开始） */
+const ZHAO_REVIEWS = ZHAO_FEATURED_REVIEWS.concat(
+  ZHAO_MOVIES.reduce((list, movie, index) => list.concat(zhaoBuildItemReviews('movie', index + 1, movie)), []),
+  ZHAO_BOOKS.reduce((list, book, index) => list.concat(zhaoBuildItemReviews('book', index + 1, book)), [])
+);
+
+/** 观看标记：wish 想看/想读、doing 在看/在读、done 看过/读过 */
+const ZHAO_MARKS = [
+  { user: 'zhaomovie', type: 'movie', index: 1, status: 'done', created_at: zhaoDaysAgo(9), updated_at: zhaoDaysAgo(9) },
+  { user: 'zhaomovie', type: 'movie', index: 8, status: 'done', created_at: zhaoDaysAgo(7), updated_at: zhaoDaysAgo(7) },
+  { user: 'zhaomovie', type: 'movie', index: 21, status: 'wish', created_at: zhaoDaysAgo(2), updated_at: zhaoDaysAgo(2) },
+  { user: 'zhaomovie', type: 'book', index: 3, status: 'doing', created_at: zhaoDaysAgo(4), updated_at: zhaoDaysAgo(1) },
+  { user: 'zhaobook', type: 'book', index: 1, status: 'done', created_at: zhaoDaysAgo(8), updated_at: zhaoDaysAgo(8) },
+  { user: 'zhaobook', type: 'book', index: 16, status: 'done', created_at: zhaoDaysAgo(6), updated_at: zhaoDaysAgo(6) },
+  { user: 'zhaobook', type: 'book', index: 7, status: 'wish', created_at: zhaoDaysAgo(3), updated_at: zhaoDaysAgo(3) },
+  { user: 'zhaobook', type: 'movie', index: 2, status: 'done', created_at: zhaoDaysAgo(5), updated_at: zhaoDaysAgo(5) },
+  { user: 'zhaofilm', type: 'movie', index: 6, status: 'done', created_at: zhaoDaysAgo(6), updated_at: zhaoDaysAgo(6) },
+  { user: 'zhaofilm', type: 'movie', index: 12, status: 'done', created_at: zhaoDaysAgo(4), updated_at: zhaoDaysAgo(4) },
+  { user: 'zhaofilm', type: 'movie', index: 9, status: 'doing', created_at: zhaoDaysAgo(1), updated_at: zhaoDaysAgo(0) },
+  { user: 'zhaofilm', type: 'book', index: 9, status: 'wish', created_at: zhaoDaysAgo(2), updated_at: zhaoDaysAgo(2) }
 ];
 
 /** 收藏数据：为用户 2/3/4 各准备电影与图书收藏 */
@@ -290,4 +508,4 @@ const ZHAO_FAVORITES = [
   { user: 'zhaofilm', type: 'movie', index: 12, created_at: zhaoDaysAgo(1) }
 ];
 
-module.exports = { ZHAO_MOVIES, ZHAO_BOOKS, ZHAO_USERS, ZHAO_REVIEWS, ZHAO_FAVORITES };
+module.exports = { ZHAO_MOVIES, ZHAO_BOOKS, ZHAO_USERS, ZHAO_REVIEWS, ZHAO_MARKS, ZHAO_FAVORITES };

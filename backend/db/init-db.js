@@ -8,10 +8,12 @@
 const { zhaoGetDb, ZHAO_DB_FILE } = require('./database');
 const { ZHAO_SCHEMA_SQL } = require('./schema');
 const { zhaoHashPassword } = require('../utils/password');
-const { ZHAO_MOVIES, ZHAO_BOOKS, ZHAO_USERS, ZHAO_REVIEWS, ZHAO_FAVORITES } = require('./seed-data');
+const { ZHAO_MOVIES, ZHAO_BOOKS, ZHAO_USERS, ZHAO_REVIEWS, ZHAO_MARKS, ZHAO_FAVORITES } = require('./seed-data');
 
 const ZHAO_DROP_SQL = `
 DROP TABLE IF EXISTS zhao_favorites;
+DROP TABLE IF EXISTS zhao_marks;
+DROP TABLE IF EXISTS zhao_review_useful;
 DROP TABLE IF EXISTS zhao_reviews;
 DROP TABLE IF EXISTS zhao_books;
 DROP TABLE IF EXISTS zhao_movies;
@@ -70,15 +72,30 @@ function zhaoInitDatabase() {
     bookIds.push(Number(result.lastInsertRowid));
   }
 
-  // 评论
+  // 评论（含「有用」累计数）
   const insertReview = db.prepare(
-    'INSERT INTO zhao_reviews (user_id, movie_id, book_id, score, content, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+    'INSERT INTO zhao_reviews (user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
   for (const review of ZHAO_REVIEWS) {
     const userId = userMap.get(review.user);
     const movieId = review.type === 'movie' ? movieIds[review.index - 1] : null;
     const bookId = review.type === 'book' ? bookIds[review.index - 1] : null;
-    insertReview.run(userId, movieId, bookId, review.score, review.content, review.created_at);
+    insertReview.run(userId, movieId, bookId, review.score, review.content, review.useful_count || 0, review.created_at);
+  }
+
+  // 观看标记（想看 / 在看 / 看过）
+  const insertMark = db.prepare(
+    'INSERT INTO zhao_marks (user_id, item_type, item_id, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
+  );
+  for (const mark of ZHAO_MARKS) {
+    insertMark.run(
+      userMap.get(mark.user),
+      mark.type,
+      mark.type === 'book' ? bookIds[mark.index - 1] : movieIds[mark.index - 1],
+      mark.status,
+      mark.created_at,
+      mark.updated_at
+    );
   }
 
   // 收藏
@@ -97,6 +114,7 @@ function zhaoInitDatabase() {
     movies: db.prepare('SELECT COUNT(*) AS c FROM zhao_movies').get().c,
     books: db.prepare('SELECT COUNT(*) AS c FROM zhao_books').get().c,
     reviews: db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews').get().c,
+    marks: db.prepare('SELECT COUNT(*) AS c FROM zhao_marks').get().c,
     favorites: db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites').get().c
   };
   return counts;
@@ -105,7 +123,7 @@ function zhaoInitDatabase() {
 if (require.main === module) {
   const counts = zhaoInitDatabase();
   console.log('数据库初始化完成：', ZHAO_DB_FILE);
-  console.log(`用户 ${counts.users} 条 / 电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 评论 ${counts.reviews} 条 / 收藏 ${counts.favorites} 条`);
+  console.log(`用户 ${counts.users} 条 / 电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 短评 ${counts.reviews} 条 / 标记 ${counts.marks} 条 / 收藏 ${counts.favorites} 条`);
 }
 
 module.exports = { zhaoInitDatabase };
