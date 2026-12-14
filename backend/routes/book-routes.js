@@ -43,9 +43,17 @@ router.get('/detail', (req, res) => {
   }
   const reviewCount = db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews WHERE book_id = ?').get(bookId).c;
   const favoriteCount = db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites WHERE book_id = ?').get(bookId).c;
-  const related = db
-    .prepare('SELECT book_id, title, cover, rating, author FROM zhao_books WHERE book_id != ? AND author = ? LIMIT 6')
-    .all(bookId, book.author);
+  let related = db
+    .prepare('SELECT book_id, title, cover, rating, author FROM zhao_books WHERE book_id != ? AND (author = ? OR publisher = ?) ORDER BY rating DESC LIMIT 6')
+    .all(bookId, book.author, book.publisher);
+  if (related.length < 6) {
+    const exclude = [bookId, ...related.map((row) => row.book_id)];
+    const placeholders = exclude.map(() => '?').join(',');
+    const fill = db
+      .prepare(`SELECT book_id, title, cover, rating, author FROM zhao_books WHERE book_id NOT IN (${placeholders}) ORDER BY rating DESC LIMIT ?`)
+      .all(...exclude, 6 - related.length);
+    related = related.concat(fill);
+  }
   return zhaoSendOk(res, { ...book, review_count: reviewCount, favorite_count: favoriteCount, related });
 });
 

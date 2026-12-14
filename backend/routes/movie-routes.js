@@ -51,9 +51,18 @@ router.get('/detail', (req, res) => {
   }
   const reviewCount = db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews WHERE movie_id = ?').get(movieId).c;
   const favoriteCount = db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites WHERE movie_id = ?').get(movieId).c;
-  const related = db
-    .prepare('SELECT movie_id, title, cover, rating, year FROM zhao_movies WHERE movie_id != ? AND genres = ? ORDER BY rating DESC LIMIT 6')
-    .all(movieId, movie.genres);
+  const primaryGenre = String(movie.genres || '').split('/')[0].trim();
+  let related = db
+    .prepare('SELECT movie_id, title, cover, rating, year FROM zhao_movies WHERE movie_id != ? AND genres LIKE ? ORDER BY rating DESC LIMIT 6')
+    .all(movieId, `%${primaryGenre}%`);
+  if (related.length < 6) {
+    const exclude = [movieId, ...related.map((row) => row.movie_id)];
+    const placeholders = exclude.map(() => '?').join(',');
+    const fill = db
+      .prepare(`SELECT movie_id, title, cover, rating, year FROM zhao_movies WHERE movie_id NOT IN (${placeholders}) ORDER BY rating DESC LIMIT ?`)
+      .all(...exclude, 6 - related.length);
+    related = related.concat(fill);
+  }
   return zhaoSendOk(res, { ...movie, review_count: reviewCount, favorite_count: favoriteCount, related });
 });
 
