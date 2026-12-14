@@ -4,9 +4,11 @@
  * 创建时间：2026-12-14
  * 说明：详情页通用逻辑，通过 body[data-type] 区分电影与图书。职责：
  *       1. 读取 URL 中的 id，调用详情接口渲染海报、评分、主创信息与简介
- *       2. 收藏状态查询与收藏 / 取消收藏（未登录跳转登录页）
- *       3. 短评分页列表、写短评表单（星级选择 + 内容校验 + 提交）
- *       4. 相关推荐渲染
+ *       2. 评分分布直方图（5→1 星人数与占比）
+ *       3. 想看 / 在看 / 看过 标记（图书为想读 / 在读 / 读过）
+ *       4. 收藏状态查询与收藏 / 取消收藏（未登录跳转登录页）
+ *       5. 短评分页列表（含有用数与发表时间）、标记有用、写短评表单
+ *       6. 相关推荐渲染
  */
 
 const zhaoDetailState = {
@@ -14,10 +16,20 @@ const zhaoDetailState = {
   id: Number(zhaoQuery('id')) || 0,
   detail: null,
   favorited: false,
+  mark: '',
   reviewPage: 1,
   reviewSize: 5,
   score: 5
 };
+
+/** 标记文案：电影与图书用词不同（与豆瓣一致） */
+const ZHAO_MARK_LABELS = {
+  movie: { wish: '想看', doing: '在看', done: '看过' },
+  book: { wish: '想读', doing: '在读', done: '读过' }
+};
+
+/** 评分档位说明（评分分布行的悬浮提示） */
+const ZHAO_SCORE_LABELS = { 5: '力荐', 4: '推荐', 3: '还行', 2: '较差', 1: '很差' };
 
 /** 五角星（5 分制，用于短评得分） */
 function zhaoScoreStars(zhaoScore) {
@@ -72,9 +84,15 @@ function zhaoRenderDetail(zhaoData) {
           <div class="zhao_rating_info">${zhaoFormatCount(zhaoData.rating_count)} 人评价 · <span id="zhao_review_total">${zhaoData.review_count}</span> 条短评 · <span id="zhao_fav_count">${zhaoData.favorite_count}</span> 人收藏</div>
         </div>
       </div>
+      <div class="zhao_rating_dist" id="zhao_rating_dist">
+        <div class="zhao_rating_dist_head"><span>评分分布</span><small>统计中…</small></div>
+      </div>
       <div class="zhao_detail_meta">${zhaoMeta}</div>
       <p class="zhao_detail_summary"><strong>${zhaoIsBook ? '内容简介' : '剧情简介'}：</strong>${zhaoEscape(zhaoData.summary)}</p>
       <div class="zhao_detail_actions">
+        <div class="zhao_mark_group" id="zhao_mark_group">
+          ${['wish', 'doing', 'done'].map((zhaoKey) => `<button class="zhao_mark_btn" type="button" data-mark="${zhaoKey}">${ZHAO_MARK_LABELS[zhaoIsBook ? 'book' : 'movie'][zhaoKey]}</button>`).join('')}
+        </div>
         <button class="zhao_btn" type="button" id="zhao_fav_btn">${zhaoIcon('heart')}加入收藏</button>
         <button class="zhao_btn is_plain" type="button" id="zhao_detail_write">${zhaoIcon('edit')}写短评</button>
       </div>
@@ -86,6 +104,8 @@ function zhaoRenderDetail(zhaoData) {
 
   zhaoDetailState.detail = zhaoData;
   zhaoInitFavorite();
+  zhaoLoadRatingStats();
+  zhaoInitMark();
 }
 
 /** 更新面包屑导航 */
@@ -160,9 +180,88 @@ async function zhaoInitFavorite() {
 }
 
 /* ============================================================
+   评分分布直方图
+   ============================================================ */
+async function zhaoLoadRatingStats() {
+  const zhaoHost = document.getElementById('zhao_rating_dist');
+  if (!zhaoHost) {
+    return;
+  }
+  try {
+    const zhaoData = await zhaoApi.reviews.stats({ type: zhaoDetailState.type, id: zhaoDetailState.id });
+    if (!zhaoData.total) {
+      zhaoHost.innerHTML = '<div class="zhao_rating_dist_head"><span>评分分布</span><small>暂无评分</small></div>';
+      return;
+    }
+    zhaoHost.innerHTML = `
+      <div class="zhao_rating_dist_head">
+        <span>评分分布</span>
+        <small>共 ${zhaoData.total} 人评分 · 平均 ${zhaoData.avg_score} 星</small>
+      </div>
+      <ul class="zhao_dist_list">
+        ${zhaoData.dist.map((zhaoItem) => `
+          <li class="zhao_dist_row" title="${zhaoItem.score} 星 ${ZHAO_SCORE_LABELS[zhaoItem.score]}">
+            <span class="zhao_dist_star">${zhaoItem.score} 星</span>
+            <span class="zhao_dist_bar"><i style="width: ${zhaoItem.percent}%"></i></span>
+            <span class="zhao_dist_percent">${zhaoItem.percent}%</span>
+            <span class="zhao_dist_count">${zhaoItem.count} 人</span>
+          </li>`).join('')}
+      </ul>`;
+  } catch (zhaoError) {
+    zhaoHost.innerHTML = '<div class="zhao_rating_dist_head"><span>评分分布</span><small>暂无评分</small></div>';
+    console.warn('[zhao_detail] 评分分布加载失败：', zhaoError);
+  }
+}
+
+/* ============================================================
+   想看 / 在看 / 看过 标记
+   ============================================================ */
+function zhaoSetMark(zhaoStatus) {
+  zhaoDetailState.mark = zhaoStatus || '';
+  document.querySelectorAll('#zhao_mark_group [data-mark]').forEach((zhaoBtn) => {
+    zhaoBtn.classList.toggle('is_on', zhaoBtn.dataset.mark === zhaoDetailState.mark);
+  });
+}
+
+async function zhaoInitMark() {
+  const zhaoGroup = document.getElementById('zhao_mark_group');
+  if (!zhaoGroup) {
+    return;
+  }
+  const zhaoLabels = ZHAO_MARK_LABELS[zhaoDetailState.type];
+
+  zhaoGroup.addEventListener('click', async (zhaoEvent) => {
+    const zhaoBtn = zhaoEvent.target.closest('[data-mark]');
+    if (!zhaoBtn || !zhaoRequireLogin()) {
+      return;
+    }
+    const zhaoStatus = zhaoBtn.dataset.mark;
+    const zhaoButtons = zhaoGroup.querySelectorAll('[data-mark]');
+    zhaoButtons.forEach((zhaoItem) => { zhaoItem.disabled = true; });
+    try {
+      const zhaoResult = await zhaoApi.mark.set(zhaoDetailState.id, zhaoDetailState.type, zhaoStatus);
+      zhaoSetMark(zhaoResult.status);
+      zhaoToast(zhaoResult.status ? `已标记为「${zhaoLabels[zhaoStatus]}」` : '已取消标记');
+    } catch (zhaoError) {
+      zhaoToast(zhaoError.message || '操作失败，请稍后重试', 'error');
+    } finally {
+      zhaoButtons.forEach((zhaoItem) => { zhaoItem.disabled = false; });
+    }
+  });
+
+  try {
+    const zhaoResult = await zhaoApi.mark.status(zhaoDetailState.id, zhaoDetailState.type);
+    zhaoSetMark(zhaoResult.status || '');
+  } catch (zhaoError) {
+    console.warn('[zhao_detail] 标记状态查询失败：', zhaoError);
+  }
+}
+
+/* ============================================================
    短评列表
    ============================================================ */
 function zhaoReviewItemHtml(zhaoItem) {
+  const zhaoUseful = Number(zhaoItem.useful_count) || 0;
   return `
     <article class="zhao_review">
       <img class="zhao_review_avatar" src="${zhaoEscape(zhaoItem.avatar || 'images/avatar/avatar-default.svg')}" alt="${zhaoEscape(zhaoItem.nickname)}头像">
@@ -173,8 +272,43 @@ function zhaoReviewItemHtml(zhaoItem) {
           <span class="zhao_review_time">${zhaoFormatDate(zhaoItem.created_at)}</span>
         </div>
         <p class="zhao_review_content">${zhaoEscape(zhaoItem.content)}</p>
+        <div class="zhao_review_foot">
+          <button class="zhao_review_useful${zhaoItem.useful_by_me ? ' is_on' : ''}" type="button" data-review="${zhaoItem.review_id}"${zhaoItem.useful_by_me ? ' disabled' : ''}>
+            ${zhaoItem.useful_by_me ? '已觉得有用' : '有用'} <b>${zhaoUseful}</b>
+          </button>
+        </div>
       </div>
     </article>`;
+}
+
+/** 标记「有用」：点击后数字自增并置灰（同一用户只计一次） */
+async function zhaoHandleUseful(zhaoBtn) {
+  if (zhaoBtn.disabled || !zhaoRequireLogin()) {
+    return;
+  }
+  zhaoBtn.disabled = true;
+  try {
+    const zhaoResult = await zhaoApi.reviews.useful(Number(zhaoBtn.dataset.review));
+    zhaoBtn.classList.add('is_on');
+    zhaoBtn.innerHTML = `已觉得有用 <b>${Number(zhaoResult.useful_count) || 0}</b>`;
+    zhaoToast('感谢反馈，已标记为有用');
+  } catch (zhaoError) {
+    zhaoBtn.disabled = false;
+    zhaoToast(zhaoError.message || '操作失败，请稍后重试', 'error');
+  }
+}
+
+function zhaoBindReviewList() {
+  const zhaoHost = document.getElementById('zhao_review_list');
+  if (!zhaoHost) {
+    return;
+  }
+  zhaoHost.addEventListener('click', (zhaoEvent) => {
+    const zhaoBtn = zhaoEvent.target.closest('.zhao_review_useful');
+    if (zhaoBtn) {
+      zhaoHandleUseful(zhaoBtn);
+    }
+  });
 }
 
 async function zhaoLoadReviews(zhaoPage) {
@@ -271,6 +405,7 @@ function zhaoBindReviewForm() {
       zhaoResetScore();
       document.getElementById('zhao_review_form').hidden = true;
       zhaoLoadReviews(1);
+      zhaoLoadRatingStats();
     } catch (zhaoError) {
       zhaoToast(zhaoError.message || '发表失败，请稍后重试', 'error');
     } finally {
@@ -340,5 +475,6 @@ async function zhaoInitDetail() {
 
 document.addEventListener('DOMContentLoaded', () => {
   zhaoBindReviewForm();
+  zhaoBindReviewList();
   zhaoInitDetail();
 });

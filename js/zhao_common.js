@@ -272,6 +272,20 @@ async function zhaoStaticReviewList(zhaoParams = {}) {
   return { ...zhaoStaticPage(zhaoList, zhaoPage, zhaoSize), avg_score: zhaoAvg };
 }
 
+/** 评分分布静态回退：从 data/reviews.json 现算 5→1 星人数与占比 */
+async function zhaoStaticReviewStats(zhaoParams = {}) {
+  const zhaoData = await zhaoLoadStatic('reviews');
+  const zhaoType = zhaoParams.type === 'book' ? 'book' : 'movie';
+  const zhaoList = zhaoData.list.filter((zhaoRow) => zhaoRow.type === zhaoType && Number(zhaoRow.item_id) === Number(zhaoParams.id));
+  const zhaoTotal = zhaoList.length;
+  const zhaoSum = zhaoList.reduce((zhaoSumValue, zhaoRow) => zhaoSumValue + Number(zhaoRow.score), 0);
+  const zhaoDist = [5, 4, 3, 2, 1].map((zhaoScore) => {
+    const zhaoCount = zhaoList.filter((zhaoRow) => Number(zhaoRow.score) === zhaoScore).length;
+    return { score: zhaoScore, count: zhaoCount, percent: zhaoTotal ? Number(((zhaoCount * 100) / zhaoTotal).toFixed(1)) : 0 };
+  });
+  return { total: zhaoTotal, avg_score: zhaoTotal ? Number((zhaoSum / zhaoTotal).toFixed(1)) : 0, dist: zhaoDist };
+}
+
 /* ============================================================
    四、接口调用集合（页面脚本只调用 zhaoApi，不直接写 fetch）
    ============================================================ */
@@ -398,6 +412,14 @@ const zhaoApi = {
         fallback: () => zhaoStaticReviewList(zhaoParams)
       });
     },
+    stats(zhaoParams = {}) {
+      return zhaoRequest(`/api/review/stats?${zhaoQueryString(zhaoParams)}`, {
+        fallback: () => zhaoStaticReviewStats(zhaoParams)
+      });
+    },
+    useful(zhaoId) {
+      return zhaoRequest('/api/review/useful', { method: 'POST', body: { id: zhaoId } });
+    },
     my(zhaoParams = {}) {
       return zhaoRequest(`/api/review/my?${zhaoQueryString(zhaoParams)}`);
     },
@@ -406,6 +428,17 @@ const zhaoApi = {
     },
     remove(zhaoId) {
       return zhaoRequest(`/api/review/delete?id=${zhaoId}`, { method: 'DELETE' });
+    }
+  },
+  mark: {
+    status(zhaoId, zhaoType = 'movie') {
+      return zhaoRequest(`/api/mark/status?type=${zhaoType}&id=${zhaoId}`, {
+        silent401: true,
+        fallback: async () => ({ status: '', login: false })
+      });
+    },
+    set(zhaoId, zhaoType = 'movie', zhaoStatus = 'done') {
+      return zhaoRequest('/api/mark/set', { method: 'POST', body: { id: zhaoId, type: zhaoType, status: zhaoStatus } });
     }
   }
 };

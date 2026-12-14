@@ -1897,6 +1897,151 @@ button {
   font-size: 13px;
 }
 
+/* ---------- 评分分布直方图（5 星 → 1 星占比条） ---------- */
+.zhao_rating_dist {
+  margin-bottom: 18px;
+  padding: 14px 20px 16px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 12px;
+  background: #fbfcfb;
+}
+
+.zhao_rating_dist_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--zhao_ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.zhao_rating_dist_head small {
+  color: var(--zhao_light);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.zhao_dist_list {
+  display: grid;
+  gap: 7px;
+}
+
+.zhao_dist_row {
+  display: grid;
+  grid-template-columns: 42px 1fr 46px 50px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--zhao_light);
+}
+
+.zhao_dist_star {
+  color: var(--zhao_gray);
+}
+
+.zhao_dist_bar {
+  position: relative;
+  display: block;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #ecedeb;
+}
+
+.zhao_dist_bar i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #b7d7bc, var(--zhao_green));
+  transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.zhao_dist_percent {
+  color: var(--zhao_gray);
+  text-align: right;
+}
+
+.zhao_dist_count {
+  text-align: right;
+}
+
+/* ---------- 想看 / 在看 / 看过 标记 ---------- */
+.zhao_mark_group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid #c9dccd;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.zhao_mark_btn {
+  padding: 9px 18px;
+  color: var(--zhao_green_dark);
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid #e2ece4;
+  cursor: pointer;
+  transition: var(--zhao_transition);
+}
+
+.zhao_mark_btn:last-child {
+  border-right: 0;
+}
+
+.zhao_mark_btn:hover {
+  background: var(--zhao_green_light);
+}
+
+.zhao_mark_btn.is_on {
+  color: #fff;
+  background: var(--zhao_green);
+}
+
+.zhao_mark_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ---------- 短评：有用按钮 ---------- */
+.zhao_review_foot {
+  margin-top: 9px;
+}
+
+.zhao_review_useful {
+  padding: 5px 12px;
+  color: var(--zhao_gray);
+  font-size: 12px;
+  background: #f5f7f5;
+  border: 1px solid var(--zhao_line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--zhao_transition);
+}
+
+.zhao_review_useful b {
+  margin-left: 2px;
+  color: var(--zhao_green_dark);
+  font-weight: 600;
+}
+
+.zhao_review_useful:hover:not(:disabled) {
+  color: var(--zhao_green_dark);
+  border-color: #c9dccd;
+  background: var(--zhao_green_light);
+}
+
+.zhao_review_useful.is_on,
+.zhao_review_useful:disabled {
+  color: var(--zhao_green_dark);
+  background: var(--zhao_green_light);
+  border-color: #c9dccd;
+  cursor: default;
+}
+
 .zhao_detail_meta_row {
   display: flex;
   gap: 10px;
