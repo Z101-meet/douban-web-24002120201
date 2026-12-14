@@ -15,14 +15,15 @@
 const express = require('express');
 const zhaoConfig = require('../config');
 const { zhaoSendOk, zhaoSendFail } = require('../utils/response');
-const { zhaoExtractText, zhaoKeywords, zhaoScoreChunk } = require('../utils/kb-text');
+const { zhaoExtractText } = require('../utils/kb-text');
 const { zhaoChatCompletion } = require('../utils/llm');
-const { zhaoRequireAuth } = require('../middleware/auth');
+const { zhaoCacheKey, zhaoCacheGet, zhaoCacheSet } = require('../utils/llm-cache');
+const { zhaoRequireAdmin } = require('../middleware/auth');
+const { zhaoRetrieveKb, zhaoBuildKbContext, zhaoLocalKbAnswer } = require('../services/kb-service');
 const {
   zhaoListKbFiles,
   zhaoInsertKbFile,
-  zhaoDeleteKbFile,
-  zhaoListKbChunks
+  zhaoDeleteKbFile
 } = require('../db/kb-store');
 
 const router = express.Router();
@@ -92,31 +93,15 @@ router.post('/upload', (req, res) => {
   zhaoSendOk(res, { file, preview: parsed.text.slice(0, 160) }, '文件已解析并加入知识库');
 });
 
-/** 删除知识库文件（需登录） */
-router.delete('/file/:id', zhaoRequireAuth, (req, res) => {
+/** 删除知识库文件（需管理员登录，避免普通用户误删预置文件） */
+router.delete('/file/:id', zhaoRequireAdmin, (req, res) => {
   const deleted = zhaoDeleteKbFile(req.params.id);
   if (!deleted) {
     return zhaoSendFail(res, '知识库文件不存在或已被删除');
   }
-  console.log(`[知识库删除] ${deleted.file_name}（file_id=${deleted.file_id}，片段 ${deleted.chunk_count} 条）`);
+  console.log(`[知识库删除] ${deleted.file_name}（file_id=${deleted.file_id}，片段 ${deleted.chunk_count} 条，操作人=${req.zhaoUser.username}）`);
   zhaoSendOk(res, { file_id: deleted.file_id, file_name: deleted.file_name }, '已从知识库移除');
 });
-
-/** 组装给大模型的知识库上下文 */
-function zhaoBuildKbContext(hits) {
-  return hits
-    .map((hit, index) => `[${index + 1}] 《${hit.file_name}》第 ${hit.chunk_index} 段：${hit.content}`)
-    .join('\n\n');
-}
-
-/** 无大模型时：直接把检索到的片段整理成回答 */
-function zhaoLocalKbAnswer(question, hits) {
-  if (!hits.length) {
-    return `知识库中没有找到与「${question}」相关的内容。可以换一种说法提问，或先在右侧上传包含该内容的 docx / pptx / txt 文件。`;
-  }
-  const parts = hits.map((hit, index) => `${index + 1}. 《${hit.file_name}》第 ${hit.chunk_index} 段：${hit.content.slice(0, 180)}${hit.content.length > 180 ? '…' : ''}`);
-  return `根据知识库检索到 ${hits.length} 段相关内容：\n${parts.join('\n')}`;
-}
 
 /** 基于知识库的问答 */
 router.post('/ask', async (req, res) => {
@@ -127,26 +112,13 @@ router.post('/ask', async (req, res) => {
   }
 
   const topK = Math.min(5, Math.max(1, Number(body.topK) || 3));
-  const chunks = zhaoListKbChunks();
-  if (!chunks.length) {
+  const retrieval = zhaoRetrieveKb(question, topK);
+  if (!retrieval.chunkTotal) {
     return zhaoSendFail(res, '知识库还没有文件，请先上传 doc / docx / ppt / pptx / txt / md 文件');
   }
 
-  const keywords = zhaoKeywords(question);
-  const hits = chunks
-    .map((chunk) => ({ ...chunk, score: zhaoScoreChunk(chunk.content, keywords, question) }))
-    .filter((chunk) => chunk.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, topK)
-    .map((chunk) => ({
-      file_id: Number(chunk.file_id),
-      file_name: chunk.file_name,
-      chunk_index: Number(chunk.chunk_index),
-      score: Number(chunk.score.toFixed(2)),
-      content: chunk.content
-    }));
-
-  console.log(`\n[知识库检索] 问题=${question} 关键词=${keywords.slice(0, 12).join('/')} 命中=${hits.length} 条`);
+  const hits = retrieval.hits;
+  console.log(`\n[知识库检索] 问题=${question} 关键词=${retrieval.keywords.slice(0, 12).join('/')} 命中=${hits.length} 条（片段总数 ${retrieval.chunkTotal}）`);
   console.log('[知识库检索] 命中片段：', JSON.stringify(hits.map((hit) => ({ file: hit.file_name, 段: hit.chunk_index, 分数: hit.score })), null, 2));
 
   const provider = zhaoConfig.llm.pick(body.modelId);
@@ -162,8 +134,21 @@ router.post('/ask', async (req, res) => {
       source: 'local',
       model: '知识库检索',
       modelId: '',
-      hits
+      hits,
+      cached: false
     });
+  }
+
+  // 单轮提问才走缓存；键包含知识库版本，文件增删后自动失效
+  const cacheKey = history.length === 0
+    ? zhaoCacheKey(['kb', provider.id, question, topK, retrieval.version])
+    : '';
+  if (cacheKey) {
+    const cached = zhaoCacheGet(cacheKey);
+    if (cached) {
+      console.log(`[AI 缓存] 知识库问答命中缓存：${question}`);
+      return zhaoSendOk(res, { ...cached, hits, cached: true });
+    }
   }
 
   const contextText = hits.length ? zhaoBuildKbContext(hits) : '（知识库中没有检索到相关片段）';
@@ -178,13 +163,16 @@ router.post('/ask', async (req, res) => {
 
   try {
     const result = await zhaoChatCompletion(provider, messages, { tag: '知识库问答', maxTokens: 600, temperature: 0.3 });
-    return zhaoSendOk(res, {
+    const payload = {
       answer: result.reply,
       source: 'llm',
       model: result.model,
-      modelId: provider.id,
-      hits
-    });
+      modelId: provider.id
+    };
+    if (cacheKey) {
+      zhaoCacheSet(cacheKey, payload);
+    }
+    return zhaoSendOk(res, { ...payload, hits, cached: false });
   } catch (error) {
     console.error('[知识库问答] 大模型调用失败，返回检索片段：', error.message);
     return zhaoSendOk(res, {
@@ -193,6 +181,7 @@ router.post('/ask', async (req, res) => {
       model: '知识库检索',
       modelId: '',
       hits,
+      cached: false,
       notice: `大模型调用失败，已返回知识库检索结果：${error.message}`
     });
   }

@@ -8,7 +8,7 @@
  *       前端据此拦截并跳转登录页（评分项「未登录访问管理接口被拦截」）。
  */
 const { zhaoVerifyToken } = require('../utils/token');
-const { zhaoSendUnauthorized } = require('../utils/response');
+const { zhaoSendUnauthorized, zhaoSendForbidden } = require('../utils/response');
 const { zhaoGetDb } = require('../db/database');
 
 /** 从请求头取出 token */
@@ -52,4 +52,14 @@ function zhaoOptionalAuth(req, res, next) {
   return next();
 }
 
-module.exports = { zhaoRequireAuth, zhaoOptionalAuth };
+/** 必须是管理员：登录校验通过后再校验 role，普通用户返回 HTTP 403 */
+function zhaoRequireAdmin(req, res, next) {
+  return zhaoRequireAuth(req, res, () => {
+    if (!req.zhaoUser || req.zhaoUser.role !== 'admin') {
+      return zhaoSendForbidden(res, '权限不足，仅管理员可执行该操作');
+    }
+    return next();
+  });
+}
+
+module.exports = { zhaoRequireAuth, zhaoOptionalAuth, zhaoRequireAdmin };

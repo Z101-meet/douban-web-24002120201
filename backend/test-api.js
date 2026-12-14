@@ -65,15 +65,15 @@ const zhaoSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * 验证码登录（遇到限流 429 时按 Retry-After 等待后重试一次），返回登录响应
  * 说明：限流按 IP 计时，短时间内重复执行测试可能触发；这里等待窗口结束再登录，保证测试可重复运行。
  */
-async function zhaoLogin() {
+async function zhaoLogin(username = 'admin', password = '123456') {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const captchaRes = await zhaoApi('/api/user/captcha');
     const data = captchaRes.json && captchaRes.json.data;
     const loginRes = await zhaoApi('/api/user/login', {
       method: 'POST',
       body: {
-        username: 'admin',
-        password: '123456',
+        username,
+        password,
         captcha_id: data.captcha_id,
         captcha_code: zhaoCaptchaFromSvg(data.svg)
       }
@@ -172,6 +172,13 @@ async function zhaoRun() {
   const hitNames = ((ask.json && ask.json.data && ask.json.data.hits) || []).map((hit) => hit.file_name).join(',');
   zhaoExpect('知识库问答命中刚上传的文件', Boolean(ask.json && ask.json.data && ask.json.data.answer) && hitNames.includes(marker), hitNames || (ask.json && ask.json.message));
 
+  if (ask.json && ask.json.data && ask.json.data.source === 'llm') {
+    const askAgain = await zhaoApi('/api/kb/ask', { method: 'POST', body: { question: `${marker} 是什么？` } });
+    zhaoExpect('相同问题命中大模型缓存', Boolean(askAgain.json && askAgain.json.data && askAgain.json.data.cached), String(askAgain.json && askAgain.json.data && askAgain.json.data.cached));
+  } else {
+    console.log('  · 首个问答降级为本地检索，跳过缓存断言');
+  }
+
   const badDoc = await zhaoApi('/api/kb/upload', {
     method: 'POST',
     body: { name: '坏文件.doc', content: Buffer.from('这不是 OLE 文档', 'utf8').toString('base64') }
@@ -180,6 +187,16 @@ async function zhaoRun() {
 
   const delNoToken = await zhaoApi(`/api/kb/file/${testFileId}`, { method: 'DELETE' });
   zhaoExpect('未登录删除知识库文件返回 401', delNoToken.status === 401, `status=${delNoToken.status}`);
+
+  // 普通用户删除预置文件应被拒绝（403），预置文件不能被误删
+  const normalLogin = await zhaoLogin('zhaomovie', 'a123456');
+  const normalToken = normalLogin.json && normalLogin.json.data && normalLogin.json.data.token;
+  zhaoExpect('普通用户登录成功', Boolean(normalToken), normalLogin.json && normalLogin.json.message);
+  if (normalToken && kbList.json && kbList.json.data.list.length) {
+    const presetId = kbList.json.data.list[0].file_id;
+    const forbidden = await zhaoApi(`/api/kb/file/${presetId}`, { method: 'DELETE', token: normalToken });
+    zhaoExpect('普通用户删除知识库文件返回 403', forbidden.status === 403, `status=${forbidden.status}`);
+  }
 
   const delToken = await zhaoApi(`/api/kb/file/${testFileId}`, { method: 'DELETE', token });
   zhaoExpect('登录后删除知识库文件成功', delToken.json && delToken.json.code === 0, delToken.json && delToken.json.message);

@@ -103,8 +103,10 @@ async function zhaoChatCompletion(provider, messages, options = {}) {
       if ((!isNetwork && !isBusy) || attempt === 2) {
         throw error;
       }
-      console.warn(`[AI 重试] 第 ${attempt} 次调用异常（${error.message}），1.2 秒后重试…`);
-      await new Promise((zhaoResolve) => setTimeout(zhaoResolve, 1200));
+      // 退避：限流更久一些，并加随机抖动，避免同一时刻的并发请求再次撞上限流
+      const wait = isBusy ? 700 + Math.random() * 500 : 300;
+      console.warn(`[AI 重试] 第 ${attempt} 次调用异常（${error.message}），${Math.round(wait)}ms 后重试…`);
+      await new Promise((zhaoResolve) => setTimeout(zhaoResolve, wait));
     } finally {
       clearTimeout(timer);
     }

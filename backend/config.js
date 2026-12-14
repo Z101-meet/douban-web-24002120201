@@ -12,6 +12,20 @@
 const fs = require('fs');
 const path = require('path');
 
+/** 解析 .env 中的值：去引号、去行尾注释 */
+function zhaoParseEnvValue(raw) {
+  let value = String(raw || '').trim();
+  if (value.length >= 2 && ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'")))) {
+    return value.slice(1, -1);
+  }
+  // 仅把「空白 + #」之后的内容当注释，避免误伤 URL / 密钥中的 # 之外的正常字符
+  const commentIndex = value.search(/\s#/);
+  if (commentIndex !== -1) {
+    value = value.slice(0, commentIndex).trim();
+  }
+  return value;
+}
+
 /** 解析 .env 文件并写入 process.env（已存在的环境变量不覆盖） */
 function zhaoLoadEnv() {
   const envPath = path.join(__dirname, '.env');
@@ -29,7 +43,7 @@ function zhaoLoadEnv() {
       continue;
     }
     const key = text.slice(0, index).trim();
-    const value = text.slice(index + 1).trim();
+    const value = zhaoParseEnvValue(text.slice(index + 1));
     if (!process.env[key]) {
       process.env[key] = value;
     }

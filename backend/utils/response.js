@@ -21,6 +21,11 @@ function zhaoSendUnauthorized(res, message = '未登录或登录已失效') {
   res.status(401).json({ code: 401, message, data: null });
 }
 
+/** 权限不足响应，HTTP 403（如普通用户执行管理员操作） */
+function zhaoSendForbidden(res, message = '权限不足，仅管理员可执行该操作') {
+  res.status(403).json({ code: 403, message, data: null });
+}
+
 /** 分页参数归一化，page 从 1 开始 */
 function zhaoParsePage(query) {
   const page = Math.max(1, Number(query.page) || 1);
@@ -28,4 +33,4 @@ function zhaoParsePage(query) {
   return { page, size, offset: (page - 1) * size };
 }
 
-module.exports = { zhaoSendOk, zhaoSendFail, zhaoSendUnauthorized, zhaoParsePage };
+module.exports = { zhaoSendOk, zhaoSendFail, zhaoSendUnauthorized, zhaoSendForbidden, zhaoParsePage };

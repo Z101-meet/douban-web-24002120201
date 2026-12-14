@@ -16,6 +16,7 @@ const express = require('express');
 const zhaoConfig = require('../config');
 const { zhaoGetDb } = require('../db/database');
 const { zhaoChatCompletion } = require('../utils/llm');
+const { zhaoCacheKey, zhaoCacheGet, zhaoCacheSet } = require('../utils/llm-cache');
 const { zhaoSendOk, zhaoSendFail } = require('../utils/response');
 
 const router = express.Router();
@@ -208,7 +209,17 @@ router.post('/ai', async (req, res) => {
 
   if (!provider || !provider.apiKey) {
     console.log('[AI 降级] 未配置大模型密钥，使用站内检索问答');
-    return zhaoSendOk(res, { reply: zhaoLocalReply(message, context), source: 'local', model: '站内检索问答', modelId: '' });
+    return zhaoSendOk(res, { reply: zhaoLocalReply(message, context), source: 'local', model: '站内检索问答', modelId: '', cached: false });
+  }
+
+  // 单轮提问走缓存，多轮对话（带上下文）不缓存
+  const cacheKey = history.length === 0 ? zhaoCacheKey(['chat', provider.id, message]) : '';
+  if (cacheKey) {
+    const cached = zhaoCacheGet(cacheKey);
+    if (cached) {
+      console.log(`[AI 缓存] 智能问答命中缓存：${message}`);
+      return zhaoSendOk(res, { ...cached, cached: true });
+    }
   }
 
   const messages = [
@@ -222,7 +233,11 @@ router.post('/ai', async (req, res) => {
 
   try {
     const result = await zhaoChatCompletion(provider, messages, { tag: '智能客服', maxTokens: 500 });
-    return zhaoSendOk(res, { reply: result.reply, source: 'llm', model: result.model, modelId: provider.id });
+    const payload = { reply: result.reply, source: 'llm', model: result.model, modelId: provider.id };
+    if (cacheKey) {
+      zhaoCacheSet(cacheKey, payload);
+    }
+    return zhaoSendOk(res, { ...payload, cached: false });
   } catch (error) {
     console.error('[AI 降级] 大模型调用失败，改用站内检索：', error.message);
     return zhaoSendOk(res, {
@@ -230,6 +245,7 @@ router.post('/ai', async (req, res) => {
       source: 'local',
       model: '站内检索问答',
       modelId: '',
+      cached: false,
       notice: `大模型调用失败，已使用站内检索回答：${error.message}`
     });
   }
