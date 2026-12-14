@@ -1,0 +1,32 @@
+# 姓名：赵国庆  学号：24002120201
+# 文件：netlify.toml
+# 创建时间：2026-12-14
+# 说明：Netlify 纯静态部署配置。本项目前端为原生 HTML/CSS/JS，无需构建步骤，
+#       直接发布仓库根目录即可；后端（backend/）不参与静态部署，前端会自动回退读取 data/*.json。
+
+[build]
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 静态资源长缓存：图片、样式、脚本、演示数据
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600"

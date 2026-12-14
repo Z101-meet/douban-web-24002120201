@@ -117,6 +117,12 @@
 - GitHub：https://github.com/Z101-meet/douban-web-24002120201
 - Netlify：https://glittery-arithmetic-7d2a49.netlify.app/ （纯静态演示，列表与详情读取 `data/*.json` 回退数据）
 
+**Netlify 配置**
+
+仓库根目录提供 `netlify.toml`：`publish = "."`（原生前端无构建步骤，直接发布根目录）、静态资源按目录设置缓存头；后端 `backend/` 不参与静态部署，未命中 `/api/*` 时前端自动回退读取 `data/*.json`。
+
+重新发布步骤：Netlify 站点 → Deploys → 把不含 `backend/node_modules`、`.git` 的项目目录（或打包后的 zip）拖入上传区 → 等待部署完成，即可在原地址看到最新页面。
+
 ## 六、Git 提交说明
 
 按功能分阶段提交（feat / fix / docs 前缀），体现真实开发过程，提交历史见仓库。
