@@ -53,7 +53,11 @@ function zhaoLocalReply(message, context) {
   }
   const hitBook = context.books.find((item) => text.includes(item.title) || text.includes(item.author));
   if (hitBook) {
-    return `《${hitBook.title}》作者是 ${hitBook.author}，站内评分 ${hitBook.rating} 分，详情页可以查看内容简介。`;
+    return `《${hitBook.title}》作者是${hitBook.author}，站内评分 ${hitBook.rating} 分，详情页可以查看内容简介。`;
+  }
+  if (/图书|书/.test(text)) {
+    const names = context.books.slice(0, 3).map((item) => `《${item.title}》`).join('、');
+    return `为你推荐本站高分图书：${names}。想看高分电影也可以试试《${context.movies[0].title}》。`;
   }
   if (/推荐|看什么|读什么/.test(text)) {
     const names = context.movies.slice(0, 3).map((item) => `《${item.title}》`).join('、');
