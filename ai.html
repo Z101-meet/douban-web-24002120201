@@ -91,10 +91,10 @@
           </header>
 
           <label class="zhao_kb_drop" id="zhao_kb_drop">
-            <input type="file" id="zhao_kb_file" accept=".docx,.pptx,.txt,.md,text/plain" multiple hidden>
+            <input type="file" id="zhao_kb_file" accept=".doc,.docx,.ppt,.pptx,.txt,.md,text/plain" multiple hidden>
             <span class="zhao_kb_drop_icon">＋</span>
             <b>点击选择文件上传</b>
-            <span class="zhao_kb_drop_desc">支持 docx / pptx / txt / md，单个文件不超过 5MB</span>
+            <span class="zhao_kb_drop_desc">支持 doc / docx / ppt / pptx / txt / md，单个文件不超过 5MB</span>
           </label>
           <p class="zhao_kb_progress" id="zhao_kb_progress"></p>
 
@@ -104,7 +104,7 @@
 
           <div class="zhao_kb_note">
             <b>解析说明</b>
-            <p>docx 读取 word/document.xml，pptx 逐页读取 slideN.xml，均在服务端用 Node 内置 zlib 解压，不依赖第三方库。旧版 .doc / .ppt 与 .pdf 为二进制格式，请先另存为 docx 或 txt。</p>
+            <p>docx 读取 word/document.xml，pptx 逐页读取 slideN.xml，均在服务端用 Node 内置 zlib 解压；旧版 doc / ppt 为 OLE 复合文档，按 UTF-16LE 可读段启发式提取正文。全部解析不依赖第三方库；pdf 请先转成 txt 或 docx。</p>
           </div>
         </aside>
       </div>

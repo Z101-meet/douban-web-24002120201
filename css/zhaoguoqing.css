@@ -5049,3 +5049,100 @@ body[data-page="ai"] .zhao_banner_meta b {
     max-height: none;
   }
 }
+
+/* ============================================================
+   16. 404 页面
+   ============================================================ */
+.zhao_notfound {
+  max-width: 720px;
+  margin: 40px auto 72px;
+  padding: 40px 32px;
+  border: 1px solid var(--zhao_line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--zhao_shadow);
+  text-align: center;
+}
+
+.zhao_notfound_code {
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--zhao_green) 0%, #14351f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zhao_notfound_text {
+  margin: 10px 0 24px;
+  color: var(--zhao_gray);
+  font-size: 15px;
+}
+
+.zhao_notfound_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+body[data-page="404"] .zhao_notfound_actions .zhao_btn {
+  border-color: var(--zhao_line);
+  background: #fff;
+  color: var(--zhao_text);
+}
+
+body[data-page="404"] .zhao_notfound_actions .zhao_btn:hover {
+  border-color: var(--zhao_green);
+  background: var(--zhao_green_light);
+  color: var(--zhao_green_dark);
+  box-shadow: none;
+}
+
+body[data-page="404"] .zhao_notfound_actions .zhao_btn.is_primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--zhao_green) 0%, var(--zhao_green_deep) 100%);
+  color: #fff;
+}
+
+body[data-page="404"] .zhao_notfound_actions .zhao_btn.is_primary:hover {
+  color: #fff;
+}
+
+.zhao_notfound_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: 26px;
+  color: var(--zhao_gray);
+  font-size: 13px;
+}
+
+.zhao_notfound_links a {
+  color: var(--zhao_green_dark);
+}
+
+.zhao_notfound_links a:hover {
+  text-decoration: underline;
+}
+
+.zhao_notfound_note {
+  margin-top: 20px;
+  color: var(--zhao_light);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 560px) {
+  .zhao_notfound {
+    margin: 24px auto 40px;
+    padding: 28px 18px;
+  }
+
+  .zhao_notfound_code {
+    font-size: 64px;
+  }
+}

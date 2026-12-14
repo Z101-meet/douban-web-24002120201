@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：404.html
+  创建时间：2026-12-14
+  大模型：DeepSeek-V4.1-Flash
+  说明：404 页面 —— 访问不存在的页面时由 Express 兜底返回，保持站点头尾与视觉风格，
+        提供回到首页、电影、图书、搜索与 AI 助手的入口，避免出现服务器默认错误页。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="页面不存在 · 豆瓣模仿站（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>页面不存在 404 | 豆瓣 · 赵国庆 24002120201</title>
+  <!-- 404 页可能在任意路径下被访问，用 base 统一按站点根目录解析相对地址 -->
+  <base href="/">
+  <link rel="stylesheet" href="/css/zhaoguoqing.css">
+</head>
+<body data-page="404">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <section class="zhao_banner">
+      <div class="zhao_container zhao_banner_inner">
+        <nav class="zhao_breadcrumb">
+          <a href="/index.html">首页</a><span>/</span><span>页面不存在</span>
+        </nav>
+        <h1 class="zhao_banner_title">404 · 这个页面走丢了</h1>
+        <p class="zhao_banner_desc">你访问的地址不存在，可能是链接过期、条目已被删除，或者地址里的参数写错了。下面是几个常用入口。</p>
+      </div>
+    </section>
+
+    <div class="zhao_container">
+      <section class="zhao_notfound">
+        <div class="zhao_notfound_code">404</div>
+        <p class="zhao_notfound_text">没有找到对应的页面或条目</p>
+        <div class="zhao_notfound_actions">
+          <a class="zhao_btn is_primary" href="/index.html">回到首页</a>
+          <a class="zhao_btn" href="/movie.html">看电影榜单</a>
+          <a class="zhao_btn" href="/book.html">看图书榜单</a>
+          <a class="zhao_btn" href="/search.html">搜索条目</a>
+          <a class="zhao_btn" href="/ai.html">问 AI 助手</a>
+        </div>
+        <ul class="zhao_notfound_links">
+          <li><a href="/music.html">音乐频道</a></li>
+          <li><a href="/city.html">同城活动</a></li>
+          <li><a href="/group.html">讨论小组</a></li>
+          <li><a href="/profile.html">个人中心</a></li>
+          <li><a href="/about.html">关于项目</a></li>
+        </ul>
+        <p class="zhao_notfound_note">提示：电影 / 图书详情页需要通过 URL 传参访问，例如 movie-detail.html?id=1；直接访问详情页而不带 id 也会落到这个页面。</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="/js/zhao_common.js"></script>
+</body>
+</html>
