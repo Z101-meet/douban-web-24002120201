@@ -106,7 +106,7 @@
 `ai.html` 左侧是对话区（智能对话 / 知识库问答两种模式、模型下拉、快捷提问、Enter 发送），右侧是知识库面板（上传、文件列表、删除、片段统计）。完整链路：
 
 1. 前端 `FileReader` 把文件读成 Base64，`POST /api/kb/upload` 提交；
-2. 服务端判断扩展名：docx 读 `word/document.xml`、pptx 逐页读 `ppt/slides/slideN.xml`（手写 ZIP + `zlib.inflateRawSync`），txt / md 直接 UTF-8 解码；`.doc` / `.ppt` / `.pdf` 返回「请另存为 docx / txt」的提示；
+2. 服务端判断扩展名：docx 读 `word/document.xml`、pptx 逐页读 `ppt/slides/slideN.xml`（手写 ZIP + `zlib.inflateRawSync`），txt / md 直接 UTF-8 解码；旧版 `.doc` / `.ppt` 为 OLE 复合文档，按 UTF-16LE 可读字符连续段启发式提取正文并剔除 OLE 目录噪声，提取质量不足时提示另存为 docx / pptx；`.pdf` 提示先转 txt 或 docx；
 3. 正文按段落切块（约 260 字，块间 40 字重叠）写入 `zhao_kb_chunks`，文件信息写入 `zhao_kb_files`；
 4. `POST /api/kb/ask` 先把问题拆成关键词，对全部片段打分排序取 Top3，拼成上下文调用大模型；页面在回答下方列出引用片段与匹配度；
 5. 服务端控制台打印 `[AI 发送]`（请求体，密钥掩码）与 `[AI 接收]`（响应体、耗时），浏览器控制台打印前端收发的完整 JSON。
@@ -172,7 +172,7 @@ ZHAO_LLM_PROVIDER_2_API_KEY=sk-你的密钥
 3. 配置环境变量：复制 `backend/.env.example` 为 `backend/.env`（大模型密钥选填）
 4. 启动服务：`node server.js`（首次启动自动建库并写入测试数据）
 5. 浏览器访问：`http://localhost:3000`（后台入口 `/admin/dashboard.html`）
-6. 接口测试：可用 Apifox / Postman，接口文档见 `24002120201-赵国庆-interface.md`
+6. 接口回归：服务启动后执行 `node backend/test-api.js`（26 条断言，覆盖数据接口、验证码登录、401、知识库上传解析与问答、404、限流 429；退出码 0 表示全部通过），也可按接口文档用 Apifox / Postman 手工调试
 
 **测试账号**
 
@@ -187,6 +187,12 @@ ZHAO_LLM_PROVIDER_2_API_KEY=sk-你的密钥
 
 - SQLite 文件：`backend/data/zhao_douban.db`（不纳入 Git）
 - 重建方式：执行根目录 `24002120201-赵国庆.sql`，或运行 `cd backend && node db/init-db.js`
+
+**健壮性**
+
+- 访问日志：所有 `/api` 请求在服务端控制台打印 `[api] 方法 路径 → 状态码 耗时 IP`，与前端控制台的 `[AI 发送]` / `[AI 接收]` 一一对应
+- 限流：登录 / 注册 10 次/分、知识库上传 10 次/分、AI 问答 20 次/分、其他写操作 60 次/分（按 IP 计数），超限返回 429 并带 `Retry-After`
+- 404：未知接口返回 JSON `{code: 404}`，未知页面返回站内 `404.html`（含常用入口），不会暴露 Express 默认错误页
 
 > 纯静态托管环境（如 Netlify）下，前端自动回退读取 `data/` 目录 JSON 演示数据，页面功能可预览；完整功能（登录、后台管理、AI 客服）请以本地 Node 运行为准。
 
