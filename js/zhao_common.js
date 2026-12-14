@@ -486,7 +486,7 @@ const zhaoApi = {
       return zhaoRequest('/api/chat/models');
     },
     ask(zhaoBody) {
-      return zhaoRequest('/api/chat/ai', { method: 'POST', timeout: 40000, body: zhaoBody });
+      return zhaoRequest('/api/chat/ai', { method: 'POST', timeout: 60000, body: zhaoBody });
     }
   },
   kb: {
@@ -500,7 +500,7 @@ const zhaoApi = {
       return zhaoRequest(`/api/kb/file/${zhaoId}`, { method: 'DELETE' });
     },
     ask(zhaoBody) {
-      return zhaoRequest('/api/kb/ask', { method: 'POST', timeout: 40000, body: zhaoBody });
+      return zhaoRequest('/api/kb/ask', { method: 'POST', timeout: 60000, body: zhaoBody });
     }
   }
 };
@@ -1012,7 +1012,7 @@ async function zhaoChatSend(zhaoText) {
   try {
     const zhaoData = await zhaoRequest('/api/chat/ai', {
       method: 'POST',
-      timeout: 25000,
+      timeout: 55000,
       body: { message: zhaoMessage, history: zhaoChatState.history.slice(-6) }
     });
     zhaoRemoveTyping();
