@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：ai.html
+  创建时间：2026-12-14
+  大模型：DeepSeek-V4.1-Flash
+  说明：AI 助手页 —— 大模型多轮对话 + 知识库（RAG）问答与文件管理。
+        左侧为对话区（支持模型切换、智能对话 / 知识库问答两种模式、快捷提问），
+        右侧为知识库面板（上传 docx / pptx / txt / md、文件列表、删除）。
+        发送给大模型与接收自大模型的数据都会打印到浏览器控制台。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · AI 助手与知识库问答（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>AI 助手 · 知识库问答 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="ai">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <section class="zhao_banner">
+      <div class="zhao_container zhao_banner_inner">
+        <nav class="zhao_breadcrumb">
+          <a href="index.html">首页</a><span>/</span><span>AI 助手</span>
+        </nav>
+        <h1 class="zhao_banner_title">AI 助手与知识库</h1>
+        <p class="zhao_banner_desc">对接大模型（OpenAI 兼容接口）的多轮对话页面，支持切换模型；右侧知识库可上传 docx / pptx / txt / md，解析切块后用「检索 + 大模型」完成基于知识库的问答。</p>
+        <div class="zhao_banner_meta">
+          当前模型：<b id="zhao_ai_banner_model">加载中</b>　知识库：<b id="zhao_ai_banner_kb">--</b>
+        </div>
+      </div>
+    </section>
+
+    <div class="zhao_container">
+      <p class="zhao_api_note">
+        接口：<b>POST /api/chat/ai</b>（智能对话）、<b>GET /api/chat/models</b>（可用模型）、<b>GET /api/kb/list</b>、<b>POST /api/kb/upload</b>、<b>POST /api/kb/ask</b>、<b>DELETE /api/kb/file/:id</b>　
+        提示：按 F12 打开控制台，可以看到每次发送给大模型的数据与接收到的数据
+      </p>
+
+      <div class="zhao_ai_layout">
+        <!-- ==================== 左：对话区 ==================== -->
+        <section class="zhao_ai_chat" aria-label="AI 对话">
+          <header class="zhao_ai_head">
+            <div class="zhao_ai_identity">
+              <span class="zhao_ai_avatar">AI</span>
+              <div>
+                <b>豆瓣 AI 助手</b>
+                <span id="zhao_ai_status">正在连接后端服务…</span>
+              </div>
+            </div>
+            <label class="zhao_ai_model">
+              <span>模型</span>
+              <select id="zhao_ai_model" aria-label="选择大模型">
+                <option value="">加载中…</option>
+              </select>
+            </label>
+          </header>
+
+          <div class="zhao_ai_tabs" id="zhao_ai_tabs">
+            <button class="zhao_ai_tab is_active" type="button" data-mode="chat">智能对话</button>
+            <button class="zhao_ai_tab" type="button" data-mode="kb">知识库问答</button>
+            <span class="zhao_ai_mode_tip" id="zhao_ai_mode_tip">智能对话：结合站内电影 / 图书数据回答</span>
+          </div>
+
+          <div class="zhao_ai_body" id="zhao_ai_body">
+            <div class="zhao_ai_msg">
+              <span class="zhao_ai_msg_avatar">AI</span>
+              <div class="zhao_ai_msg_main">
+                <div class="zhao_ai_bubble" id="zhao_ai_welcome">你好，我是站内 AI 助手。可以问高分电影、图书与站点使用问题；切到「知识库问答」后，我会先检索知识库片段再回答，并列出引用来源。</div>
+              </div>
+            </div>
+            <div class="zhao_ai_quick" id="zhao_ai_quick"></div>
+          </div>
+
+          <form class="zhao_ai_form" id="zhao_ai_form">
+            <textarea id="zhao_ai_input" rows="1" maxlength="500" placeholder="输入问题，Enter 发送，Shift + Enter 换行"></textarea>
+            <button class="zhao_ai_send" type="submit" id="zhao_ai_send">发送</button>
+          </form>
+          <p class="zhao_ai_tip">回答由大模型生成，仅供参考；未配置密钥时自动降级为站内检索问答。</p>
+        </section>
+
+        <!-- ==================== 右：知识库面板 ==================== -->
+        <aside class="zhao_kb_panel" aria-label="知识库管理">
+          <header class="zhao_kb_head">
+            <h2>知识库（RAG）</h2>
+            <span id="zhao_kb_summary">-- 个文件 / -- 段</span>
+          </header>
+
+          <label class="zhao_kb_drop" id="zhao_kb_drop">
+            <input type="file" id="zhao_kb_file" accept=".docx,.pptx,.txt,.md,text/plain" multiple hidden>
+            <span class="zhao_kb_drop_icon">＋</span>
+            <b>点击选择文件上传</b>
+            <span class="zhao_kb_drop_desc">支持 docx / pptx / txt / md，单个文件不超过 5MB</span>
+          </label>
+          <p class="zhao_kb_progress" id="zhao_kb_progress"></p>
+
+          <ul class="zhao_kb_files" id="zhao_kb_files">
+            <li class="zhao_kb_empty">正在加载知识库文件…</li>
+          </ul>
+
+          <div class="zhao_kb_note">
+            <b>解析说明</b>
+            <p>docx 读取 word/document.xml，pptx 逐页读取 slideN.xml，均在服务端用 Node 内置 zlib 解压，不依赖第三方库。旧版 .doc / .ppt 与 .pdf 为二进制格式，请先另存为 docx 或 txt。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_ai.js"></script>
+</body>
+</html>

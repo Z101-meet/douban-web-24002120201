@@ -480,6 +480,28 @@ const zhaoApi = {
         fallback: () => zhaoStaticFeed(zhaoParams)
       });
     }
+  },
+  chat: {
+    models() {
+      return zhaoRequest('/api/chat/models');
+    },
+    ask(zhaoBody) {
+      return zhaoRequest('/api/chat/ai', { method: 'POST', timeout: 40000, body: zhaoBody });
+    }
+  },
+  kb: {
+    list() {
+      return zhaoRequest('/api/kb/list');
+    },
+    upload(zhaoBody) {
+      return zhaoRequest('/api/kb/upload', { method: 'POST', timeout: 90000, body: zhaoBody });
+    },
+    remove(zhaoId) {
+      return zhaoRequest(`/api/kb/file/${zhaoId}`, { method: 'DELETE' });
+    },
+    ask(zhaoBody) {
+      return zhaoRequest('/api/kb/ask', { method: 'POST', timeout: 40000, body: zhaoBody });
+    }
   }
 };
 
@@ -711,6 +733,7 @@ const ZHAO_NAV_ITEMS = [
   { key: 'music', text: '音乐', href: 'music.html' },
   { key: 'city', text: '同城', href: 'city.html' },
   { key: 'group', text: '小组', href: 'group.html' },
+  { key: 'ai', text: 'AI 助手', href: 'ai.html' },
   { key: 'about', text: '关于', href: 'about.html' }
 ];
 
@@ -811,6 +834,7 @@ function zhaoRenderFooter() {
               <li><a href="music.html">影视原声</a></li>
               <li><a href="city.html">同城活动</a></li>
               <li><a href="group.html">讨论小组</a></li>
+              <li><a href="ai.html">AI 助手</a></li>
               <li><a href="search.html">搜索发现</a></li>
             </ul>
           </div>
@@ -1038,7 +1062,7 @@ function zhaoInitChat() {
         <input type="text" id="zhao_chat_input" placeholder="例如：推荐几部高分电影" maxlength="120" autocomplete="off">
         <button class="zhao_chat_send" type="submit" id="zhao_chat_send">发送</button>
       </form>
-      <p class="zhao_chat_tip">回答由大模型生成，仅供参考</p>
+      <p class="zhao_chat_tip">回答由大模型生成，仅供参考 · <a href="ai.html">打开完整 AI 页面</a></p>
     </section>`;
   document.body.appendChild(zhaoBox);
 
