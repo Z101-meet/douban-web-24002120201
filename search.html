@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 搜索：按关键词查找电影与图书（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>搜索 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="search">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <section class="zhao_banner">
+      <div class="zhao_container zhao_banner_inner">
+        <nav class="zhao_breadcrumb">
+          <a href="index.html">首页</a><span>/</span><span>搜索</span>
+        </nav>
+        <h1 class="zhao_banner_title">搜索</h1>
+        <p class="zhao_banner_desc">输入关键词，在电影与图书中查找感兴趣的内容。支持按片名、导演、演员、书名、作者与出版社搜索。</p>
+        <form class="zhao_search_form" id="zhao_search_form">
+          <input id="zhao_search_kw" name="kw" type="search" autocomplete="off" placeholder="如：肖申克、科幻、余华">
+          <button class="zhao_btn" type="submit">搜 索</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="zhao_container">
+      <div class="zhao_search_tabs" id="zhao_search_tabs">
+        <button class="zhao_filter_item is_active" type="button" data-type="movie">电影 <span id="zhao_movie_count">0</span></button>
+        <button class="zhao_filter_item" type="button" data-type="book">图书 <span id="zhao_book_count">0</span></button>
+      </div>
+
+      <div class="zhao_toolbar">
+        <span class="zhao_toolbar_count" id="zhao_search_result">请输入关键词开始搜索</span>
+      </div>
+
+      <div class="zhao_grid" id="zhao_search_list"></div>
+      <div class="zhao_pagination" id="zhao_search_pagination"></div>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_search.js"></script>
+</body>
+</html>

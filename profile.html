@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 个人中心：资料修改、我的收藏与我的短评（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>个人中心 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="profile">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main">
+    <div class="zhao_container">
+      <nav class="zhao_crumb">
+        <a href="index.html">首页</a><span>/</span><span class="is_current">个人中心</span>
+      </nav>
+
+      <div class="zhao_profile_layout">
+        <aside class="zhao_profile_side">
+          <div class="zhao_profile_user">
+            <img class="zhao_profile_avatar" id="zhao_side_avatar" src="images/avatar/avatar-default.svg" alt="我的头像">
+            <div class="zhao_profile_nick" id="zhao_side_nick">加载中…</div>
+            <div class="zhao_profile_uname" id="zhao_side_uname"></div>
+            <div class="zhao_profile_counts">
+              <div><b id="zhao_side_fav">0</b><span>我的收藏</span></div>
+              <div><b id="zhao_side_review">0</b><span>我的短评</span></div>
+            </div>
+          </div>
+          <nav class="zhao_profile_nav">
+            <button class="is_active" type="button" data-view="profile">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-user"></use></svg>个人资料
+            </button>
+            <button type="button" data-view="favorite">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-heart"></use></svg>我的收藏
+            </button>
+            <button type="button" data-view="review">
+              <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-edit"></use></svg>我的短评
+            </button>
+          </nav>
+        </aside>
+
+        <section class="zhao_profile_panel">
+          <div class="zhao_profile_view" id="zhao_view_profile">
+            <div class="zhao_profile_head">
+              <h2>个人资料</h2>
+              <span class="zhao_text_light">修改后立即生效</span>
+            </div>
+            <form class="zhao_profile_form" id="zhao_profile_form" novalidate>
+              <div class="zhao_form_item">
+                <label class="zhao_form_label">头像</label>
+                <div class="zhao_avatar_picker" id="zhao_avatar_picker"></div>
+              </div>
+              <div class="zhao_form_item">
+                <label class="zhao_form_label" for="zhao_profile_nickname">昵称</label>
+                <input class="zhao_form_input" id="zhao_profile_nickname" type="text" maxlength="16" placeholder="请输入昵称">
+              </div>
+              <div class="zhao_form_item">
+                <label class="zhao_form_label" for="zhao_profile_email">邮箱</label>
+                <input class="zhao_form_input" id="zhao_profile_email" type="email" placeholder="example@demo.cn">
+              </div>
+              <div class="zhao_form_item">
+                <label class="zhao_form_label" for="zhao_profile_phone">手机号</label>
+                <input class="zhao_form_input" id="zhao_profile_phone" type="tel" placeholder="11 位大陆手机号">
+              </div>
+              <button class="zhao_btn" type="submit" id="zhao_profile_submit">保存修改</button>
+            </form>
+          </div>
+
+          <div class="zhao_profile_view" id="zhao_view_favorite" hidden>
+            <div class="zhao_profile_head">
+              <h2>我的收藏</h2>
+              <span class="zhao_text_light" id="zhao_fav_summary">共 0 条</span>
+            </div>
+            <div class="zhao_my_type_tabs">
+              <button class="zhao_filter_item is_active" type="button" data-fav-type="movie">电影</button>
+              <button class="zhao_filter_item" type="button" data-fav-type="book">图书</button>
+            </div>
+            <div id="zhao_favorite_list">
+              <div class="zhao_empty">正在加载收藏…</div>
+            </div>
+            <div class="zhao_pagination" id="zhao_favorite_pagination"></div>
+          </div>
+
+          <div class="zhao_profile_view" id="zhao_view_review" hidden>
+            <div class="zhao_profile_head">
+              <h2>我的短评</h2>
+              <span class="zhao_text_light" id="zhao_review_summary">共 0 条</span>
+            </div>
+            <div id="zhao_my_review_list">
+              <div class="zhao_empty">正在加载短评…</div>
+            </div>
+            <div class="zhao_pagination" id="zhao_my_review_pagination"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_profile.js"></script>
+</body>
+</html>

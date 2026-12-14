@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 登录：使用图形验证码安全登录（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>登录 | 豆瓣 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="login">
+  <div id="zhao_header"></div>
+
+  <main>
+    <section class="zhao_auth">
+      <div class="zhao_auth_card">
+        <div class="zhao_auth_brand">
+          <span class="zhao_logo_mark">豆</span>
+          <div>
+            <div class="zhao_auth_title">欢迎回来</div>
+          </div>
+        </div>
+        <p class="zhao_auth_sub">登录后可收藏电影与图书、发表短评，并进入个人中心管理你的资料。</p>
+
+        <form class="zhao_auth_form" id="zhao_login_form" novalidate>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_username">用户名</label>
+            <input class="zhao_form_input" id="zhao_username" name="username" type="text" autocomplete="username" placeholder="请输入用户名">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_password">密码</label>
+            <input class="zhao_form_input" id="zhao_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+          </div>
+          <div class="zhao_form_item">
+            <label class="zhao_form_label" for="zhao_captcha">图形验证码</label>
+            <div class="zhao_captcha_row">
+              <input class="zhao_form_input" id="zhao_captcha" name="captcha" type="text" maxlength="4" autocomplete="off" placeholder="输入右侧 4 位字符">
+              <div class="zhao_captcha_box" id="zhao_captcha_box" title="点击刷新验证码"><span>加载中…</span></div>
+            </div>
+            <p class="zhao_field_hint">看不清？点击验证码图片即可刷新，验证码 120 秒内有效。</p>
+          </div>
+          <button class="zhao_btn is_block" type="submit" id="zhao_login_submit">登 录</button>
+          <p class="zhao_field_hint">演示账号：admin / 123456（管理员），zhaomovie / a123456（普通用户）</p>
+        </form>
+
+        <div class="zhao_auth_footer">还没有账号？<a href="register.html">立即注册</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_login.js"></script>
+</body>
+</html>

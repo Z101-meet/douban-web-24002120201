@@ -370,6 +370,9 @@ const zhaoApi = {
     }
   },
   favorite: {
+    list(zhaoParams = {}) {
+      return zhaoRequest(`/api/favorite/list?${zhaoQueryString(zhaoParams)}`);
+    },
     check(zhaoId, zhaoType = 'movie') {
       return zhaoRequest(`/api/favorite/check?type=${zhaoType}&id=${zhaoId}`, {
         silent401: true,
@@ -385,6 +388,9 @@ const zhaoApi = {
       return zhaoRequest(`/api/review/list?${zhaoQueryString(zhaoParams)}`, {
         fallback: () => zhaoStaticReviewList(zhaoParams)
       });
+    },
+    my(zhaoParams = {}) {
+      return zhaoRequest(`/api/review/my?${zhaoQueryString(zhaoParams)}`);
     },
     add(zhaoBody) {
       return zhaoRequest('/api/review/add', { method: 'POST', body: zhaoBody });
