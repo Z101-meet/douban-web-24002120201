@@ -19,7 +19,7 @@
 
 - **前端**：原生 HTML5 / CSS3（Flex + Grid 布局）/ JavaScript ES6+，无任何框架、无任何 CDN 资源
 - **后端**：Node.js + Express，SQLite 真实数据库，接口风格接近 RESTful，统一响应格式 `{code, message, data}`
-- **图表**：ECharts（本地引入），数据来自后台统计接口
+- **图表**：ECharts 5.5.1（本地文件 `lib/echarts.min.js` 引入，不走 CDN），数据来自后台统计接口
 - **图标**：自定义 SVG sprite 图标方案（全本地，≥3 处）
 - **动效**：CSS transition/animation + Canvas 粒子动画（≥3 处，覆盖 ≥2 种技术）
 - **LLM**：AI 智能客服，服务端调用大模型 API，密钥存放于 `backend/.env`（不提交）
@@ -42,7 +42,18 @@
 | 9 | profile.html | 个人中心（我的） | 必选 | 已完成（阶段4） |
 | 10 | about.html | 关于页 | 自选 | 待开发 |
 
-后台（admin/，单独计算）：仪表盘 dashboard.html、电影管理、图书管理、用户管理。
+后台（admin/，单独计算）：
+
+| # | 文件 | 名称 | 状态 |
+|---|------|------|------|
+| 1 | admin/dashboard.html | 数据仪表盘（5 张统计卡 + 近 7 天新增 / 类型分布 / 评分区间 3 个图表） | 已完成（阶段5） |
+| 2 | admin/movie-manage.html | 电影管理（列表 + 关键字搜索 + 分页 + 新增 / 编辑 / 删除） | 已完成（阶段5） |
+| 3 | admin/book-manage.html | 图书管理（列表 + 关键字搜索 + 分页 + 新增 / 编辑 / 删除） | 已完成（阶段5） |
+| 4 | admin/user-manage.html | 用户管理（列表 + 关键字搜索 + 分页 + 新增 / 编辑 / 删除，含角色与状态） | 已完成（阶段5） |
+
+- 后台页面未登录时自动跳转 `login.html` 并携带回跳地址，非管理员账号会被提示并返回前台
+- 后台接口 `/api/admin/*` 全部经过登录校验，未携带 token 返回 HTTP 401
+- 图表使用本地 `lib/echarts.min.js` 渲染，窗口尺寸变化时自动 resize
 
 ## 四、本地运行步骤
 
