@@ -6,7 +6,8 @@
  * 说明：Express 服务入口。职责：
  *       1. 首次启动时若数据库不存在则自动建库并写入测试数据
  *       2. 静态托管前端页面（项目根目录），实现前后端同源访问
- *       3. 挂载全部接口路由，统一 404 与异常处理
+ *       3. 为全部接口开放跨域访问（手写 CORS 响应头，便于跨端调试）
+ *       4. 挂载全部接口路由，统一 404 与异常处理
  */
 const path = require('path');
 const fs = require('fs');
@@ -24,6 +25,18 @@ if (!fs.existsSync(ZHAO_DB_FILE)) {
 const zhaoApp = express();
 zhaoApp.use(express.json({ limit: '1mb' }));
 zhaoApp.use(express.urlencoded({ extended: false }));
+
+// 跨域支持：允许任意来源访问接口（手写响应头，不引入第三方依赖）
+zhaoApp.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Max-Age', '86400');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  return next();
+});
 
 // 接口路由
 zhaoApp.use('/api/movies', require('./routes/movie-routes'));

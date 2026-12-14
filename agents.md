@@ -94,6 +94,21 @@
 - **页面入口**：新建 HTML 页面后，需在 `index.html` 对应的导航或栏目区追加超链接入口；文件名含 `detail` 的详情页除外（由列表页链接进入）
 - **文件头注释**：除姓名、学号、创建时间、说明外，增加一行 `大模型：` 记录当次协作使用的大模型名称
 
+### 5.1 后端分层（RESTful + 类 MVC）
+
+| 目录 / 文件 | 对应职责 | 说明 |
+|-------------|----------|------|
+| `backend/routes/*-routes.js` | Controller + 路由 | 只做参数校验、调用数据层、返回统一响应；一个实体一个路由文件 |
+| `backend/db/schema.js` | Model（表结构） | 建表 SQL 定义，初始化与导出 SQL 共用同一份定义 |
+| `backend/db/database.js` / `init-db.js` / `seed-data.js` | 数据访问与测试数据 | 连接、初始化、种子数据分离 |
+| `backend/middleware/auth.js` | 拦截层 | 校验 `Authorization: Bearer <token>`，未登录返回 `code: 401` |
+| `backend/utils/` | 公共能力 | `response.js` 统一响应、`password.js` 密码哈希、`token.js` 签发校验、`captcha.js` 图形验证码 |
+
+- 所有接口统一以 `/api/` 为前缀；`express.static` 托管项目根目录的前端页面，实现前后端同源访问
+- **跨域**：`server.js` 统一输出 `Access-Control-Allow-Origin: *` 等响应头，`OPTIONS` 预检返回 204，支持任意来源调用接口
+- **依赖**：后端只有 `express` 一个第三方依赖（其余用 Node 内置模块），`npm i` 安装即可；前端不使用任何第三方库与 CDN
+- **测试数据**：每张表均满足「至少 8 条有业务意义的数据」——电影 24、图书 18、用户 12、短评 453、收藏 8、观看标记 12、短评有用记录若干
+
 ## 6. 与课程通用模板的差异说明（有意保留）
 
 课程提供的通用 AGENTS 模板面向 MySQL + `frontend/` 目录的项目，本项目在以下 6 处与模板不同，均为有意选择，不影响评分项达标：
@@ -106,6 +121,8 @@
 | 表名/类名以 `Zhaogq_` 开头 | 统一以 `zhao_` 开头 | 评分项 3 只要求「以本人姓/名拼音开头」，`zhao` 已满足且全站一致（600+ 处），改名收益低于风险 |
 | 响应字段 `msg` | 响应字段 `message` | 与模板语义等价，全站 31 个接口与前端封装已统一，改字段会连带影响文档与测试 |
 | `fonts/` 存放 iconfont | 未使用字体图标，改用本地 SVG sprite（`<symbol>` + `<use>`） | 评分项 6 要求「自定义图标不少于 3 处、全部本地」，SVG 方案同样满足且体积更小、支持多色 |
+| 记录文件为 `Zhaogq_*.md`，接口/数据库文档放 `backend/` | 放根目录，命名 `24002120201-赵国庆-prompt.md` / `-interface.md` / `-database.md` / `.sql` | 课程附录 B 明确要求提交文件名必须是「学号-姓名-prompt.md / -interface.md / -database.md / 学号-姓名.sql」，文件名规范优先于存放位置 |
+| 依赖优先 `cnpm i`，失败再 `npm i` | 只用 `npm i` | 后端仅 `express` 一个依赖，无需淘宝镜像；cnpm 在本机未安装 |
 
 数据库凭据、`ZHAO_TOKEN_SECRET`、`ZHAO_LLM_API_KEY` 等敏感项一律只写在 `backend/.env`（已加入 `.gitignore`），代码与本文件均不出现真实密钥。
 
