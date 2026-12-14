@@ -4,10 +4,11 @@
  * 创建时间：2026-12-14
  * 大模型：DeepSeek-V4.1-Flash
  * 说明：建表 SQL 定义（按执行顺序）。init-db.js 建库与 export-sql.js 导出 SQL 共用本文件，
- *       保证数据库可按文档重建。共计 7 个实体：电影、图书、用户、评论、评论有用、观看标记、收藏。
+ *       保证数据库可按文档重建。共计 9 个实体：电影、图书、用户、评论、评论有用、观看标记、收藏，
+ *       以及 AI 知识库的文件表与片段表（RAG）。
  */
 
-const ZHAO_SCHEMA_SQL = `
+const ZHAO_CORE_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS zhao_users (
   user_id    INTEGER PRIMARY KEY AUTOINCREMENT,
   username   TEXT    NOT NULL UNIQUE,
@@ -110,6 +111,35 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_movie ON zhao_favorites (user_id,
 CREATE UNIQUE INDEX IF NOT EXISTS idx_fav_user_book  ON zhao_favorites (user_id, book_id);
 `;
 
+/** AI 知识库（RAG）相关表：文件表 + 片段表，单独抽出来便于旧库平滑升级 */
+const ZHAO_KB_SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS zhao_kb_files (
+  file_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+  file_name   TEXT    NOT NULL,
+  file_type   TEXT    NOT NULL,
+  file_size   INTEGER NOT NULL DEFAULT 0,
+  chunk_count INTEGER NOT NULL DEFAULT 0,
+  char_count  INTEGER NOT NULL DEFAULT 0,
+  source      TEXT    NOT NULL DEFAULT 'upload',
+  created_at  TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS zhao_kb_chunks (
+  chunk_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  file_id     INTEGER NOT NULL,
+  chunk_index INTEGER NOT NULL,
+  content     TEXT    NOT NULL,
+  char_count  INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT    NOT NULL,
+  FOREIGN KEY (file_id) REFERENCES zhao_kb_files (file_id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_kb_chunks_file ON zhao_kb_chunks (file_id);
+`;
+
+/** 全量建表语句 = 业务表 + 知识库表 */
+const ZHAO_SCHEMA_SQL = `${ZHAO_CORE_SCHEMA_SQL}${ZHAO_KB_SCHEMA_SQL}`;
+
 /** 建表语句列表（供导出 SQL 与初始化复用，顺序即执行顺序） */
 const ZHAO_TABLE_NAMES = [
   'zhao_users',
@@ -118,7 +148,9 @@ const ZHAO_TABLE_NAMES = [
   'zhao_reviews',
   'zhao_review_useful',
   'zhao_marks',
-  'zhao_favorites'
+  'zhao_favorites',
+  'zhao_kb_files',
+  'zhao_kb_chunks'
 ];
 
-module.exports = { ZHAO_SCHEMA_SQL, ZHAO_TABLE_NAMES };
+module.exports = { ZHAO_SCHEMA_SQL, ZHAO_CORE_SCHEMA_SQL, ZHAO_KB_SCHEMA_SQL, ZHAO_TABLE_NAMES };

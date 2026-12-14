@@ -22,8 +22,18 @@ if (!fs.existsSync(ZHAO_DB_FILE)) {
   console.log(`[init] 已自动创建数据库并写入测试数据：电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 用户 ${counts.users} 条`);
 }
 
+// AI 知识库：老库平滑升级（建表）并在空知识库时写入 2 个预置文件
+{
+  const { zhaoEnsureKb } = require('./db/kb-store');
+  const created = zhaoEnsureKb();
+  if (created.length) {
+    console.log(`[init] 已写入预置知识库文件 ${created.length} 个：${created.map((item) => `${item.file_name}（${item.chunk_count} 段）`).join('、')}`);
+  }
+}
+
 const zhaoApp = express();
-zhaoApp.use(express.json({ limit: '1mb' }));
+// 知识库上传走 Base64 JSON，单文件 5MB 对应约 6.7MB，这里放宽到 12MB
+zhaoApp.use(express.json({ limit: '12mb' }));
 zhaoApp.use(express.urlencoded({ extended: false }));
 
 // 跨域支持：允许任意来源访问接口（手写响应头，不引入第三方依赖）
@@ -48,6 +58,7 @@ zhaoApp.use('/api/mark', require('./routes/mark-routes'));
 zhaoApp.use('/api/feed', require('./routes/feed-routes'));
 zhaoApp.use('/api/admin', require('./routes/admin-routes'));
 zhaoApp.use('/api/chat', require('./routes/chat-routes'));
+zhaoApp.use('/api/kb', require('./routes/kb-routes'));
 
 // 前端静态资源（项目根目录）
 const ZHAO_WEB_ROOT = path.join(__dirname, '..');

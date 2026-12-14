@@ -8,10 +8,13 @@
  */
 const { zhaoGetDb, ZHAO_DB_FILE } = require('./database');
 const { ZHAO_SCHEMA_SQL } = require('./schema');
+const { zhaoSeedPresetKb } = require('./kb-store');
 const { zhaoHashPassword } = require('../utils/password');
 const { ZHAO_MOVIES, ZHAO_BOOKS, ZHAO_USERS, ZHAO_REVIEWS, ZHAO_MARKS, ZHAO_FAVORITES } = require('./seed-data');
 
 const ZHAO_DROP_SQL = `
+DROP TABLE IF EXISTS zhao_kb_chunks;
+DROP TABLE IF EXISTS zhao_kb_files;
 DROP TABLE IF EXISTS zhao_favorites;
 DROP TABLE IF EXISTS zhao_marks;
 DROP TABLE IF EXISTS zhao_review_useful;
@@ -110,13 +113,18 @@ function zhaoInitDatabase() {
     insertFavorite.run(userId, movieId, bookId, favorite.created_at);
   }
 
+  // AI 知识库：写入 2 个预置知识库文件（解析 + 切块入库）
+  const kbFiles = zhaoSeedPresetKb();
+
   const counts = {
     users: db.prepare('SELECT COUNT(*) AS c FROM zhao_users').get().c,
     movies: db.prepare('SELECT COUNT(*) AS c FROM zhao_movies').get().c,
     books: db.prepare('SELECT COUNT(*) AS c FROM zhao_books').get().c,
     reviews: db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews').get().c,
     marks: db.prepare('SELECT COUNT(*) AS c FROM zhao_marks').get().c,
-    favorites: db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites').get().c
+    favorites: db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites').get().c,
+    kbFiles: kbFiles.length,
+    kbChunks: db.prepare('SELECT COUNT(*) AS c FROM zhao_kb_chunks').get().c
   };
   return counts;
 }
@@ -125,6 +133,7 @@ if (require.main === module) {
   const counts = zhaoInitDatabase();
   console.log('数据库初始化完成：', ZHAO_DB_FILE);
   console.log(`用户 ${counts.users} 条 / 电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 短评 ${counts.reviews} 条 / 标记 ${counts.marks} 条 / 收藏 ${counts.favorites} 条`);
+  console.log(`知识库 ${counts.kbFiles} 个文件 / ${counts.kbChunks} 个片段`);
 }
 
 module.exports = { zhaoInitDatabase };

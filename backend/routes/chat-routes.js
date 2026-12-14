@@ -8,11 +8,14 @@
  *       2. 以本站电影/图书数据作为对话上下文，回答与站点内容相关的问题
  *       3. 未配置密钥或调用失败时，降级为「站内检索问答」：先做意图识别，再用真实 SQL 查询
  *          数据库组织回答（不是固定话术），保证没有密钥时功能同样可用且回答与站内数据一致
- *       路径：POST /api/chat/ai
+ *       4. 支持前端按 modelId 切换模型（GET /api/chat/models 返回可用模型，不含密钥）
+ *       5. 发送给大模型与接收自大模型的数据均打印到后端控制台
+ *       路径：POST /api/chat/ai、GET /api/chat/models
  */
 const express = require('express');
 const zhaoConfig = require('../config');
 const { zhaoGetDb } = require('../db/database');
+const { zhaoChatCompletion } = require('../utils/llm');
 const { zhaoSendOk, zhaoSendFail } = require('../utils/response');
 
 const router = express.Router();
@@ -175,50 +178,22 @@ function zhaoLocalReply(message, context) {
   return `我可以查站内 ${stat.m} 部电影与 ${stat.b} 本图书的数据。试试问「推荐几部科幻片」「《霸王别姬》评分多少」「怎么标记看过」「站内有多少条短评」。`;
 }
 
-/** 调用大模型（OpenAI 兼容接口） */
-async function zhaoCallLlm(message, history, context) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
-  try {
-    const response = await fetch(`${zhaoConfig.llm.baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${zhaoConfig.llm.apiKey}`
-      },
-      body: JSON.stringify({
-        model: zhaoConfig.llm.model,
-        temperature: 0.7,
-        max_tokens: 500,
-        messages: [
-          {
-            role: 'system',
-            content: `你是「豆瓣电影图书」模仿站点的智能客服，回答简洁友好，不超过 120 字，只回答与本网站电影、图书、评分、收藏、账号相关的问题。可用信息：${context.text}`
-          },
-          ...history,
-          { role: 'user', content: message }
-        ]
-      }),
-      signal: controller.signal
-    });
-    if (!response.ok) {
-      throw new Error(`大模型接口返回 ${response.status}`);
-    }
-    const data = await response.json();
-    const reply = data?.choices?.[0]?.message?.content;
-    if (!reply) {
-      throw new Error('大模型返回内容为空');
-    }
-    return String(reply).trim();
-  } finally {
-    clearTimeout(timer);
-  }
-}
+/** 可用模型列表（不下发密钥，只给 id 与名称供前端切换） */
+router.get('/models', (req, res) => {
+  const list = zhaoConfig.llm.providers.map((item) => ({
+    id: item.id,
+    label: item.label,
+    model: item.model,
+    available: Boolean(item.apiKey)
+  }));
+  zhaoSendOk(res, { list, default: list.length ? list[0].id : '' });
+});
 
 /** AI 对话入口 */
 router.post('/ai', async (req, res) => {
-  const message = String((req.body || {}).message || '').trim();
-  const rawHistory = Array.isArray((req.body || {}).history) ? req.body.history : [];
+  const body = req.body || {};
+  const message = String(body.message || '').trim();
+  const rawHistory = Array.isArray(body.history) ? body.history : [];
   if (!message) {
     return zhaoSendFail(res, '请输入你的问题');
   }
@@ -229,18 +204,32 @@ router.post('/ai', async (req, res) => {
     .slice(-6)
     .map((item) => ({ role: item.role, content: String(item.content).slice(0, 500) }));
 
-  if (!zhaoConfig.llm.apiKey) {
-    return zhaoSendOk(res, { reply: zhaoLocalReply(message, context), source: 'local', model: '站内检索问答' });
+  const provider = zhaoConfig.llm.pick(body.modelId);
+
+  if (!provider || !provider.apiKey) {
+    console.log('[AI 降级] 未配置大模型密钥，使用站内检索问答');
+    return zhaoSendOk(res, { reply: zhaoLocalReply(message, context), source: 'local', model: '站内检索问答', modelId: '' });
   }
 
+  const messages = [
+    {
+      role: 'system',
+      content: `你是「豆瓣电影图书」模仿站点的智能客服，回答简洁友好，不超过 150 字，优先回答与本网站电影、图书、评分、收藏、账号相关的问题。可用信息：${context.text}`
+    },
+    ...history,
+    { role: 'user', content: message }
+  ];
+
   try {
-    const reply = await zhaoCallLlm(message, history, context);
-    return zhaoSendOk(res, { reply, source: 'llm', model: zhaoConfig.llm.model });
+    const result = await zhaoChatCompletion(provider, messages, { tag: '智能客服', maxTokens: 500 });
+    return zhaoSendOk(res, { reply: result.reply, source: 'llm', model: result.model, modelId: provider.id });
   } catch (error) {
+    console.error('[AI 降级] 大模型调用失败，改用站内检索：', error.message);
     return zhaoSendOk(res, {
       reply: zhaoLocalReply(message, context),
       source: 'local',
       model: '站内检索问答',
+      modelId: '',
       notice: `大模型调用失败，已使用站内检索回答：${error.message}`
     });
   }
