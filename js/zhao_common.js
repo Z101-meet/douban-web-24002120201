@@ -286,6 +286,38 @@ async function zhaoStaticReviewStats(zhaoParams = {}) {
   return { total: zhaoTotal, avg_score: zhaoTotal ? Number((zhaoSum / zhaoTotal).toFixed(1)) : 0, dist: zhaoDist };
 }
 
+/** 友邻广播静态回退：把 data/reviews.json 拼成活动流，标题与封面从电影 / 图书静态数据里取 */
+async function zhaoStaticFeed(zhaoParams = {}) {
+  const [zhaoReviews, zhaoMovies, zhaoBooks] = await Promise.all([
+    zhaoLoadStatic('reviews'),
+    zhaoLoadStatic('movies'),
+    zhaoLoadStatic('books')
+  ]);
+  const zhaoMovieMap = new Map(zhaoMovies.list.map((zhaoRow) => [Number(zhaoRow.movie_id), zhaoRow]));
+  const zhaoBookMap = new Map(zhaoBooks.list.map((zhaoRow) => [Number(zhaoRow.book_id), zhaoRow]));
+  const zhaoList = zhaoReviews.list
+    .map((zhaoRow) => {
+      const zhaoItem = (zhaoRow.type === 'book' ? zhaoBookMap : zhaoMovieMap).get(Number(zhaoRow.item_id)) || {};
+      return {
+        kind: 'review',
+        id: zhaoRow.review_id,
+        created_at: zhaoRow.created_at,
+        score: zhaoRow.score,
+        content: zhaoRow.content,
+        status: '',
+        user_id: zhaoRow.user_id,
+        nickname: zhaoRow.nickname,
+        avatar: zhaoRow.avatar,
+        item_type: zhaoRow.type,
+        item_id: zhaoRow.item_id,
+        title: zhaoItem.title || '',
+        cover: zhaoItem.cover || ''
+      };
+    })
+    .sort((zhaoA, zhaoB) => String(zhaoB.created_at).localeCompare(String(zhaoA.created_at)));
+  return zhaoStaticPage(zhaoList, Number(zhaoParams.page) || 1, Number(zhaoParams.size) || 8);
+}
+
 /* ============================================================
    四、接口调用集合（页面脚本只调用 zhaoApi，不直接写 fetch）
    ============================================================ */
@@ -440,6 +472,13 @@ const zhaoApi = {
     set(zhaoId, zhaoType = 'movie', zhaoStatus = 'done') {
       return zhaoRequest('/api/mark/set', { method: 'POST', body: { id: zhaoId, type: zhaoType, status: zhaoStatus } });
     }
+  },
+  feed: {
+    list(zhaoParams = {}) {
+      return zhaoRequest(`/api/feed/list?${zhaoQueryString(zhaoParams)}`, {
+        fallback: () => zhaoStaticFeed(zhaoParams)
+      });
+    }
   }
 };
 
@@ -484,6 +523,28 @@ function zhaoQuery(zhaoName) {
 /** 日期格式化：只保留年月日 */
 function zhaoFormatDate(zhaoValue) {
   return String(zhaoValue || '').slice(0, 10);
+}
+
+/** 相对时间：刚刚 / x 分钟前 / x 小时前 / x 天前，超过 7 天显示日期 */
+function zhaoTimeAgo(zhaoValue) {
+  const zhaoTime = new Date(String(zhaoValue || '').replace(/-/g, '/')).getTime();
+  if (!zhaoTime) {
+    return '';
+  }
+  const zhaoDiff = Date.now() - zhaoTime;
+  if (zhaoDiff < 60 * 1000) {
+    return '刚刚';
+  }
+  if (zhaoDiff < 60 * 60 * 1000) {
+    return `${Math.floor(zhaoDiff / 60000)} 分钟前`;
+  }
+  if (zhaoDiff < 24 * 60 * 60 * 1000) {
+    return `${Math.floor(zhaoDiff / 3600000)} 小时前`;
+  }
+  if (zhaoDiff < 7 * 24 * 60 * 60 * 1000) {
+    return `${Math.floor(zhaoDiff / 86400000)} 天前`;
+  }
+  return zhaoFormatDate(zhaoValue);
 }
 
 /** 平滑滚动到指定容器（用于翻页后回到列表顶部） */
@@ -617,6 +678,9 @@ const ZHAO_ICON_SPRITE = `
   </symbol>
   <symbol id="zhao-icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 20h4L20 8l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path>
+  </symbol>
+  <symbol id="zhao-icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 12a8.5 8.5 0 1 1-3-6.5"></path><path d="M20.5 3.5V9H15"></path>
   </symbol>
 </svg>`;
 

@@ -326,7 +326,93 @@ async function zhaoLoadRank() {
 }
 
 /* ============================================================
-   五、Canvas 粒子背景
+   五、友邻广播（短评 + 观看标记 + 收藏 合成的时间流）
+   ============================================================ */
+const zhaoFeedState = { page: 1, size: 8, total: 0, pages: 1 };
+
+/** 行为文案：按广播类型与观看状态给出豆瓣式措辞 */
+function zhaoFeedActionText(zhaoItem) {
+  const zhaoIsBook = zhaoItem.item_type === 'book';
+  if (zhaoItem.kind === 'review') {
+    return '评价了';
+  }
+  if (zhaoItem.kind === 'favorite') {
+    return '收藏了';
+  }
+  if (zhaoItem.status === 'wish') {
+    return zhaoIsBook ? '想读' : '想看';
+  }
+  if (zhaoItem.status === 'doing') {
+    return zhaoIsBook ? '在读' : '在看';
+  }
+  return zhaoIsBook ? '读过' : '看过';
+}
+
+function zhaoFeedItemHtml(zhaoItem) {
+  const zhaoHref = `${zhaoItem.item_type === 'book' ? 'book-detail' : 'movie-detail'}.html?id=${zhaoItem.item_id}`;
+  const zhaoScoreHtml = zhaoItem.score ? `<span class="zhao_feed_stars">${zhaoStars(zhaoItem.score)}</span>` : '';
+  const zhaoTextHtml = zhaoItem.content ? `<p class="zhao_feed_text">${zhaoEscape(zhaoItem.content)}</p>` : '';
+  const zhaoCoverHtml = zhaoItem.cover
+    ? `<a class="zhao_feed_cover" href="${zhaoHref}" aria-label="${zhaoEscape(zhaoItem.title)}"><img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}封面" loading="lazy"></a>`
+    : '';
+  return `
+    <article class="zhao_feed_item">
+      <img class="zhao_feed_avatar" src="${zhaoEscape(zhaoItem.avatar || 'images/avatar/avatar-default.svg')}" alt="${zhaoEscape(zhaoItem.nickname)}头像" loading="lazy">
+      <div class="zhao_feed_body">
+        <p class="zhao_feed_line">
+          <span class="zhao_feed_user">${zhaoEscape(zhaoItem.nickname)}</span>
+          <span class="zhao_feed_action">${zhaoFeedActionText(zhaoItem)}</span>
+          <a class="zhao_feed_title" href="${zhaoHref}">《${zhaoEscape(zhaoItem.title)}》</a>
+          ${zhaoScoreHtml}
+          <span class="zhao_feed_time">${zhaoTimeAgo(zhaoItem.created_at)}</span>
+        </p>
+        ${zhaoTextHtml}
+      </div>
+      ${zhaoCoverHtml}
+    </article>`;
+}
+
+async function zhaoLoadFeed(zhaoPage = 1) {
+  const zhaoHost = document.getElementById('zhao_feed_list');
+  if (!zhaoHost) {
+    return;
+  }
+  try {
+    const zhaoData = await zhaoApi.feed.list({ page: zhaoPage, size: zhaoFeedState.size });
+    zhaoFeedState.page = zhaoData.page;
+    zhaoFeedState.total = zhaoData.total;
+    zhaoFeedState.pages = Math.max(1, Math.ceil(zhaoData.total / zhaoData.size));
+    zhaoHost.innerHTML = zhaoData.list.length
+      ? zhaoData.list.map((zhaoItem) => zhaoFeedItemHtml(zhaoItem)).join('')
+      : '<div class="zhao_empty" style="grid-column: span 2;">还没有友邻广播</div>';
+    // 换一批时重放一次淡入动画
+    zhaoHost.classList.remove('is_switching');
+    void zhaoHost.offsetWidth;
+    zhaoHost.classList.add('is_switching');
+  } catch (zhaoError) {
+    zhaoHost.innerHTML = '<div class="zhao_empty" style="grid-column: span 2;">广播加载失败，请稍后重试</div>';
+    console.error('[zhao_index] 友邻广播加载失败：', zhaoError);
+  }
+}
+
+function zhaoBindFeed() {
+  const zhaoBtn = document.getElementById('zhao_feed_refresh');
+  if (!zhaoBtn) {
+    return;
+  }
+  zhaoBtn.addEventListener('click', async () => {
+    if (zhaoBtn.disabled) {
+      return;
+    }
+    zhaoBtn.disabled = true;
+    const zhaoNext = zhaoFeedState.page >= zhaoFeedState.pages ? 1 : zhaoFeedState.page + 1;
+    await zhaoLoadFeed(zhaoNext);
+    zhaoBtn.disabled = false;
+  });
+}
+
+/* ============================================================
+   六、Canvas 粒子背景
    ============================================================ */
 function zhaoInitCanvas() {
   const zhaoCanvas = document.getElementById('zhao_hero_canvas');
@@ -407,12 +493,14 @@ function zhaoInitCanvas() {
 }
 
 /* ============================================================
-   六、页面初始化
+   七、页面初始化
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   zhaoInitCanvas();
   zhaoInitHero();
   zhaoLoadStats();
+  zhaoLoadFeed();
+  zhaoBindFeed();
   zhaoLoadMovieGrid();
   zhaoLoadBookGrid();
   zhaoLoadRank();

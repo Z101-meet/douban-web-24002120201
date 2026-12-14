@@ -2486,6 +2486,178 @@ button {
   overflow: hidden;
 }
 
+/* ---------- 友邻广播 ---------- */
+.zhao_feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zhao_feed.is_switching .zhao_feed_item {
+  animation: zhaoFeedIn 0.36s ease both;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(5) {
+  animation-delay: 0.16s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(7) {
+  animation-delay: 0.24s;
+}
+
+.zhao_feed.is_switching .zhao_feed_item:nth-child(8) {
+  animation-delay: 0.28s;
+}
+
+@keyframes zhaoFeedIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zhao_feed_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--zhao_white);
+  box-shadow: var(--zhao_shadow);
+  transition: var(--zhao_transition);
+}
+
+.zhao_feed_item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--zhao_shadow_hover);
+}
+
+.zhao_feed_avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--zhao_green_light);
+}
+
+.zhao_feed_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.zhao_feed_line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.zhao_feed_user {
+  color: var(--zhao_ink);
+  font-weight: 600;
+}
+
+.zhao_feed_action {
+  color: var(--zhao_light);
+}
+
+.zhao_feed_title {
+  color: var(--zhao_green_dark);
+  transition: var(--zhao_transition);
+}
+
+.zhao_feed_title:hover {
+  color: var(--zhao_green);
+  text-decoration: underline;
+}
+
+.zhao_feed_stars {
+  color: var(--zhao_star);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.zhao_feed_time {
+  margin-left: auto;
+  color: var(--zhao_light);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.zhao_feed_text {
+  display: -webkit-box;
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--zhao_gray);
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.zhao_feed_cover {
+  flex-shrink: 0;
+  width: 52px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--zhao_bg);
+}
+
+.zhao_feed_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.zhao_feed_cover:hover img {
+  transform: scale(1.08);
+}
+
+#zhao_feed_refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#zhao_feed_refresh .zhao_icon {
+  transition: transform 0.4s ease;
+}
+
+#zhao_feed_refresh:hover .zhao_icon {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 980px) {
+  .zhao_feed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 980px) {
   .zhao_still_grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2504,6 +2676,23 @@ button {
     width: 38px;
     height: 38px;
     font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .zhao_feed_item {
+    padding: 12px 12px;
+    gap: 10px;
+  }
+
+  .zhao_feed_avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .zhao_feed_cover {
+    width: 46px;
+    height: 64px;
   }
 }
 
