@@ -1,7 +1,7 @@
 -- =============================================================
 -- 《高级网页设计I》三级项目 —— 豆瓣 PC 端模仿与制作
 -- 姓名：赵国庆    学号：24002120201    班级：计算机24001
--- 导出时间：2026-12-14 05:59:17
+-- 导出时间：2026-12-14 11:10:46
 -- 数据库：SQLite    说明：按本文件顺序执行即可完整重建数据库
 -- 说明：本文件由 backend/db/export-sql.js 从 backend/data/zhao_douban.db 自动导出
 -- =============================================================
@@ -24,11 +24,19 @@ CREATE TABLE zhao_users (
   created_at TEXT    NOT NULL
 );
 
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (1, 'admin', 'scrypt$e67d53baf28685d94982dc38e0a0e95d$6de94237363302b842c045729429ee49f17a13f783b933b4ce73211fecd08c93d479bd203cef327ba9243a58c5ec490900bdef02c4374e45be861198a8f04670', '管理员·赵国庆', 'admin@douban-demo.cn', '13800000001', 'images/avatar/avatar-default.svg', 'admin', 1, '2026-11-14 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (2, 'zhaomovie', 'scrypt$367fbd1b20fbf0715f86692e16f22e44$1ebc8f19a6a2104fbddda442fe99144dac754c8a2ad74034b977b6e54e99a0f2f4178ff58c7b976a403f040e582637d5ed8a826550def13300db8a66889bcb86', '光影捕手', 'movie@douban-demo.cn', '13800000002', 'images/avatar/avatar-02.svg', 'user', 1, '2026-12-08 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (3, 'zhaobook', 'scrypt$8b080da0316f18bc94aedb5dadc83aa0$69de68c132df78e4c6fe9427bd92a34d4f7ec6e02acf17ef80fa63d23a0a3a29141dfa9d1a7b64a2aefab2cd82f974cd0770b9c7c4499f651926602b37d7b26d', '深夜书虫', 'book@douban-demo.cn', '13800000003', 'images/avatar/avatar-03.svg', 'user', 1, '2026-12-10 10:20:00');
-INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (4, 'zhaofilm', 'scrypt$e3793f6f96608a525999b7890bd859ac$a05d25969979745218d0bc742ff38a5032d9c88f1d88058b27b935d6994c654d45782b0e59d69f4f02460d05a8afe2ffca9c0a53eeb194430eb5d8b1439e2810', '胶片爱好者', 'film@douban-demo.cn', '13800000004', 'images/avatar/avatar-04.svg', 'user', 1, '2026-12-13 10:20:00');
--- zhao_users：共 4 条测试数据
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (1, 'admin', 'scrypt$c35e378f9b4409af2712bef9da65bbb0$4d1002dbc366033c26d14168cdb4205e255b94895a6215fc9692307b32f871d532186fc271d1e235c6efcc57fc623a38da1c599eefb918fb5b7e6f1b57febfe4', '管理员·赵国庆', 'admin@douban-demo.cn', '13800000001', 'images/avatar/avatar-default.svg', 'admin', 1, '2026-11-14 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (2, 'zhaomovie', 'scrypt$4812314dc28a7545dd549cb8407d398c$d685d9a39697a1a938f11d49875eb10a033cf786a2e8656b5b7c23035291cc6eee5ba068156a90e0120499f2d30ed18e3aa1fdcde755c79f7db6e0fafdb8a05d', '光影捕手', 'movie@douban-demo.cn', '13800000002', 'images/avatar/avatar-02.svg', 'user', 1, '2026-12-08 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (3, 'zhaobook', 'scrypt$dd21c8c55e869bb315f26638244f3a47$4c5ff387ffe0b062f1b9fb3af89ea74e621b8e02fb110aa18e1e83284dd6ba2ba5d9ef168215911bddef984909caa7608c2a2be0038dc860e32f72422d856c3b', '深夜书虫', 'book@douban-demo.cn', '13800000003', 'images/avatar/avatar-03.svg', 'user', 1, '2026-12-10 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (4, 'zhaofilm', 'scrypt$1a25db284395f486188c9d68ef0c09c6$f66edccb1336ffd44d81703cc3568e992a40eb5d3304795ab1110dcdb42bf5326dffc0edbc59f122c3e853c76839e43a8f77b10384f464ff5eed6a72181f9279', '胶片爱好者', 'film@douban-demo.cn', '13800000004', 'images/avatar/avatar-04.svg', 'user', 1, '2026-12-13 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (5, 'jiangxiaoyu', 'scrypt$44e85ea8d73a5cdc7dc9530609aaf95e$3a74fffe8904e2f25a2ec93a2f8f4bee77e039a26ed085ae0fa2cb41c22cabf648231d663f89f3c17248f17039a7708283940cff4b94b765789b2c4a5ff37dd9', '江声', 'jiangxiaoyu@douban-demo.cn', '13800000005', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-20 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (6, 'amovie', 'scrypt$fc3ea42ef87bc1706a223754f63ba6a5$f5a6260dfa17ab3447f311bd8d4139cc996761c73fd8d90642c743f1acc016339afa6c39465a1f7c6ab2d83f72e3ab13baa848b09da94f4a5f7cdd8af5c21007', '阿甘的巧克力', 'amovie@douban-demo.cn', '13800000006', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-21 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (7, 'lengyue', 'scrypt$ea69e88c56226c637a460809de78c6d5$701977fe0f7bb81afdc631f6712cb47fb610492e72d86ca8297c8d95c2c95d5a5ca447b8531aa5b7ff58b1c873a10c71bcc600cb2a2ead8c54beae6913df26c4', '冷月葬花魂', 'lengyue@douban-demo.cn', '13800000007', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-22 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (8, 'xiaowang', 'scrypt$ee6dbe38d522352285cbb8c7686af07d$ec2eda809c699c98b54bb0aa91c2d903a91dc78b2a7dc1023b07e6cca1b3b51827b1f33cdf31d56eef3bd3caa19b08593630f30c606d900982cce9e18426dff1', '王二', 'xiaowang@douban-demo.cn', '13800000008', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-23 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (9, 'yefeng', 'scrypt$9633ce9c63be10ebc3d957809fec4d84$00cf57b1b7e385d79c2b2414d90a5383dd2c40054b8abccfa293537b2b7ebf366af7688286fb198e34354203d87720f81c1355682d4b4973dde8e2d1e3811e98', '夜风', 'yefeng@douban-demo.cn', '13800000009', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-24 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (10, 'shudong', 'scrypt$e0610ac4e2dbf222b50149edba918687$20adc350851101561b387ab794da6a0494f50b0b41ce25482f19991ace1248bf59ee2260187f2b9e8a06b7f48a015d913c71b691f96d321a359b4c443ac6698d', '书洞', 'shudong@douban-demo.cn', '13800000010', 'images/avatar/avatar-04.svg', 'user', 1, '2026-11-25 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (11, 'nanfeng', 'scrypt$efcd85ef1846fe7caa016bdc3982177d$d7b95049fc4eb4099a8bd303a62d0df26b5e174d866560e58db88bb2b69eeefe7ddea9dde37a6aea1e77d7998a3d43ac774e98830bd938901192e929656686c1', '南风', 'nanfeng@douban-demo.cn', '13800000011', 'images/avatar/avatar-02.svg', 'user', 1, '2026-11-26 10:20:00');
+INSERT INTO zhao_users (user_id, username, password, nickname, email, phone, avatar, role, status, created_at) VALUES (12, 'qingqing', 'scrypt$2797eee54e934f66eab6575b5aecc128$18042dc96bba48a9396a905d539034706c459fce53a5dd7673cb218c35eb0772cb5124eb947dbe4f0de61ab6c7989d7c4945885e6492d62b41d5f2bb9b767862', '青青子衿', 'qingqing@douban-demo.cn', '13800000012', 'images/avatar/avatar-03.svg', 'user', 1, '2026-11-27 10:20:00');
+-- zhao_users：共 12 条测试数据
 
 -- ---------- 表：zhao_movies ----------
 DROP TABLE IF EXISTS zhao_movies;
@@ -115,31 +123,513 @@ INSERT INTO zhao_books (book_id, title, author, publisher, publish_date, cover, 
 -- ---------- 表：zhao_reviews ----------
 DROP TABLE IF EXISTS zhao_reviews;
 CREATE TABLE zhao_reviews (
-  review_id  INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id    INTEGER NOT NULL,
-  movie_id   INTEGER,
-  book_id    INTEGER,
-  score      INTEGER NOT NULL,
-  content    TEXT    NOT NULL,
-  created_at TEXT    NOT NULL,
+  review_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id      INTEGER NOT NULL,
+  movie_id     INTEGER,
+  book_id      INTEGER,
+  score        INTEGER NOT NULL,
+  content      TEXT    NOT NULL,
+  useful_count INTEGER NOT NULL DEFAULT 0,
+  created_at   TEXT    NOT NULL,
   FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE,
   FOREIGN KEY (movie_id) REFERENCES zhao_movies (movie_id) ON DELETE CASCADE,
   FOREIGN KEY (book_id) REFERENCES zhao_books (book_id) ON DELETE CASCADE
 );
 
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (1, 2, 1, NULL, 5, '希望是美好的事物，也许是人间至善，而美好的事物永不消逝。二十年凿出的那条隧道，是我看过最浪漫的坚持。', '2026-12-08 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (2, 4, 1, NULL, 5, '每年重看一遍，每次都在安迪爬出下水道张开双臂的那一幕起鸡皮疙瘩。', '2026-12-09 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (3, 3, 2, NULL, 5, '张国荣的程蝶衣是华语影史最无法复制的角色，人戏不分四个字被他演成了命。', '2026-12-09 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (4, 2, 6, NULL, 5, '小时候看是奇幻冒险，长大后再看全是成年人的隐喻：名字、工作、贪欲，还有回不去的来路。', '2026-12-10 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (5, 4, 8, NULL, 4, '结构精巧到像一枚齿轮，梦境层层嵌套，最后那个陀螺转得人心慌。', '2026-12-11 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (6, 3, 12, NULL, 5, '天台那场戏，两个身份错位的人对视，谁都没有赢。港片黄金时代的巅峰。', '2026-12-12 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (7, 2, 24, NULL, 5, '笑着进去，哭着出来。程勇在法庭上的那段话，把这个时代的疼都说了。', '2026-12-13 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (8, 3, NULL, 1, 5, '余华的笔冷得像刀，读完《活着》才明白，活着不需要理由，活着本身就是理由。', '2026-12-08 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (9, 2, NULL, 3, 5, '黑暗森林法则一出来，整个宇宙的写法都被改写了。中国科幻的天花板。', '2026-12-10 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (10, 4, NULL, 6, 5, '两条线并行推进，越读到后面越冷。东野圭吾把「共犯」写成了最深的羁绊。', '2026-12-11 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (11, 3, NULL, 16, 5, '每次重读都有新发现，判词与诗句像谜面，曹雪芹把一整个时代缝进了大观园。', '2026-12-12 10:20:00');
-INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, created_at) VALUES (12, 2, NULL, 10, 4, '视角宏大，把七万年压缩进一本书，读完会对「人类」这个词产生陌生感。', '2026-12-13 10:20:00');
--- zhao_reviews：共 12 条测试数据
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (1, 2, 1, NULL, 5, '希望是美好的事物，也许是人间至善，而美好的事物永不消逝。二十年凿出的那条隧道，是我看过最浪漫的坚持。', 128, '2026-12-08 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (2, 4, 1, NULL, 5, '每年重看一遍，每次都在安迪爬出下水道张开双臂的那一幕起鸡皮疙瘩。', 86, '2026-12-09 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (3, 3, 2, NULL, 5, '张国荣的程蝶衣是华语影史最无法复制的角色，人戏不分四个字被他演成了命。', 74, '2026-12-09 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (4, 2, 6, NULL, 5, '小时候看是奇幻冒险，长大后再看全是成年人的隐喻：名字、工作、贪欲，还有回不去的来路。', 65, '2026-12-10 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (5, 4, 8, NULL, 4, '结构精巧到像一枚齿轮，梦境层层嵌套，最后那个陀螺转得人心慌。', 41, '2026-12-11 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (6, 3, 12, NULL, 5, '天台那场戏，两个身份错位的人对视，谁都没有赢。港片黄金时代的巅峰。', 59, '2026-12-12 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (7, 2, 24, NULL, 5, '笑着进去，哭着出来。程勇在法庭上的那段话，把这个时代的疼都说了。', 97, '2026-12-13 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (8, 3, NULL, 1, 5, '余华的笔冷得像刀，读完《活着》才明白，活着不需要理由，活着本身就是理由。', 112, '2026-12-08 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (9, 2, NULL, 3, 5, '黑暗森林法则一出来，整个宇宙的写法都被改写了。中国科幻的天花板。', 88, '2026-12-10 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (10, 4, NULL, 6, 5, '两条线并行推进，越读到后面越冷。东野圭吾把「共犯」写成了最深的羁绊。', 53, '2026-12-11 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (11, 3, NULL, 16, 5, '每次重读都有新发现，判词与诗句像谜面，曹雪芹把一整个时代缝进了大观园。', 76, '2026-12-12 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (12, 2, NULL, 10, 4, '视角宏大，把七万年压缩进一本书，读完会对「人类」这个词产生陌生感。', 34, '2026-12-13 10:20:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (13, 5, 1, NULL, 5, '二刷依然震撼，肖申克的救赎的每个细节都在为结尾服务，值得一张大银幕的票。', 25, '2026-12-08 09:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (14, 6, 1, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 32, '2026-12-05 10:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (15, 7, 1, NULL, 4, '剧本有想法，表演也在线，但瑕不掩瑜，值得一张电影票。', 27, '2026-12-02 11:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (16, 8, 1, NULL, 5, '散场后一个人走了两站路才缓过来，情绪一直压到最后一刻才炸开。', 46, '2026-11-29 12:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (17, 9, 1, NULL, 5, '这些年看过不少同类型的片子，肖申克的救赎仍是最好的那一档，没有一处是废笔。', 53, '2026-11-26 13:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (18, 10, 1, NULL, 5, '《肖申克的救赎》是那种看完会沉默很久的电影，值得一张大银幕的票。', 14, '2026-11-23 14:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (19, 11, 1, NULL, 5, '二刷依然震撼，肖申克的救赎的每个细节都在为结尾服务，后劲比想象中大得多。', 21, '2026-11-20 15:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (20, 12, 1, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 28, '2026-11-17 16:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (21, 2, 1, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 35, '2026-11-14 17:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (22, 3, 1, NULL, 4, '整体很扎实，肖申克的救赎中段稍微拖了一点，不靠煽情取胜，反而更有力量。', 30, '2026-11-11 18:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (23, 8, 2, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 38, '2026-12-03 10:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (24, 9, 2, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 45, '2026-11-30 11:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (25, 10, 2, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 52, '2026-11-27 12:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (26, 11, 2, NULL, 5, '这些年看过不少同类型的片子，霸王别姬仍是最好的那一档，值得一张大银幕的票。', 13, '2026-11-24 13:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (27, 12, 2, NULL, 5, '《霸王别姬》是那种看完会沉默很久的电影，后劲比想象中大得多。', 20, '2026-11-21 14:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (28, 2, 2, NULL, 4, '喜欢它对情绪的克制，是这个档期里少见的稳。', 15, '2026-11-18 15:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (29, 3, 2, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 34, '2026-11-15 16:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (30, 4, 2, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 41, '2026-11-12 17:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (31, 5, 2, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 48, '2026-11-09 18:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (32, 6, 2, NULL, 4, '故事讲得清楚，人物也立得住，是这个档期里少见的稳。', 43, '2026-11-06 19:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (33, 7, 2, NULL, 5, '《霸王别姬》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 16, '2026-12-13 08:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (34, 11, 3, NULL, 4, '剧本有想法，表演也在线，差一点点就能到满分。', 39, '2026-11-28 11:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (35, 12, 3, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 12, '2026-11-25 12:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (36, 2, 3, NULL, 5, '这些年看过不少同类型的片子，阿甘正传仍是最好的那一档，后劲比想象中大得多。', 19, '2026-11-22 13:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (37, 3, 3, NULL, 5, '《阿甘正传》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 26, '2026-11-19 14:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (38, 4, 3, NULL, 5, '二刷依然震撼，阿甘正传的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 33, '2026-11-16 15:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (39, 5, 3, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 40, '2026-11-13 16:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (40, 6, 3, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 47, '2026-11-10 17:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (41, 7, 3, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 54, '2026-11-07 18:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (42, 8, 3, NULL, 4, '故事讲得清楚，人物也立得住，差一点点就能到满分。', 3, '2026-11-04 19:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (43, 9, 3, NULL, 5, '《阿甘正传》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 22, '2026-12-11 08:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (44, 10, 3, NULL, 5, '二刷依然震撼，阿甘正传的每个细节都在为结尾服务，没有一处是废笔。', 29, '2026-12-08 09:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (45, 11, 3, NULL, 5, '摄影、配乐、表演全部在线，值得一张大银幕的票。', 36, '2026-12-05 10:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (46, 3, 4, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 18, '2026-11-23 12:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (47, 4, 4, NULL, 5, '这些年看过不少同类型的片子，泰坦尼克号仍是最好的那一档，看完只想安静地坐一会儿。', 25, '2026-11-20 13:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (48, 5, 4, NULL, 5, '《泰坦尼克号》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 32, '2026-11-17 14:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (49, 6, 4, NULL, 5, '二刷依然震撼，泰坦尼克号的每个细节都在为结尾服务，没有一处是废笔。', 39, '2026-11-14 15:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (50, 7, 4, NULL, 5, '摄影、配乐、表演全部在线，值得一张大银幕的票。', 46, '2026-11-11 16:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (51, 8, 4, NULL, 4, '技术层面几乎挑不出毛病，是这个档期里少见的稳。', 41, '2026-11-08 17:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (52, 9, 4, NULL, 5, '散场后一个人走了两站路才缓过来，看完只想安静地坐一会儿。', 14, '2026-11-05 18:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (53, 10, 4, NULL, 5, '这些年看过不少同类型的片子，泰坦尼克号仍是最好的那一档，情绪一直压到最后一刻才炸开。', 21, '2026-12-12 19:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (54, 11, 4, NULL, 5, '《泰坦尼克号》是那种看完会沉默很久的电影，没有一处是废笔。', 28, '2026-12-09 08:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (55, 6, 5, NULL, 5, '这些年看过不少同类型的片子，这个杀手不太冷仍是最好的那一档，情绪一直压到最后一刻才炸开。', 31, '2026-11-18 13:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (56, 7, 5, NULL, 5, '《这个杀手不太冷》是那种看完会沉默很久的电影，没有一处是废笔。', 38, '2026-11-15 14:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (57, 8, 5, NULL, 5, '二刷依然震撼，这个杀手不太冷的每个细节都在为结尾服务，值得一张大银幕的票。', 45, '2026-11-12 15:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (58, 9, 5, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 52, '2026-11-09 16:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (59, 10, 5, NULL, 5, '把很重的情感拍得毫不费力，看完只想安静地坐一会儿。', 13, '2026-11-06 17:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (60, 11, 5, NULL, 4, '整体很扎实，这个杀手不太冷中段稍微拖了一点，不靠煽情取胜，反而更有力量。', 8, '2026-12-13 18:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (61, 12, 5, NULL, 4, '故事讲得清楚，人物也立得住，但瑕不掩瑜，值得一张电影票。', 15, '2026-12-10 19:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (62, 2, 5, NULL, 5, '《这个杀手不太冷》是那种看完会沉默很久的电影，值得一张大银幕的票。', 34, '2026-12-07 08:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (63, 3, 5, NULL, 5, '二刷依然震撼，这个杀手不太冷的每个细节都在为结尾服务，后劲比想象中大得多。', 41, '2026-12-04 09:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (64, 4, 5, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 48, '2026-12-01 10:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (65, 9, 6, NULL, 4, '故事讲得清楚，人物也立得住，但瑕不掩瑜，值得一张电影票。', 32, '2026-11-13 14:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (66, 10, 6, NULL, 5, '二刷依然震撼，千与千寻的每个细节都在为结尾服务，后劲比想象中大得多。', 51, '2026-11-10 15:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (67, 11, 6, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 12, '2026-11-07 16:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (68, 12, 6, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 19, '2026-11-04 17:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (69, 2, 6, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 26, '2026-12-11 18:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (70, 3, 6, NULL, 5, '这些年看过不少同类型的片子，千与千寻仍是最好的那一档，值得一张大银幕的票。', 33, '2026-12-08 19:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (71, 4, 6, NULL, 5, '《千与千寻》是那种看完会沉默很久的电影，后劲比想象中大得多。', 40, '2026-12-05 08:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (72, 5, 6, NULL, 5, '二刷依然震撼，千与千寻的每个细节都在为结尾服务，看完只想安静地坐一会儿。', 47, '2026-12-02 09:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (73, 6, 6, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 54, '2026-11-29 10:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (74, 7, 6, NULL, 4, '整体很扎实，千与千寻中段稍微拖了一点，是这个档期里少见的稳。', 3, '2026-11-26 11:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (75, 8, 6, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 22, '2026-11-23 12:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (76, 12, 7, NULL, 4, '喜欢它对情绪的克制，差一点点就能到满分。', 45, '2026-11-08 15:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (77, 2, 7, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 18, '2026-11-05 16:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (78, 3, 7, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 25, '2026-12-12 17:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (79, 4, 7, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 32, '2026-12-09 18:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (80, 5, 7, NULL, 5, '这些年看过不少同类型的片子，辛德勒的名单仍是最好的那一档，后劲比想象中大得多。', 39, '2026-12-06 19:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (81, 6, 7, NULL, 4, '喜欢它对情绪的克制，不靠煽情取胜，反而更有力量。', 34, '2026-12-03 08:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (82, 7, 7, NULL, 5, '二刷依然震撼，辛德勒的名单的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 53, '2026-11-30 09:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (83, 8, 7, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 14, '2026-11-27 10:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (84, 9, 7, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 21, '2026-11-24 11:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (85, 10, 7, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 28, '2026-11-21 12:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (86, 11, 7, NULL, 5, '这些年看过不少同类型的片子，辛德勒的名单仍是最好的那一档，看完只想安静地坐一会儿。', 35, '2026-11-18 13:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (87, 12, 7, NULL, 5, '《辛德勒的名单》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 42, '2026-11-15 14:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (88, 4, 8, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 24, '2026-12-13 16:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (89, 5, 8, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 31, '2026-12-10 17:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (90, 6, 8, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 38, '2026-12-07 18:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (91, 7, 8, NULL, 5, '这些年看过不少同类型的片子，盗梦空间仍是最好的那一档，看完只想安静地坐一会儿。', 45, '2026-12-04 19:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (92, 8, 8, NULL, 5, '《盗梦空间》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 52, '2026-12-01 08:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (93, 9, 8, NULL, 5, '二刷依然震撼，盗梦空间的每个细节都在为结尾服务，没有一处是废笔。', 13, '2026-11-28 09:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (94, 10, 8, NULL, 5, '摄影、配乐、表演全部在线，值得一张大银幕的票。', 20, '2026-11-25 10:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (95, 11, 8, NULL, 5, '把很重的情感拍得毫不费力，后劲比想象中大得多。', 27, '2026-11-22 11:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (96, 12, 8, NULL, 4, '故事讲得清楚，人物也立得住，但瑕不掩瑜，值得一张电影票。', 22, '2026-11-19 12:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (97, 7, 9, NULL, 5, '把很重的情感拍得毫不费力，后劲比想象中大得多。', 37, '2026-12-08 17:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (98, 8, 9, NULL, 5, '散场后一个人走了两站路才缓过来，看完只想安静地坐一会儿。', 44, '2026-12-05 18:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (99, 9, 9, NULL, 5, '这些年看过不少同类型的片子，星际穿越仍是最好的那一档，情绪一直压到最后一刻才炸开。', 51, '2026-12-02 19:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (100, 10, 9, NULL, 5, '《星际穿越》是那种看完会沉默很久的电影，没有一处是废笔。', 12, '2026-11-29 08:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (101, 11, 9, NULL, 5, '二刷依然震撼，星际穿越的每个细节都在为结尾服务，值得一张大银幕的票。', 19, '2026-11-26 09:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (102, 12, 9, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 26, '2026-11-23 10:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (103, 2, 9, NULL, 4, '整体很扎实，星际穿越中段稍微拖了一点，但瑕不掩瑜，值得一张电影票。', 21, '2026-11-20 11:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (104, 3, 9, NULL, 5, '散场后一个人走了两站路才缓过来，情绪一直压到最后一刻才炸开。', 40, '2026-11-17 12:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (105, 4, 9, NULL, 4, '喜欢它对情绪的克制，差一点点就能到满分。', 35, '2026-11-14 13:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (106, 5, 9, NULL, 5, '《星际穿越》是那种看完会沉默很久的电影，值得一张大银幕的票。', 54, '2026-11-11 14:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (107, 10, 10, NULL, 4, '整体很扎实，楚门的世界中段稍微拖了一点，但瑕不掩瑜，值得一张电影票。', 38, '2026-12-03 18:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (108, 11, 10, NULL, 5, '这些年看过不少同类型的片子，楚门的世界仍是最好的那一档，没有一处是废笔。', 57, '2026-11-30 19:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (109, 12, 10, NULL, 5, '《楚门的世界》是那种看完会沉默很久的电影，值得一张大银幕的票。', 18, '2026-11-27 08:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (110, 2, 10, NULL, 5, '二刷依然震撼，楚门的世界的每个细节都在为结尾服务，后劲比想象中大得多。', 25, '2026-11-24 09:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (111, 3, 10, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 32, '2026-11-21 10:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (112, 4, 10, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 39, '2026-11-18 11:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (113, 5, 10, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 46, '2026-11-15 12:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (114, 6, 10, NULL, 4, '喜欢它对情绪的克制，不靠煽情取胜，反而更有力量。', 41, '2026-11-12 13:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (115, 7, 10, NULL, 5, '《楚门的世界》是那种看完会沉默很久的电影，后劲比想象中大得多。', 14, '2026-11-09 14:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (116, 8, 10, NULL, 5, '二刷依然震撼，楚门的世界的每个细节都在为结尾服务，看完只想安静地坐一会儿。', 21, '2026-11-06 15:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (117, 9, 10, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 28, '2026-12-13 16:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (118, 2, 11, NULL, 5, '这些年看过不少同类型的片子，忠犬八公的故事仍是最好的那一档，值得一张大银幕的票。', 17, '2026-11-28 19:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (119, 3, 11, NULL, 5, '《忠犬八公的故事》是那种看完会沉默很久的电影，后劲比想象中大得多。', 24, '2026-11-25 08:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (120, 4, 11, NULL, 5, '二刷依然震撼，忠犬八公的故事的每个细节都在为结尾服务，看完只想安静地坐一会儿。', 31, '2026-11-22 09:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (121, 5, 11, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 38, '2026-11-19 10:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (122, 6, 11, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 45, '2026-11-16 11:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (123, 7, 11, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 52, '2026-11-13 12:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (124, 8, 11, NULL, 5, '这些年看过不少同类型的片子，忠犬八公的故事仍是最好的那一档，后劲比想象中大得多。', 13, '2026-11-10 13:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (125, 9, 11, NULL, 4, '剧本有想法，表演也在线，是这个档期里少见的稳。', 8, '2026-11-07 14:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (126, 10, 11, NULL, 5, '二刷依然震撼，忠犬八公的故事的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 27, '2026-11-04 15:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (127, 11, 11, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 34, '2026-12-11 16:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (128, 12, 11, NULL, 4, '故事讲得清楚，人物也立得住，但瑕不掩瑜，值得一张电影票。', 29, '2026-12-08 17:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (129, 2, 11, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 48, '2026-12-05 18:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (130, 5, 12, NULL, 5, '《无间道》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 30, '2026-11-23 08:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (131, 6, 12, NULL, 5, '二刷依然震撼，无间道的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 37, '2026-11-20 09:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (132, 7, 12, NULL, 3, '前半小时很抓人，后半段有点泄气，只能算合格。', 32, '2026-11-17 10:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (133, 8, 12, NULL, 4, '整体很扎实，无间道中段稍微拖了一点，不靠煽情取胜，反而更有力量。', 39, '2026-11-14 11:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (134, 9, 12, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 12, '2026-11-11 12:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (135, 10, 12, NULL, 5, '这些年看过不少同类型的片子，无间道仍是最好的那一档，看完只想安静地坐一会儿。', 19, '2026-11-08 13:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (136, 11, 12, NULL, 4, '剧本有想法，表演也在线，差一点点就能到满分。', 14, '2026-11-05 14:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (137, 12, 12, NULL, 5, '二刷依然震撼，无间道的每个细节都在为结尾服务，没有一处是废笔。', 33, '2026-12-12 15:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (138, 2, 12, NULL, 5, '摄影、配乐、表演全部在线，值得一张大银幕的票。', 40, '2026-12-09 16:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (139, 8, 13, NULL, 4, '剧本有想法，表演也在线，差一点点就能到满分。', 31, '2026-11-18 09:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (140, 9, 13, NULL, 4, '技术层面几乎挑不出毛病，不靠煽情取胜，反而更有力量。', 38, '2026-11-15 10:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (141, 10, 13, NULL, 5, '把很重的情感拍得毫不费力，后劲比想象中大得多。', 57, '2026-11-12 11:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (142, 11, 13, NULL, 5, '散场后一个人走了两站路才缓过来，看完只想安静地坐一会儿。', 18, '2026-11-09 12:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (143, 12, 13, NULL, 5, '这些年看过不少同类型的片子，海上钢琴师仍是最好的那一档，情绪一直压到最后一刻才炸开。', 25, '2026-11-06 13:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (144, 2, 13, NULL, 5, '《海上钢琴师》是那种看完会沉默很久的电影，没有一处是废笔。', 32, '2026-12-13 14:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (145, 3, 13, NULL, 5, '二刷依然震撼，海上钢琴师的每个细节都在为结尾服务，值得一张大银幕的票。', 39, '2026-12-10 15:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (146, 4, 13, NULL, 4, '整体很扎实，海上钢琴师中段稍微拖了一点，是这个档期里少见的稳。', 34, '2026-12-07 16:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (147, 5, 13, NULL, 3, '视听不错，剧本偏平，适合周末在家随便看看。', 41, '2026-12-04 17:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (148, 6, 13, NULL, 5, '散场后一个人走了两站路才缓过来，情绪一直压到最后一刻才炸开。', 14, '2026-12-01 18:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (149, 11, 14, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 56, '2026-11-13 10:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (150, 12, 14, NULL, 5, '把很重的情感拍得毫不费力，看完只想安静地坐一会儿。', 17, '2026-11-10 11:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (151, 2, 14, NULL, 5, '散场后一个人走了两站路才缓过来，情绪一直压到最后一刻才炸开。', 24, '2026-11-07 12:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (152, 3, 14, NULL, 5, '这些年看过不少同类型的片子，大话西游之大圣娶亲仍是最好的那一档，没有一处是废笔。', 31, '2026-11-04 13:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (153, 4, 14, NULL, 4, '剧本有想法，表演也在线，但瑕不掩瑜，值得一张电影票。', 26, '2026-12-11 14:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (154, 5, 14, NULL, 4, '技术层面几乎挑不出毛病，是这个档期里少见的稳。', 33, '2026-12-08 15:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (155, 6, 14, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 52, '2026-12-05 16:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (156, 7, 14, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 13, '2026-12-02 17:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (157, 8, 14, NULL, 4, '喜欢它对情绪的克制，但瑕不掩瑜，值得一张电影票。', 8, '2026-11-29 18:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (158, 9, 14, NULL, 5, '这些年看过不少同类型的片子，大话西游之大圣娶亲仍是最好的那一档，值得一张大银幕的票。', 27, '2026-11-26 19:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (159, 10, 14, NULL, 3, '中规中矩，大话西游之大圣娶亲该有的都有，只能算合格。', 22, '2026-11-23 08:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (160, 3, 15, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 23, '2026-11-08 11:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (161, 4, 15, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 30, '2026-11-05 12:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (162, 5, 15, NULL, 5, '这些年看过不少同类型的片子，疯狂动物城仍是最好的那一档，值得一张大银幕的票。', 37, '2026-12-12 13:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (163, 6, 15, NULL, 5, '《疯狂动物城》是那种看完会沉默很久的电影，后劲比想象中大得多。', 44, '2026-12-09 14:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (164, 7, 15, NULL, 3, '完成度尚可，只是缺少记忆点，适合周末在家随便看看。', 39, '2026-12-06 15:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (165, 8, 15, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 12, '2026-12-03 16:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (166, 9, 15, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 19, '2026-11-30 17:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (167, 10, 15, NULL, 4, '喜欢它对情绪的克制，是这个档期里少见的稳。', 14, '2026-11-27 18:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (168, 11, 15, NULL, 4, '剧本有想法，表演也在线，差一点点就能到满分。', 21, '2026-11-24 19:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (169, 12, 15, NULL, 5, '《疯狂动物城》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 40, '2026-11-21 08:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (170, 2, 15, NULL, 5, '二刷依然震撼，疯狂动物城的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 47, '2026-11-18 09:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (171, 3, 15, NULL, 4, '故事讲得清楚，人物也立得住，是这个档期里少见的稳。', 42, '2026-11-15 10:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (172, 6, 16, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 36, '2026-12-13 12:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (173, 7, 16, NULL, 5, '这些年看过不少同类型的片子，让子弹飞仍是最好的那一档，后劲比想象中大得多。', 43, '2026-12-10 13:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (174, 8, 16, NULL, 5, '《让子弹飞》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 50, '2026-12-07 14:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (175, 9, 16, NULL, 4, '技术层面几乎挑不出毛病，不靠煽情取胜，反而更有力量。', 45, '2026-12-04 15:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (176, 10, 16, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 18, '2026-12-01 16:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (177, 11, 16, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 25, '2026-11-28 17:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (178, 12, 16, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 32, '2026-11-25 18:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (179, 2, 16, NULL, 3, '完成度尚可，只是缺少记忆点，就是少了点让人记住的瞬间。', 27, '2026-11-22 19:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (180, 3, 16, NULL, 4, '技术层面几乎挑不出毛病，但瑕不掩瑜，值得一张电影票。', 34, '2026-11-19 08:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (181, 9, 17, NULL, 4, '喜欢它对情绪的克制，差一点点就能到满分。', 37, '2026-12-08 13:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (182, 10, 17, NULL, 5, '《三傻大闹宝莱坞》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 56, '2026-12-05 14:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (183, 11, 17, NULL, 5, '二刷依然震撼，三傻大闹宝莱坞的每个细节都在为结尾服务，没有一处是废笔。', 17, '2026-12-02 15:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (184, 12, 17, NULL, 4, '整体很扎实，三傻大闹宝莱坞中段稍微拖了一点，是这个档期里少见的稳。', 12, '2026-11-29 16:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (185, 2, 17, NULL, 5, '把很重的情感拍得毫不费力，后劲比想象中大得多。', 31, '2026-11-26 17:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (186, 3, 17, NULL, 3, '前半小时很抓人，后半段有点泄气，就是少了点让人记住的瞬间。', 26, '2026-11-23 18:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (187, 4, 17, NULL, 4, '剧本有想法，表演也在线，但瑕不掩瑜，值得一张电影票。', 33, '2026-11-20 19:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (188, 5, 17, NULL, 5, '《三傻大闹宝莱坞》是那种看完会沉默很久的电影，没有一处是废笔。', 52, '2026-11-17 08:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (189, 6, 17, NULL, 5, '二刷依然震撼，三傻大闹宝莱坞的每个细节都在为结尾服务，值得一张大银幕的票。', 13, '2026-11-14 09:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (190, 7, 17, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 20, '2026-11-11 10:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (191, 12, 18, NULL, 5, '《教父》是那种看完会沉默很久的电影，没有一处是废笔。', 16, '2026-12-03 14:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (192, 2, 18, NULL, 4, '技术层面几乎挑不出毛病，是这个档期里少见的稳。', 11, '2026-11-30 15:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (193, 3, 18, NULL, 5, '摄影、配乐、表演全部在线，后劲比想象中大得多。', 30, '2026-11-27 16:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (194, 4, 18, NULL, 5, '把很重的情感拍得毫不费力，看完只想安静地坐一会儿。', 37, '2026-11-24 17:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (195, 5, 18, NULL, 3, '前半小时很抓人，后半段有点泄气，适合周末在家随便看看。', 32, '2026-11-21 18:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (196, 6, 18, NULL, 5, '这些年看过不少同类型的片子，教父仍是最好的那一档，没有一处是废笔。', 51, '2026-11-18 19:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (197, 7, 18, NULL, 5, '《教父》是那种看完会沉默很久的电影，值得一张大银幕的票。', 12, '2026-11-15 08:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (198, 8, 18, NULL, 4, '整体很扎实，教父中段稍微拖了一点，不靠煽情取胜，反而更有力量。', 7, '2026-11-12 09:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (199, 9, 18, NULL, 5, '摄影、配乐、表演全部在线，看完只想安静地坐一会儿。', 26, '2026-11-09 10:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (200, 10, 18, NULL, 4, '喜欢它对情绪的克制，是这个档期里少见的稳。', 21, '2026-11-06 11:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (201, 11, 18, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 40, '2026-12-13 12:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (202, 4, 19, NULL, 5, '二刷依然震撼，触不可及的每个细节都在为结尾服务，后劲比想象中大得多。', 29, '2026-11-28 15:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (203, 5, 19, NULL, 4, '整体很扎实，触不可及中段稍微拖了一点，不靠煽情取胜，反而更有力量。', 24, '2026-11-25 16:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (204, 6, 19, NULL, 5, '把很重的情感拍得毫不费力，情绪一直压到最后一刻才炸开。', 43, '2026-11-22 17:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (205, 7, 19, NULL, 4, '喜欢它对情绪的克制，是这个档期里少见的稳。', 38, '2026-11-19 18:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (206, 8, 19, NULL, 5, '这些年看过不少同类型的片子，触不可及仍是最好的那一档，值得一张大银幕的票。', 57, '2026-11-16 19:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (207, 9, 19, NULL, 4, '技术层面几乎挑不出毛病，不靠煽情取胜，反而更有力量。', 6, '2026-11-13 08:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (208, 10, 19, NULL, 5, '二刷依然震撼，触不可及的每个细节都在为结尾服务，看完只想安静地坐一会儿。', 25, '2026-11-10 09:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (209, 11, 19, NULL, 3, '前半小时很抓人，后半段有点泄气，就是少了点让人记住的瞬间。', 20, '2026-11-07 10:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (210, 12, 19, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 39, '2026-11-04 11:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (211, 2, 19, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 46, '2026-12-11 12:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (212, 3, 19, NULL, 5, '这些年看过不少同类型的片子，触不可及仍是最好的那一档，后劲比想象中大得多。', 53, '2026-12-08 13:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (213, 4, 19, NULL, 5, '《触不可及》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 14, '2026-12-05 14:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (214, 7, 20, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 42, '2026-11-23 16:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (215, 8, 20, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 49, '2026-11-20 17:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (216, 9, 20, NULL, 5, '散场后一个人走了两站路才缓过来，值得一张大银幕的票。', 56, '2026-11-17 18:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (217, 10, 20, NULL, 5, '这些年看过不少同类型的片子，熔炉仍是最好的那一档，后劲比想象中大得多。', 17, '2026-11-14 19:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (218, 11, 20, NULL, 5, '《熔炉》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 24, '2026-11-11 08:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (219, 12, 20, NULL, 4, '整体很扎实，熔炉中段稍微拖了一点，是这个档期里少见的稳。', 19, '2026-11-08 09:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (220, 2, 20, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 38, '2026-11-05 10:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (221, 3, 20, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 45, '2026-12-12 11:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (222, 4, 20, NULL, 5, '散场后一个人走了两站路才缓过来，后劲比想象中大得多。', 52, '2026-12-09 12:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (223, 10, 21, NULL, 5, '把很重的情感拍得毫不费力，值得一张大银幕的票。', 55, '2026-11-18 17:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (224, 11, 21, NULL, 3, '前半小时很抓人，后半段有点泄气，适合周末在家随便看看。', 4, '2026-11-15 18:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (225, 12, 21, NULL, 4, '剧本有想法，表演也在线，但瑕不掩瑜，值得一张电影票。', 11, '2026-11-12 19:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (226, 2, 21, NULL, 5, '《寄生虫》是那种看完会沉默很久的电影，情绪一直压到最后一刻才炸开。', 30, '2026-11-09 08:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (227, 3, 21, NULL, 4, '整体很扎实，寄生虫中段稍微拖了一点，差一点点就能到满分。', 25, '2026-11-06 09:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (228, 4, 21, NULL, 5, '摄影、配乐、表演全部在线，值得一张大银幕的票。', 44, '2026-12-13 10:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (229, 5, 21, NULL, 5, '把很重的情感拍得毫不费力，后劲比想象中大得多。', 51, '2026-12-10 11:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (230, 6, 21, NULL, 5, '散场后一个人走了两站路才缓过来，看完只想安静地坐一会儿。', 12, '2026-12-07 12:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (231, 7, 21, NULL, 4, '技术层面几乎挑不出毛病，差一点点就能到满分。', 7, '2026-12-04 13:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (232, 8, 21, NULL, 3, '前半小时很抓人，后半段有点泄气，就是少了点让人记住的瞬间。', 14, '2026-12-01 14:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (233, 2, 22, NULL, 5, '散场后一个人走了两站路才缓过来，看完只想安静地坐一会儿。', 22, '2026-11-13 18:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (234, 3, 22, NULL, 4, '剧本有想法，表演也在线，是这个档期里少见的稳。', 17, '2026-11-10 19:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (235, 4, 22, NULL, 3, '中规中矩，流浪地球该有的都有，适合周末在家随便看看。', 24, '2026-11-07 08:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (236, 5, 22, NULL, 5, '二刷依然震撼，流浪地球的每个细节都在为结尾服务，值得一张大银幕的票。', 43, '2026-11-04 09:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (237, 6, 22, NULL, 2, '宣传比正片好看，节奏让我有点坐不住。', 38, '2026-12-11 10:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (238, 7, 22, NULL, 4, '喜欢它对情绪的克制，是这个档期里少见的稳。', 45, '2026-12-08 11:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (239, 8, 22, NULL, 5, '散场后一个人走了两站路才缓过来，情绪一直压到最后一刻才炸开。', 18, '2026-12-05 12:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (240, 9, 22, NULL, 3, '视听不错，剧本偏平，就是少了点让人记住的瞬间。', 13, '2026-12-02 13:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (241, 10, 22, NULL, 4, '整体很扎实，流浪地球中段稍微拖了一点，但瑕不掩瑜，值得一张电影票。', 20, '2026-11-29 14:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (242, 11, 22, NULL, 5, '二刷依然震撼，流浪地球的每个细节都在为结尾服务，后劲比想象中大得多。', 39, '2026-11-26 15:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (243, 12, 22, NULL, 3, '中规中矩，流浪地球该有的都有，就是少了点让人记住的瞬间。', 34, '2026-11-23 16:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (244, 5, 23, NULL, 5, '这些年看过不少同类型的片子，哪吒之魔童降世仍是最好的那一档，没有一处是废笔。', 35, '2026-11-08 19:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (245, 6, 23, NULL, 4, '技术层面几乎挑不出毛病，不靠煽情取胜，反而更有力量。', 30, '2026-11-05 08:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (246, 7, 23, NULL, 5, '二刷依然震撼，哪吒之魔童降世的每个细节都在为结尾服务，后劲比想象中大得多。', 49, '2026-12-12 09:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (247, 8, 23, NULL, 4, '故事讲得清楚，人物也立得住，是这个档期里少见的稳。', 44, '2026-12-09 10:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (248, 9, 23, NULL, 3, '完成度尚可，只是缺少记忆点，只能算合格。', 5, '2026-12-06 11:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (249, 10, 23, NULL, 5, '散场后一个人走了两站路才缓过来，没有一处是废笔。', 24, '2026-12-03 12:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (250, 11, 23, NULL, 2, '宣传比正片好看，节奏让我有点坐不住。', 19, '2026-11-30 13:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (251, 12, 23, NULL, 4, '整体很扎实，哪吒之魔童降世中段稍微拖了一点，是这个档期里少见的稳。', 26, '2026-11-27 14:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (252, 2, 23, NULL, 3, '完成度尚可，只是缺少记忆点，就是少了点让人记住的瞬间。', 33, '2026-11-24 15:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (253, 3, 23, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 52, '2026-11-21 16:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (254, 4, 23, NULL, 3, '视听不错，剧本偏平，只能算合格。', 1, '2026-11-18 17:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (255, 5, 23, NULL, 4, '技术层面几乎挑不出毛病，是这个档期里少见的稳。', 8, '2026-11-15 18:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (256, 8, 24, NULL, 4, '技术层面几乎挑不出毛病，但瑕不掩瑜，值得一张电影票。', 36, '2026-12-13 08:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (257, 9, 24, NULL, 5, '二刷依然震撼，我不是药神的每个细节都在为结尾服务，看完只想安静地坐一会儿。', 55, '2026-12-10 09:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (258, 10, 24, NULL, 5, '摄影、配乐、表演全部在线，情绪一直压到最后一刻才炸开。', 16, '2026-12-07 10:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (259, 11, 24, NULL, 5, '把很重的情感拍得毫不费力，没有一处是废笔。', 23, '2026-12-04 11:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (260, 12, 24, NULL, 3, '中规中矩，我不是药神该有的都有，适合周末在家随便看看。', 18, '2026-12-01 12:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (261, 2, 24, NULL, 4, '技术层面几乎挑不出毛病，是这个档期里少见的稳。', 25, '2026-11-28 13:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (262, 3, 24, NULL, 5, '《我不是药神》是那种看完会沉默很久的电影，看完只想安静地坐一会儿。', 44, '2026-11-25 14:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (263, 4, 24, NULL, 5, '二刷依然震撼，我不是药神的每个细节都在为结尾服务，情绪一直压到最后一刻才炸开。', 51, '2026-11-22 15:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (264, 5, 24, NULL, 5, '摄影、配乐、表演全部在线，没有一处是废笔。', 12, '2026-11-19 16:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (265, 5, NULL, 1, 5, '一口气读到凌晨，把很难讲的东西讲得特别诚实。', 25, '2026-12-08 09:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (266, 6, NULL, 1, 5, '文字干净有力量，活着推荐给每一个人。', 32, '2026-12-05 10:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (267, 7, NULL, 1, 5, '读之前以为是任务，读之后变成了享受，让我舍不得读完。', 39, '2026-12-02 11:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (268, 8, NULL, 1, 5, '合上书的那一刻有点失落，很多句子想抄下来。', 46, '2026-11-29 12:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (269, 9, NULL, 1, 5, '很久没有遇到这么诚实的文字了，值得反复重读。', 53, '2026-11-26 13:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (270, 10, NULL, 1, 4, '有些段落特别打动我，适合慢慢看。', 2, '2026-11-23 14:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (271, 11, NULL, 1, 4, '视角不大但写得很深，不是完美的书，但确实是好书。', 9, '2026-11-20 15:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (272, 12, NULL, 1, 5, '文字干净有力量，让我舍不得读完。', 28, '2026-11-17 16:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (273, 2, NULL, 1, 5, '读之前以为是任务，读之后变成了享受，很多句子想抄下来。', 35, '2026-11-14 17:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (274, 3, NULL, 1, 5, '合上书的那一刻有点失落，值得反复重读。', 42, '2026-11-11 18:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (275, 8, NULL, 2, 4, '有些段落特别打动我，适合慢慢看。', 26, '2026-12-03 10:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (276, 9, NULL, 2, 5, '读之前以为是任务，读之后变成了享受，很多句子想抄下来。', 45, '2026-11-30 11:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (277, 10, NULL, 2, 4, '结构扎实，观点清晰，中间几章略啰嗦，但整体很值得。', 40, '2026-11-27 12:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (278, 11, NULL, 2, 5, '很久没有遇到这么诚实的文字了，把很难讲的东西讲得特别诚实。', 13, '2026-11-24 13:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (279, 12, NULL, 2, 4, '有些段落特别打动我，不是完美的书，但确实是好书。', 8, '2026-11-21 14:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (280, 2, NULL, 2, 5, '一口气读到凌晨，让我舍不得读完。', 27, '2026-11-18 15:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (281, 3, NULL, 2, 5, '文字干净有力量，很多句子想抄下来。', 34, '2026-11-15 16:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (282, 4, NULL, 2, 5, '读之前以为是任务，读之后变成了享受，值得反复重读。', 41, '2026-11-12 17:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (283, 5, NULL, 2, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 48, '2026-11-09 18:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (284, 6, NULL, 2, 3, '信息量够，文笔普通，适合通勤路上翻。', 43, '2026-11-06 19:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (285, 7, NULL, 2, 5, '《百年孤独》是那种读完之后会安静很久的书，让我舍不得读完。', 16, '2026-12-13 08:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (286, 11, NULL, 3, 4, '视角不大但写得很深，中间几章略啰嗦，但整体很值得。', 39, '2026-11-28 11:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (287, 12, NULL, 3, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 12, '2026-11-25 12:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (288, 2, NULL, 3, 5, '很久没有遇到这么诚实的文字了，三体推荐给每一个人。', 19, '2026-11-22 13:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (289, 3, NULL, 3, 5, '《三体》是那种读完之后会安静很久的书，让我舍不得读完。', 26, '2026-11-19 14:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (290, 4, NULL, 3, 5, '一口气读到凌晨，很多句子想抄下来。', 33, '2026-11-16 15:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (291, 5, NULL, 3, 3, '信息量够，文笔普通，读完印象不深。', 28, '2026-11-13 16:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (292, 6, NULL, 3, 5, '读之前以为是任务，读之后变成了享受，把很难讲的东西讲得特别诚实。', 47, '2026-11-10 17:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (293, 7, NULL, 3, 5, '合上书的那一刻有点失落，三体推荐给每一个人。', 54, '2026-11-07 18:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (294, 8, NULL, 3, 4, '视角不大但写得很深，不是完美的书，但确实是好书。', 3, '2026-11-04 19:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (295, 9, NULL, 3, 5, '《三体》是那种读完之后会安静很久的书，很多句子想抄下来。', 22, '2026-12-11 08:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (296, 10, NULL, 3, 4, '读起来很顺，作者的分寸感很好，适合慢慢看。', 17, '2026-12-08 09:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (297, 11, NULL, 3, 5, '文字干净有力量，把很难讲的东西讲得特别诚实。', 36, '2026-12-05 10:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (298, 3, NULL, 4, 5, '合上书的那一刻有点失落，追风筝的人推荐给每一个人。', 18, '2026-11-23 12:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (299, 4, NULL, 4, 4, '读起来很顺，作者的分寸感很好，中间几章略啰嗦，但整体很值得。', 13, '2026-11-20 13:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (300, 5, NULL, 4, 5, '《追风筝的人》是那种读完之后会安静很久的书，很多句子想抄下来。', 32, '2026-11-17 14:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (301, 6, NULL, 4, 5, '一口气读到凌晨，值得反复重读。', 39, '2026-11-14 15:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (302, 7, NULL, 4, 4, '结构扎实，观点清晰，中间几章略啰嗦，但整体很值得。', 34, '2026-11-11 16:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (303, 8, NULL, 4, 5, '读之前以为是任务，读之后变成了享受，追风筝的人推荐给每一个人。', 53, '2026-11-08 17:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (304, 9, NULL, 4, 4, '有些段落特别打动我，不是完美的书，但确实是好书。', 2, '2026-11-05 18:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (305, 10, NULL, 4, 5, '很久没有遇到这么诚实的文字了，很多句子想抄下来。', 21, '2026-12-12 19:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (306, 11, NULL, 4, 3, '中规中矩，该讲的都讲了，深度上差了一口气。', 16, '2026-12-09 08:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (307, 6, NULL, 5, 4, '读起来很顺，作者的分寸感很好，适合慢慢看。', 19, '2026-11-18 13:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (308, 7, NULL, 5, 5, '《解忧杂货店》是那种读完之后会安静很久的书，值得反复重读。', 38, '2026-11-15 14:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (309, 8, NULL, 5, 4, '视角不大但写得很深，中间几章略啰嗦，但整体很值得。', 33, '2026-11-12 15:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (310, 9, NULL, 5, 5, '文字干净有力量，解忧杂货店推荐给每一个人。', 52, '2026-11-09 16:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (311, 10, NULL, 5, 4, '读起来很顺，作者的分寸感很好，不是完美的书，但确实是好书。', 1, '2026-11-06 17:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (312, 11, NULL, 5, 3, '题材不错，展开一般，读完印象不深。', 8, '2026-12-13 18:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (313, 12, NULL, 5, 2, '前半本还行，后面越来越散，最后几十页基本是跳着看的。', 15, '2026-12-10 19:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (314, 2, NULL, 5, 5, '《解忧杂货店》是那种读完之后会安静很久的书，把很难讲的东西讲得特别诚实。', 34, '2026-12-07 08:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (315, 3, NULL, 5, 1, '和宣传的完全不是一回事，翻了几十页就放下了。', 29, '2026-12-04 09:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (316, 4, NULL, 5, 3, '信息量够，文笔普通，读完印象不深。', 36, '2026-12-01 10:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (317, 9, NULL, 6, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 32, '2026-11-13 14:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (318, 10, NULL, 6, 5, '一口气读到凌晨，白夜行推荐给每一个人。', 51, '2026-11-10 15:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (319, 11, NULL, 6, 5, '文字干净有力量，让我舍不得读完。', 12, '2026-11-07 16:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (320, 12, NULL, 6, 5, '读之前以为是任务，读之后变成了享受，很多句子想抄下来。', 19, '2026-11-04 17:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (321, 2, NULL, 6, 4, '有些段落特别打动我，适合慢慢看。', 14, '2026-12-11 18:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (322, 3, NULL, 6, 5, '很久没有遇到这么诚实的文字了，把很难讲的东西讲得特别诚实。', 33, '2026-12-08 19:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (323, 4, NULL, 6, 4, '结构扎实，观点清晰，中间几章略啰嗦，但整体很值得。', 28, '2026-12-05 08:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (324, 5, NULL, 6, 3, '题材不错，展开一般，读完印象不深。', 35, '2026-12-02 09:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (325, 6, NULL, 6, 5, '文字干净有力量，很多句子想抄下来。', 54, '2026-11-29 10:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (326, 7, NULL, 6, 5, '读之前以为是任务，读之后变成了享受，值得反复重读。', 15, '2026-11-26 11:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (327, 8, NULL, 6, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 22, '2026-11-23 12:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (328, 12, NULL, 7, 5, '一口气读到凌晨，让我舍不得读完。', 57, '2026-11-08 15:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (329, 2, NULL, 7, 5, '文字干净有力量，很多句子想抄下来。', 18, '2026-11-05 16:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (330, 3, NULL, 7, 5, '读之前以为是任务，读之后变成了享受，值得反复重读。', 25, '2026-12-12 17:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (331, 4, NULL, 7, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 32, '2026-12-09 18:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (332, 5, NULL, 7, 5, '很久没有遇到这么诚实的文字了，平凡的世界推荐给每一个人。', 39, '2026-12-06 19:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (333, 6, NULL, 7, 4, '结构扎实，观点清晰，适合慢慢看。', 34, '2026-12-03 08:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (334, 7, NULL, 7, 4, '读起来很顺，作者的分寸感很好，不是完美的书，但确实是好书。', 41, '2026-11-30 09:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (335, 8, NULL, 7, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 2, '2026-11-27 10:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (336, 9, NULL, 7, 5, '读之前以为是任务，读之后变成了享受，把很难讲的东西讲得特别诚实。', 21, '2026-11-24 11:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (337, 10, NULL, 7, 5, '合上书的那一刻有点失落，平凡的世界推荐给每一个人。', 28, '2026-11-21 12:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (338, 11, NULL, 7, 3, '信息量够，文笔普通，该讲的都讲了，深度上差了一口气。', 23, '2026-11-18 13:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (339, 12, NULL, 7, 5, '《平凡的世界》是那种读完之后会安静很久的书，很多句子想抄下来。', 42, '2026-11-15 14:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (340, 4, NULL, 8, 5, '文字干净有力量，值得反复重读。', 24, '2026-12-13 16:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (341, 5, NULL, 8, 5, '读之前以为是任务，读之后变成了享受，把很难讲的东西讲得特别诚实。', 31, '2026-12-10 17:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (342, 6, NULL, 8, 3, '题材不错，展开一般，读完记住的不多。', 26, '2026-12-07 18:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (343, 7, NULL, 8, 4, '视角不大但写得很深，适合慢慢看。', 33, '2026-12-04 19:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (344, 8, NULL, 8, 5, '《围城》是那种读完之后会安静很久的书，很多句子想抄下来。', 52, '2026-12-01 08:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (345, 9, NULL, 8, 5, '一口气读到凌晨，值得反复重读。', 13, '2026-11-28 09:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (346, 10, NULL, 8, 4, '有些段落特别打动我，适合慢慢看。', 8, '2026-11-25 10:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (347, 11, NULL, 8, 5, '读之前以为是任务，读之后变成了享受，围城推荐给每一个人。', 27, '2026-11-22 11:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (348, 12, NULL, 8, 5, '合上书的那一刻有点失落，让我舍不得读完。', 34, '2026-11-19 12:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (349, 7, NULL, 9, 4, '读起来很顺，作者的分寸感很好，中间几章略啰嗦，但整体很值得。', 25, '2026-12-08 17:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (350, 8, NULL, 9, 4, '有些段落特别打动我，适合慢慢看。', 32, '2026-12-05 18:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (351, 9, NULL, 9, 5, '很久没有遇到这么诚实的文字了，很多句子想抄下来。', 51, '2026-12-02 19:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (352, 10, NULL, 9, 5, '《小王子》是那种读完之后会安静很久的书，值得反复重读。', 12, '2026-11-29 08:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (353, 11, NULL, 9, 5, '一口气读到凌晨，把很难讲的东西讲得特别诚实。', 19, '2026-11-26 09:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (354, 12, NULL, 9, 5, '文字干净有力量，小王子推荐给每一个人。', 26, '2026-11-23 10:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (355, 2, NULL, 9, 5, '读之前以为是任务，读之后变成了享受，让我舍不得读完。', 33, '2026-11-20 11:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (356, 3, NULL, 9, 4, '结构扎实，观点清晰，适合慢慢看。', 28, '2026-11-17 12:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (357, 4, NULL, 9, 3, '信息量够，文笔普通，读完记住的不多。', 35, '2026-11-14 13:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (358, 5, NULL, 9, 5, '《小王子》是那种读完之后会安静很久的书，把很难讲的东西讲得特别诚实。', 54, '2026-11-11 14:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (359, 10, NULL, 10, 5, '合上书的那一刻有点失落，很多句子想抄下来。', 50, '2026-12-03 18:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (360, 11, NULL, 10, 5, '很久没有遇到这么诚实的文字了，值得反复重读。', 57, '2026-11-30 19:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (361, 12, NULL, 10, 5, '《人类简史》是那种读完之后会安静很久的书，把很难讲的东西讲得特别诚实。', 18, '2026-11-27 08:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (362, 2, NULL, 10, 5, '一口气读到凌晨，人类简史推荐给每一个人。', 25, '2026-11-24 09:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (363, 3, NULL, 10, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 20, '2026-11-21 10:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (364, 4, NULL, 10, 4, '视角不大但写得很深，适合慢慢看。', 27, '2026-11-18 11:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (365, 5, NULL, 10, 5, '合上书的那一刻有点失落，值得反复重读。', 46, '2026-11-15 12:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (366, 6, NULL, 10, 5, '很久没有遇到这么诚实的文字了，把很难讲的东西讲得特别诚实。', 53, '2026-11-12 13:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (367, 7, NULL, 10, 4, '有些段落特别打动我，适合慢慢看。', 2, '2026-11-09 14:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (368, 8, NULL, 10, 5, '一口气读到凌晨，让我舍不得读完。', 21, '2026-11-06 15:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (369, 9, NULL, 10, 3, '信息量够，文笔普通，读完记住的不多。', 16, '2026-12-13 16:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (370, 2, NULL, 11, 3, '信息量够，文笔普通，读完记住的不多。', 5, '2026-11-28 19:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (371, 3, NULL, 11, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 12, '2026-11-25 08:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (372, 4, NULL, 11, 5, '一口气读到凌晨，让我舍不得读完。', 31, '2026-11-22 09:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (373, 5, NULL, 11, 5, '文字干净有力量，很多句子想抄下来。', 38, '2026-11-19 10:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (374, 6, NULL, 11, 3, '中规中矩，读完记住的不多。', 33, '2026-11-16 11:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (375, 7, NULL, 11, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 52, '2026-11-13 12:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (376, 8, NULL, 11, 5, '很久没有遇到这么诚实的文字了，万历十五年推荐给每一个人。', 13, '2026-11-10 13:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (377, 9, NULL, 11, 4, '有些段落特别打动我，不是完美的书，但确实是好书。', 8, '2026-11-07 14:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (378, 10, NULL, 11, 4, '视角不大但写得很深，中间几章略啰嗦，但整体很值得。', 15, '2026-11-04 15:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (379, 11, NULL, 11, 5, '文字干净有力量，值得反复重读。', 34, '2026-12-11 16:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (380, 12, NULL, 11, 5, '读之前以为是任务，读之后变成了享受，把很难讲的东西讲得特别诚实。', 41, '2026-12-08 17:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (381, 2, NULL, 11, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 36, '2026-12-05 18:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (382, 5, NULL, 12, 5, '《月亮与六便士》是那种读完之后会安静很久的书，让我舍不得读完。', 30, '2026-11-23 08:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (383, 6, NULL, 12, 5, '一口气读到凌晨，很多句子想抄下来。', 37, '2026-11-20 09:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (384, 7, NULL, 12, 5, '文字干净有力量，值得反复重读。', 44, '2026-11-17 10:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (385, 8, NULL, 12, 4, '视角不大但写得很深，中间几章略啰嗦，但整体很值得。', 39, '2026-11-14 11:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (386, 9, NULL, 12, 5, '合上书的那一刻有点失落，月亮与六便士推荐给每一个人。', 12, '2026-11-11 12:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (387, 10, NULL, 12, 5, '很久没有遇到这么诚实的文字了，让我舍不得读完。', 19, '2026-11-08 13:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (388, 11, NULL, 12, 5, '《月亮与六便士》是那种读完之后会安静很久的书，很多句子想抄下来。', 26, '2026-11-05 14:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (389, 12, NULL, 12, 3, '题材不错，展开一般，读完印象不深。', 21, '2026-12-12 15:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (390, 2, NULL, 12, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 28, '2026-12-09 16:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (391, 8, NULL, 13, 4, '读起来很顺，作者的分寸感很好，不是完美的书，但确实是好书。', 31, '2026-11-18 09:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (392, 9, NULL, 13, 5, '文字干净有力量，把很难讲的东西讲得特别诚实。', 50, '2026-11-15 10:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (393, 10, NULL, 13, 5, '读之前以为是任务，读之后变成了享受，局外人推荐给每一个人。', 57, '2026-11-12 11:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (394, 11, NULL, 13, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 6, '2026-11-09 12:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (395, 12, NULL, 13, 5, '很久没有遇到这么诚实的文字了，很多句子想抄下来。', 25, '2026-11-06 13:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (396, 2, NULL, 13, 3, '中规中矩，读完印象不深。', 20, '2026-12-13 14:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (397, 3, NULL, 13, 4, '视角不大但写得很深，不是完美的书，但确实是好书。', 27, '2026-12-10 15:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (398, 4, NULL, 13, 5, '文字干净有力量，局外人推荐给每一个人。', 46, '2026-12-07 16:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (399, 5, NULL, 13, 5, '读之前以为是任务，读之后变成了享受，让我舍不得读完。', 53, '2026-12-04 17:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (400, 6, NULL, 13, 5, '合上书的那一刻有点失落，很多句子想抄下来。', 14, '2026-12-01 18:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (401, 11, NULL, 14, 5, '文字干净有力量，挪威的森林推荐给每一个人。', 56, '2026-11-13 10:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (402, 12, NULL, 14, 3, '中规中矩，适合通勤路上翻。', 5, '2026-11-10 11:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (403, 2, NULL, 14, 4, '结构扎实，观点清晰，中间几章略啰嗦，但整体很值得。', 12, '2026-11-07 12:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (404, 3, NULL, 14, 5, '很久没有遇到这么诚实的文字了，值得反复重读。', 31, '2026-11-04 13:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (405, 4, NULL, 14, 2, '期待太高，读下来有点失望，可能是我没读懂。', 26, '2026-12-11 14:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (406, 5, NULL, 14, 5, '一口气读到凌晨，挪威的森林推荐给每一个人。', 45, '2026-12-08 15:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (407, 6, NULL, 14, 5, '文字干净有力量，让我舍不得读完。', 52, '2026-12-05 16:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (408, 7, NULL, 14, 3, '中规中矩，读完印象不深。', 1, '2026-12-02 17:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (409, 8, NULL, 14, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 8, '2026-11-29 18:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (410, 9, NULL, 14, 3, '信息量够，文笔普通，适合通勤路上翻。', 15, '2026-11-26 19:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (411, 10, NULL, 14, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 22, '2026-11-23 08:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (412, 3, NULL, 15, 3, '中规中矩，读完记住的不多。', 11, '2026-11-08 11:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (413, 4, NULL, 15, 4, '结构扎实，观点清晰，适合慢慢看。', 18, '2026-11-05 12:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (414, 5, NULL, 15, 5, '很久没有遇到这么诚实的文字了，把很难讲的东西讲得特别诚实。', 37, '2026-12-12 13:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (415, 6, NULL, 15, 4, '有些段落特别打动我，中间几章略啰嗦，但整体很值得。', 32, '2026-12-09 14:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (416, 7, NULL, 15, 5, '一口气读到凌晨，让我舍不得读完。', 51, '2026-12-06 15:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (417, 8, NULL, 15, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 0, '2026-12-03 16:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (418, 9, NULL, 15, 4, '读起来很顺，作者的分寸感很好，中间几章略啰嗦，但整体很值得。', 7, '2026-11-30 17:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (419, 10, NULL, 15, 3, '题材不错，展开一般，适合通勤路上翻。', 14, '2026-11-27 18:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (420, 11, NULL, 15, 5, '很久没有遇到这么诚实的文字了，撒哈拉的故事推荐给每一个人。', 33, '2026-11-24 19:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (421, 12, NULL, 15, 5, '《撒哈拉的故事》是那种读完之后会安静很久的书，让我舍不得读完。', 40, '2026-11-21 08:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (422, 2, NULL, 15, 5, '一口气读到凌晨，很多句子想抄下来。', 47, '2026-11-18 09:10:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (423, 3, NULL, 15, 5, '文字干净有力量，值得反复重读。', 54, '2026-11-15 10:17:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (424, 6, NULL, 16, 5, '合上书的那一刻有点失落，把很难讲的东西讲得特别诚实。', 36, '2026-12-13 12:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (425, 7, NULL, 16, 5, '很久没有遇到这么诚实的文字了，红楼梦推荐给每一个人。', 43, '2026-12-10 13:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (426, 8, NULL, 16, 5, '《红楼梦》是那种读完之后会安静很久的书，让我舍不得读完。', 50, '2026-12-07 14:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (427, 9, NULL, 16, 5, '一口气读到凌晨，很多句子想抄下来。', 57, '2026-12-04 15:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (428, 10, NULL, 16, 5, '文字干净有力量，值得反复重读。', 18, '2026-12-01 16:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (429, 11, NULL, 16, 4, '读起来很顺，作者的分寸感很好，适合慢慢看。', 13, '2026-11-28 17:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (430, 12, NULL, 16, 5, '合上书的那一刻有点失落，红楼梦推荐给每一个人。', 32, '2026-11-25 18:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (431, 2, NULL, 16, 5, '很久没有遇到这么诚实的文字了，让我舍不得读完。', 39, '2026-11-22 19:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (432, 3, NULL, 16, 5, '《红楼梦》是那种读完之后会安静很久的书，很多句子想抄下来。', 46, '2026-11-19 08:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (433, 9, NULL, 17, 5, '很久没有遇到这么诚实的文字了，让我舍不得读完。', 49, '2026-12-08 13:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (434, 10, NULL, 17, 4, '有些段落特别打动我，不是完美的书，但确实是好书。', 44, '2026-12-05 14:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (435, 11, NULL, 17, 5, '一口气读到凌晨，值得反复重读。', 17, '2026-12-02 15:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (436, 12, NULL, 17, 5, '文字干净有力量，把很难讲的东西讲得特别诚实。', 24, '2026-11-29 16:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (437, 2, NULL, 17, 4, '读起来很顺，作者的分寸感很好，不是完美的书，但确实是好书。', 19, '2026-11-26 17:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (438, 3, NULL, 17, 5, '合上书的那一刻有点失落，让我舍不得读完。', 38, '2026-11-23 18:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (439, 4, NULL, 17, 5, '很久没有遇到这么诚实的文字了，很多句子想抄下来。', 45, '2026-11-20 19:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (440, 5, NULL, 17, 5, '《乡土中国》是那种读完之后会安静很久的书，值得反复重读。', 52, '2026-11-17 08:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (441, 6, NULL, 17, 4, '读起来很顺，作者的分寸感很好，中间几章略啰嗦，但整体很值得。', 1, '2026-11-14 09:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (442, 7, NULL, 17, 3, '信息量够，文笔普通，读完印象不深。', 8, '2026-11-11 10:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (443, 12, NULL, 18, 5, '《沉默的大多数》是那种读完之后会安静很久的书，值得反复重读。', 16, '2026-12-03 14:00:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (444, 2, NULL, 18, 5, '一口气读到凌晨，把很难讲的东西讲得特别诚实。', 23, '2026-11-30 15:07:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (445, 3, NULL, 18, 4, '结构扎实，观点清晰，不是完美的书，但确实是好书。', 18, '2026-11-27 16:14:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (446, 4, NULL, 18, 5, '读之前以为是任务，读之后变成了享受，让我舍不得读完。', 37, '2026-11-24 17:21:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (447, 5, NULL, 18, 3, '题材不错，展开一般，该讲的都讲了，深度上差了一口气。', 32, '2026-11-21 18:28:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (448, 6, NULL, 18, 5, '很久没有遇到这么诚实的文字了，值得反复重读。', 51, '2026-11-18 19:35:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (449, 7, NULL, 18, 5, '《沉默的大多数》是那种读完之后会安静很久的书，把很难讲的东西讲得特别诚实。', 12, '2026-11-15 08:42:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (450, 8, NULL, 18, 4, '读起来很顺，作者的分寸感很好，适合慢慢看。', 7, '2026-11-12 09:49:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (451, 9, NULL, 18, 5, '文字干净有力量，让我舍不得读完。', 26, '2026-11-09 10:56:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (452, 10, NULL, 18, 5, '读之前以为是任务，读之后变成了享受，很多句子想抄下来。', 33, '2026-11-06 11:03:00');
+INSERT INTO zhao_reviews (review_id, user_id, movie_id, book_id, score, content, useful_count, created_at) VALUES (453, 11, NULL, 18, 4, '结构扎实，观点清晰，适合慢慢看。', 28, '2026-12-13 12:10:00');
+-- zhao_reviews：共 453 条测试数据
+
+-- ---------- 表：zhao_review_useful ----------
+DROP TABLE IF EXISTS zhao_review_useful;
+CREATE TABLE zhao_review_useful (
+  useful_id  INTEGER PRIMARY KEY AUTOINCREMENT,
+  review_id  INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  created_at TEXT    NOT NULL,
+  FOREIGN KEY (review_id) REFERENCES zhao_reviews (review_id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE
+);
+
+-- zhao_review_useful：无数据
+
+-- ---------- 表：zhao_marks ----------
+DROP TABLE IF EXISTS zhao_marks;
+CREATE TABLE zhao_marks (
+  mark_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  item_type  TEXT    NOT NULL,
+  item_id    INTEGER NOT NULL,
+  status     TEXT    NOT NULL,
+  created_at TEXT    NOT NULL,
+  updated_at TEXT    NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES zhao_users (user_id) ON DELETE CASCADE
+);
+
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (1, 2, 'movie', 1, 'done', '2026-12-05 10:20:00', '2026-12-05 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (2, 2, 'movie', 8, 'done', '2026-12-07 10:20:00', '2026-12-07 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (3, 2, 'movie', 21, 'wish', '2026-12-12 10:20:00', '2026-12-12 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (4, 2, 'book', 3, 'doing', '2026-12-10 10:20:00', '2026-12-13 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (5, 3, 'book', 1, 'done', '2026-12-06 10:20:00', '2026-12-06 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (6, 3, 'book', 16, 'done', '2026-12-08 10:20:00', '2026-12-08 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (7, 3, 'book', 7, 'wish', '2026-12-11 10:20:00', '2026-12-11 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (8, 3, 'movie', 2, 'done', '2026-12-09 10:20:00', '2026-12-09 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (9, 4, 'movie', 6, 'done', '2026-12-08 10:20:00', '2026-12-08 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (10, 4, 'movie', 12, 'done', '2026-12-10 10:20:00', '2026-12-10 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (11, 4, 'movie', 9, 'doing', '2026-12-13 10:20:00', '2026-12-14 10:20:00');
+INSERT INTO zhao_marks (mark_id, user_id, item_type, item_id, status, created_at, updated_at) VALUES (12, 4, 'book', 9, 'wish', '2026-12-12 10:20:00', '2026-12-12 10:20:00');
+-- zhao_marks：共 12 条测试数据
 
 -- ---------- 表：zhao_favorites ----------
 DROP TABLE IF EXISTS zhao_favorites;
@@ -168,9 +658,12 @@ INSERT INTO zhao_favorites (fav_id, user_id, movie_id, book_id, created_at) VALU
 CREATE INDEX idx_books_title    ON zhao_books (title);
 CREATE UNIQUE INDEX idx_fav_user_book  ON zhao_favorites (user_id, book_id);
 CREATE UNIQUE INDEX idx_fav_user_movie ON zhao_favorites (user_id, movie_id);
+CREATE INDEX idx_mark_item ON zhao_marks (item_type, item_id);
+CREATE UNIQUE INDEX idx_mark_user_item ON zhao_marks (user_id, item_type, item_id);
 CREATE INDEX idx_movies_genres  ON zhao_movies (genres);
 CREATE INDEX idx_movies_title   ON zhao_movies (title);
 CREATE INDEX idx_reviews_book   ON zhao_reviews (book_id);
 CREATE INDEX idx_reviews_movie  ON zhao_reviews (movie_id);
+CREATE UNIQUE INDEX idx_useful_review_user ON zhao_review_useful (review_id, user_id);
 
 COMMIT;
