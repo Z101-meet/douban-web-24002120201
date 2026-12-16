@@ -22,12 +22,21 @@ if (!fs.existsSync(ZHAO_DB_FILE)) {
   console.log(`[init] 已自动创建数据库并写入测试数据：电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 用户 ${counts.users} 条`);
 }
 
-// AI 知识库：老库平滑升级（建表）并在空知识库时写入 2 个预置文件
+// AI 知识库：老库平滑升级（建表）并补齐缺失的预置文件（用户上传的文件不受影响）
 {
   const { zhaoEnsureKb } = require('./db/kb-store');
   const created = zhaoEnsureKb();
   if (created.length) {
     console.log(`[init] 已写入预置知识库文件 ${created.length} 个：${created.map((item) => `${item.file_name}（${item.chunk_count} 段）`).join('、')}`);
+  }
+}
+
+// 短评「有用」测试数据：空表时按 reviews.useful_count 生成记录并回写计数
+{
+  const { zhaoEnsureUseful } = require('./db/seed-useful');
+  const added = zhaoEnsureUseful();
+  if (added > 0) {
+    console.log(`[init] 已生成短评「有用」记录 ${added} 条（zhao_review_useful）`);
   }
 }
 

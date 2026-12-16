@@ -155,7 +155,8 @@ async function zhaoRun() {
   zhaoExpect('AI 对话返回 reply', chat.json && chat.json.code === 0 && Boolean(chat.json.data.reply), chat.json && chat.json.message);
 
   const kbList = await zhaoApi('/api/kb/list');
-  zhaoExpect('知识库预置文件 ≥2 个', kbList.json && kbList.json.code === 0 && kbList.json.data.total >= 2, JSON.stringify(kbList.json && kbList.json.data && kbList.json.data.total));
+  const zhaoPresetCount = kbList.json && kbList.json.data ? kbList.json.data.list.filter((item) => item.source === 'preset').length : 0;
+  zhaoExpect('知识库预置文件 ≥8 个（每表测试数据 ≥8）', kbList.json && kbList.json.code === 0 && zhaoPresetCount >= 8, `预置 ${zhaoPresetCount} 个`);
 
   const marker = `冒烟测试${Date.now()}`;
   const upload = await zhaoApi('/api/kb/upload', {

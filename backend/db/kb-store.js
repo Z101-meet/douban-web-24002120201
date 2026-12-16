@@ -4,7 +4,7 @@
  * 创建时间：2026-12-14
  * 大模型：DeepSeek-V4.1-Flash
  * 说明：AI 知识库（RAG）数据存取层。
- *       1. zhaoEnsureKb()：启动时创建知识库表，并在空库时写入 2 个预置知识库文件；
+ *       1. zhaoEnsureKb()：启动时创建知识库表，并按文件名补齐缺失的预置知识库文件（共 8 个）；
  *       2. zhaoInsertKbFile()：把解析后的文本切块，写入文件表与片段表；
  *       3. 列表 / 删除 / 全量片段查询，供检索问答使用。
  */
@@ -16,7 +16,16 @@ const { zhaoExtractText, zhaoChunkText } = require('../utils/kb-text');
 
 /** 预置知识库源文件目录与文件清单（随项目一起提交，可直接查看正文） */
 const ZHAO_KB_SOURCE_DIR = path.join(__dirname, '..', 'kb-source');
-const ZHAO_KB_SOURCE_FILES = ['豆瓣模仿站使用指南.txt', '常见问题FAQ.md'];
+const ZHAO_KB_SOURCE_FILES = [
+  '豆瓣模仿站使用指南.txt',
+  '常见问题FAQ.md',
+  '项目目录与命名规范.md',
+  '接口与响应格式说明.md',
+  '数据库设计说明.md',
+  '后台管理操作指南.txt',
+  '发布与部署指南.md',
+  '演示与答辩准备.txt'
+];
 
 /** 统一时间格式：yyyy-mm-dd hh:mm:ss */
 function zhaoNow() {
@@ -74,18 +83,21 @@ function zhaoInsertKbFile(payload) {
 }
 
 /**
- * 写入 2 个预置知识库文件（仅在知识库为空时执行）
+ * 写入预置知识库文件：只补充尚未入库的预置文件，已有数据（含用户上传）不受影响
  * @returns {Array} 新写入的文件
  */
 function zhaoSeedPresetKb() {
   const db = zhaoGetDb();
-  const existed = db.prepare('SELECT COUNT(*) AS c FROM zhao_kb_files').get().c;
-  if (existed > 0) {
-    return [];
-  }
+  const existed = db
+    .prepare("SELECT file_name FROM zhao_kb_files WHERE source = 'preset'")
+    .all()
+    .map((row) => row.file_name);
 
   const created = [];
   for (const fileName of ZHAO_KB_SOURCE_FILES) {
+    if (existed.includes(fileName)) {
+      continue;
+    }
     const fullPath = path.join(ZHAO_KB_SOURCE_DIR, fileName);
     if (!fs.existsSync(fullPath)) {
       continue;

@@ -113,14 +113,19 @@ function zhaoInitDatabase() {
     insertFavorite.run(userId, movieId, bookId, favorite.created_at);
   }
 
-  // AI 知识库：写入 2 个预置知识库文件（解析 + 切块入库）
+  // AI 知识库：写入预置知识库文件（解析 + 切块入库）
   const kbFiles = zhaoSeedPresetKb();
+
+  // 短评「有用」记录：按 reviews.useful_count 生成并回写计数，保证两表一致
+  const { zhaoSeedReviewUseful } = require('./seed-useful');
+  zhaoSeedReviewUseful();
 
   const counts = {
     users: db.prepare('SELECT COUNT(*) AS c FROM zhao_users').get().c,
     movies: db.prepare('SELECT COUNT(*) AS c FROM zhao_movies').get().c,
     books: db.prepare('SELECT COUNT(*) AS c FROM zhao_books').get().c,
     reviews: db.prepare('SELECT COUNT(*) AS c FROM zhao_reviews').get().c,
+    useful: db.prepare('SELECT COUNT(*) AS c FROM zhao_review_useful').get().c,
     marks: db.prepare('SELECT COUNT(*) AS c FROM zhao_marks').get().c,
     favorites: db.prepare('SELECT COUNT(*) AS c FROM zhao_favorites').get().c,
     kbFiles: kbFiles.length,
@@ -132,7 +137,7 @@ function zhaoInitDatabase() {
 if (require.main === module) {
   const counts = zhaoInitDatabase();
   console.log('数据库初始化完成：', ZHAO_DB_FILE);
-  console.log(`用户 ${counts.users} 条 / 电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 短评 ${counts.reviews} 条 / 标记 ${counts.marks} 条 / 收藏 ${counts.favorites} 条`);
+  console.log(`用户 ${counts.users} 条 / 电影 ${counts.movies} 条 / 图书 ${counts.books} 条 / 短评 ${counts.reviews} 条 / 有用 ${counts.useful} 条 / 标记 ${counts.marks} 条 / 收藏 ${counts.favorites} 条`);
   console.log(`知识库 ${counts.kbFiles} 个文件 / ${counts.kbChunks} 个片段`);
 }
 
