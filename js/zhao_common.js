@@ -749,6 +749,20 @@ function zhaoRenderHeader() {
     return `<a class="zhao_nav_link${zhaoActive}" href="${zhaoItem.href}">${zhaoItem.text}</a>`;
   }).join('');
 
+  // 顶部深色工具条：对齐豆瓣 PC 端的频道入口顺序（读书 / 电影 / 音乐 / 同城 / 小组）
+  const ZHAO_TOPBAR_ITEMS = [
+    { key: 'book', text: '豆瓣读书', href: 'book.html' },
+    { key: 'movie', text: '豆瓣电影', href: 'movie.html' },
+    { key: 'music', text: '豆瓣音乐', href: 'music.html' },
+    { key: 'city', text: '豆瓣同城', href: 'city.html' },
+    { key: 'group', text: '豆瓣小组', href: 'group.html' },
+    { key: 'ai', text: 'AI 助手', href: 'ai.html' }
+  ];
+  const zhaoTopbarHtml = ZHAO_TOPBAR_ITEMS.map((zhaoItem) => {
+    const zhaoActive = zhaoItem.key === ZHAO_PAGE ? ' class="is_active"' : '';
+    return `<a${zhaoActive} href="${zhaoItem.href}">${zhaoItem.text}</a>`;
+  }).join('');
+
   const zhaoUser = zhaoGetUser();
   let zhaoUserHtml = '';
   if (zhaoIsLogin() && zhaoUser) {
@@ -776,19 +790,24 @@ function zhaoRenderHeader() {
   }
 
   zhaoHost.innerHTML = `
+    <div class="zhao_topbar">
+      <div class="zhao_container zhao_topbar_inner">
+        <nav class="zhao_topbar_links" aria-label="频道导航">${zhaoTopbarHtml}</nav>
+        <div class="zhao_topbar_right">${zhaoUserHtml}</div>
+      </div>
+    </div>
     <header class="zhao_header">
       <div class="zhao_container zhao_header_inner">
-        <a class="zhao_logo" href="index.html" aria-label="豆瓣首页">
-          <span class="zhao_logo_mark">豆</span>
-          <span class="zhao_logo_text">豆瓣</span>
+        <a class="zhao_logo" href="index.html" aria-label="豆瓣电影首页">
+          <span class="zhao_logo_text">豆瓣电影</span>
           <span class="zhao_logo_sub">zhao</span>
         </a>
-        <nav class="zhao_nav">${zhaoNavHtml}</nav>
         <form class="zhao_header_search" id="zhao_header_search" action="search.html" method="get">
           ${zhaoIcon('search')}
-          <input type="search" name="kw" placeholder="搜索电影、图书、人" autocomplete="off">
+          <input type="search" name="kw" placeholder="搜索电影、电视剧、影人" autocomplete="off">
         </form>
-        <div class="zhao_user_area">${zhaoUserHtml}</div>
+        <a class="zhao_header_promo" href="movie.html?sort=rating">${zhaoIcon('star')}2026 年度电影榜单</a>
+        <nav class="zhao_nav" aria-label="主站导航">${zhaoNavHtml}</nav>
       </div>
     </header>`;
 

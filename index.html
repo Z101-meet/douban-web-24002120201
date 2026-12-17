@@ -66,30 +66,14 @@
     </section>
 
     <div class="zhao_container">
-      <!-- ==================== 友邻广播 ==================== -->
-      <section class="zhao_section zhao_reveal">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">友邻广播<small>看看友邻最近在看什么</small></h2>
-          <button class="zhao_btn is_small is_plain" type="button" id="zhao_feed_refresh">
-            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-refresh"></use></svg>换一批
-          </button>
-        </div>
-        <div class="zhao_feed" id="zhao_feed_list">
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-        </div>
-      </section>
-
       <!-- ==================== 电影推荐 ==================== -->
       <section class="zhao_section zhao_reveal">
         <div class="zhao_section_head">
-          <h2 class="zhao_section_title">电影推荐<small>为你挑选值得看的好片</small></h2>
+          <h2 class="zhao_section_title">最近热门电影<small>为你挑选值得看的好片</small></h2>
           <div class="zhao_tabs" id="zhao_movie_tabs" role="tablist">
-            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">热门推荐</button>
-            <button class="zhao_tab" type="button" data-sort="latest" role="tab">最新上映</button>
-            <button class="zhao_tab" type="button" data-sort="rating" role="tab">高分榜单</button>
+            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">热门</button>
+            <button class="zhao_tab" type="button" data-sort="latest" role="tab">最新</button>
+            <button class="zhao_tab" type="button" data-sort="rating" role="tab">豆瓣高分</button>
           </div>
           <a class="zhao_section_more" href="movie.html">全部电影
             <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
@@ -108,7 +92,7 @@
       <!-- ==================== 图书推荐 ==================== -->
       <section class="zhao_section zhao_reveal">
         <div class="zhao_section_head">
-          <h2 class="zhao_section_title">图书推荐<small>深夜书单，慢慢读</small></h2>
+          <h2 class="zhao_section_title">最近热门图书<small>深夜书单，慢慢读</small></h2>
           <div class="zhao_tabs" id="zhao_book_tabs" role="tablist">
             <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">最受关注</button>
             <button class="zhao_tab" type="button" data-sort="rating" role="tab">高分好书</button>
@@ -124,6 +108,22 @@
           <div class="zhao_skeleton" style="height: 236px;"></div>
           <div class="zhao_skeleton" style="height: 236px;"></div>
           <div class="zhao_skeleton" style="height: 236px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 友邻广播 ==================== -->
+      <section class="zhao_section zhao_reveal">
+        <div class="zhao_section_head">
+          <h2 class="zhao_section_title">友邻广播<small>看看友邻最近在看什么</small></h2>
+          <button class="zhao_btn is_small is_plain" type="button" id="zhao_feed_refresh">
+            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-refresh"></use></svg>换一批
+          </button>
+        </div>
+        <div class="zhao_feed" id="zhao_feed_list">
+          <div class="zhao_skeleton" style="height: 104px;"></div>
+          <div class="zhao_skeleton" style="height: 104px;"></div>
+          <div class="zhao_skeleton" style="height: 104px;"></div>
+          <div class="zhao_skeleton" style="height: 104px;"></div>
         </div>
       </section>
 
