@@ -14,6 +14,9 @@ backend/.env
 .DS_Store
 Thumbs.db
 
+# Office 临时锁文件
+~$*
+
 # 本地采集的原站参考页（仅作对照，不参与提交）
 data/m-time-source.html
 data/market-source.html
