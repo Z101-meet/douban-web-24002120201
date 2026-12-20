@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：fm.html
+  创建时间：2026-12-18  最后修改：2026-12-18
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣FM频道首页（兆赫电台、核心播放器、推荐歌单与热门专辑）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣FM频道模仿：兆赫电台、个性化音乐推荐（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣FM | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="fm" class="zhao_fm_page">
+  <!-- 豆瓣深色工具条（通用） -->
+  <div id="zhao_header"></div>
+
+  <!-- FM 独立品牌头（白色吸顶） -->
+  <header class="zhao_fm_brand_head" id="zhao_fm_brand_head">
+    <div class="zhao_container zhao_fm_brand_inner">
+      <a class="zhao_fm_logo" href="fm.html" aria-label="豆瓣FM首页">
+        <span class="zhao_fm_logo_icon">FM</span>
+        <span class="zhao_fm_logo_text">豆瓣FM</span>
+      </a>
+
+      <div class="zhao_fm_search">
+        <input type="search" id="zhao_fm_search_input" placeholder="搜索歌曲、专辑、歌手" aria-label="搜索音乐">
+        <button type="button" id="zhao_fm_search_btn" aria-label="开始搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="zhao_fm_head_tools">
+        <button type="button" class="zhao_fm_btn_app">下载APP</button>
+        <a class="zhao_fm_btn_login" href="login.html">登录</a>
+        <a class="zhao_fm_btn_signup" href="register.html">注册</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="zhao_fm_main">
+    <div class="zhao_container zhao_fm_layout">
+
+      <!-- ① 兆赫频道切换条 -->
+      <section class="zhao_fm_mhz" id="zhao_fm_mhz" aria-label="兆赫电台">
+        <div class="zhao_fm_mhz_head">
+          <h2>兆赫电台</h2>
+          <span class="zhao_fm_mhz_desc">从你的喜好出发，发现更多好音乐</span>
+        </div>
+        <nav class="zhao_fm_mhz_tabs" id="zhao_fm_mhz_tabs" role="tablist"></nav>
+      </section>
+
+      <!-- ② 核心播放器 -->
+      <section class="zhao_fm_player" id="zhao_fm_player">
+        <div class="zhao_fm_player_left">
+          <div class="zhao_fm_cover_wrap">
+            <img class="zhao_fm_cover" id="zhao_fm_cover" src="" alt="专辑封面">
+            <div class="zhao_fm_cover_mask" id="zhao_fm_cover_mask" hidden>
+              <span>正在播放</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="zhao_fm_player_right">
+          <div class="zhao_fm_song_info">
+            <span class="zhao_fm_current_mhz" id="zhao_fm_current_mhz">私人兆赫</span>
+            <h3 class="zhao_fm_song_title" id="zhao_fm_song_title">—</h3>
+            <p class="zhao_fm_song_artist" id="zhao_fm_song_artist">—</p>
+            <p class="zhao_fm_song_album" id="zhao_fm_song_album">—</p>
+          </div>
+
+          <div class="zhao_fm_lyrics" id="zhao_fm_lyrics">
+            <div class="zhao_fm_lyric_line is_current" id="zhao_fm_lyric_current">—</div>
+            <div class="zhao_fm_lyric_line">—</div>
+            <div class="zhao_fm_lyric_line">—</div>
+            <div class="zhao_fm_lyric_line">—</div>
+          </div>
+
+          <div class="zhao_fm_progress">
+            <span class="zhao_fm_time" id="zhao_fm_time_cur">00:00</span>
+            <div class="zhao_fm_progress_bar" id="zhao_fm_progress_bar">
+              <div class="zhao_fm_progress_fill" id="zhao_fm_progress_fill"></div>
+              <div class="zhao_fm_progress_thumb" id="zhao_fm_progress_thumb"></div>
+            </div>
+            <span class="zhao_fm_time" id="zhao_fm_time_total">00:00</span>
+          </div>
+
+          <div class="zhao_fm_controls">
+            <button type="button" class="zhao_fm_ctrl zhao_fm_shuffle" id="zhao_fm_shuffle" aria-label="随机">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+            </button>
+            <button type="button" class="zhao_fm_ctrl zhao_fm_prev" id="zhao_fm_prev" aria-label="上一首">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+            </button>
+            <button type="button" class="zhao_fm_ctrl zhao_fm_play" id="zhao_fm_play" aria-label="播放/暂停">
+              <svg class="zhao_fm_icon_play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="zhao_fm_icon_pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button type="button" class="zhao_fm_ctrl zhao_fm_next" id="zhao_fm_next" aria-label="下一首">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 6h2v12h-2zm-9.5 6L14.5 18V6z"/></svg>
+            </button>
+            <button type="button" class="zhao_fm_ctrl zhao_fm_repeat" id="zhao_fm_repeat" aria-label="循环">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+
+            <button type="button" class="zhao_fm_ctrl zhao_fm_like" id="zhao_fm_like" aria-label="喜欢（红心）">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button type="button" class="zhao_fm_ctrl zhao_fm_trash" id="zhao_fm_trash" aria-label="不喜欢（垃圾桶）">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+
+            <div class="zhao_fm_volume" id="zhao_fm_volume">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <input type="range" min="0" max="100" value="70" id="zhao_fm_volume_input" aria-label="音量">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ 今日推荐歌单 -->
+      <section class="zhao_fm_section" id="zhao_fm_playlists">
+        <div class="zhao_fm_section_head">
+          <h2>今日推荐歌单</h2>
+          <a href="music.html">更多歌单»</a>
+        </div>
+        <div class="zhao_fm_playlist_grid" id="zhao_fm_playlist_grid"></div>
+      </section>
+
+      <!-- ④ 热门专辑 -->
+      <section class="zhao_fm_section" id="zhao_fm_albums">
+        <div class="zhao_fm_section_head">
+          <h2>热门专辑</h2>
+          <a href="music.html#zhao_music_albums">新碟榜»</a>
+        </div>
+        <div class="zhao_fm_album_scroll" id="zhao_fm_album_scroll">
+          <button type="button" class="zhao_fm_scroll_btn is_prev" id="zhao_fm_album_prev" aria-label="上一批专辑">‹</button>
+          <div class="zhao_fm_album_track" id="zhao_fm_album_track"></div>
+          <button type="button" class="zhao_fm_scroll_btn is_next" id="zhao_fm_album_next" aria-label="下一批专辑">›</button>
+        </div>
+      </section>
+
+      <!-- ⑤ 猜你喜欢 -->
+      <section class="zhao_fm_section" id="zhao_fm_recommend">
+        <div class="zhao_fm_section_head">
+          <h2>猜你喜欢</h2>
+          <button type="button" class="zhao_fm_refresh_btn" id="zhao_fm_refresh">换一组 ⟳</button>
+        </div>
+        <ul class="zhao_fm_song_list" id="zhao_fm_song_list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ⑥ 迷你播放器（固定吸底） -->
+  <div class="zhao_fm_mini" id="zhao_fm_mini">
+    <div class="zhao_container zhao_fm_mini_inner">
+      <div class="zhao_fm_mini_song">
+        <img class="zhao_fm_mini_cover" id="zhao_fm_mini_cover" src="" alt="">
+        <div class="zhao_fm_mini_info">
+          <a class="zhao_fm_mini_title" id="zhao_fm_mini_title" href="#">—</a>
+          <span class="zhao_fm_mini_artist" id="zhao_fm_mini_artist">—</span>
+        </div>
+      </div>
+
+      <div class="zhao_fm_mini_ctrl">
+        <button type="button" class="zhao_fm_ctrl zhao_fm_prev" aria-label="上一首">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="zhao_fm_ctrl zhao_fm_play" aria-label="播放/暂停">
+          <svg class="zhao_fm_icon_play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="zhao_fm_ctrl zhao_fm_next" aria-label="下一首">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 6h2v12h-2zm-9.5 6L14.5 18V6z"/></svg>
+        </button>
+      </div>
+
+      <div class="zhao_fm_mini_bar">
+        <span class="zhao_fm_time" id="zhao_fm_mini_time">00:00</span>
+        <div class="zhao_fm_progress_bar" id="zhao_fm_mini_bar">
+          <div class="zhao_fm_progress_fill" id="zhao_fm_mini_fill"></div>
+        </div>
+      </div>
+
+      <div class="zhao_fm_mini_like">
+        <button type="button" class="zhao_fm_ctrl zhao_fm_like" aria-label="喜欢">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <span class="zhao_fm_mini_queue" id="zhao_fm_queue_btn">▶ 播放列表</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_fm.js"></script>
+</body>
+</html>

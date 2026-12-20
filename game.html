@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：game.html
+  创建时间：2026-12-18  最后修改：2026-12-18
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣游戏频道首页（热门游戏、近期发布、热门豆列与高分游戏）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 游戏频道：热门游戏、近期发布与高分游戏（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣游戏 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="game">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_game_main">
+    <div class="zhao_container">
+      <div class="zhao_game_layout">
+        <div class="zhao_game_content">
+      <a class="zhao_game_banner" href="#zhao_game_top" aria-label="查看豆瓣游戏 Top250 完整榜单">
+        <img src="images/game/banner-top250.jpg" alt="豆瓣游戏 Top250 热门游戏封面墙">
+        <strong class="zhao_game_banner_title">豆瓣游戏Top250</strong>
+        <span class="zhao_game_banner_btn">查看完整榜单<svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg></span>
+      </a>
+
+      <section class="zhao_game_section" id="zhao_game_hot">
+        <div class="zhao_game_section_head"><h2>最近热门游戏</h2><a class="zhao_game_more" href="#zhao_game_top">更多<svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg></a></div>
+        <div class="zhao_game_platform_tabs" id="zhao_game_platform_tabs" aria-label="游戏平台筛选">
+          <button class="is_active" type="button" data-platform="全部">全部</button>
+          <button type="button" data-platform="PC">PC</button>
+          <button type="button" data-platform="PS5">PS5</button>
+          <button type="button" data-platform="Xbox">Xbox</button>
+          <button type="button" data-platform="Switch 2">Switch 2</button>
+          <button type="button" data-platform="手游">手游</button>
+        </div>
+        <div class="zhao_game_grid" id="zhao_game_hot_grid"></div>
+      </section>
+
+      <section class="zhao_game_section" id="zhao_game_recent">
+        <div class="zhao_game_section_head"><h2>近期发布</h2><a class="zhao_game_more" href="#zhao_game_recent">更多<svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg></a></div>
+        <h3 class="zhao_game_subtitle">新作上架</h3>
+        <div class="zhao_game_grid" id="zhao_game_new_grid"></div>
+        <h3 class="zhao_game_subtitle">值得期待</h3>
+        <div class="zhao_game_grid" id="zhao_game_upcoming_grid"></div>
+      </section>
+
+      <section class="zhao_game_section" id="zhao_game_lists">
+        <div class="zhao_game_section_head">
+          <h2>热门豆列</h2>
+          <div class="zhao_game_pager" id="zhao_game_list_pager">
+            <button type="button" data-list-page="prev" aria-label="上一页豆列"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg></button>
+            <span id="zhao_game_list_page">1 / 2</span>
+            <button type="button" data-list-page="next" aria-label="下一页豆列"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg></button>
+          </div>
+        </div>
+        <div class="zhao_game_list_grid" id="zhao_game_list_grid"></div>
+      </section>
+
+      <section class="zhao_game_section" id="zhao_game_top">
+        <div class="zhao_game_section_head"><h2>高分游戏</h2></div>
+        <div class="zhao_game_grid" id="zhao_game_top_grid"></div>
+      </section>
+        </div>
+
+        <aside class="zhao_game_aside">
+          <section class="zhao_game_aside_section">
+            <h2>热门话题 <span>•••</span></h2>
+            <div class="zhao_game_topic_list">
+              <a href="group.html"><b>我的2026年度游戏总结</b><span>17篇内容 · 1053次浏览</span></a>
+              <a href="group.html"><b>旅行青蛙·中国之旅即将停运</b><span>1462篇内容 · 3万次浏览</span></a>
+              <a href="group.html"><b>晒出你珍藏的Switch游戏截图</b><span>22篇内容 · 2188次浏览</span></a>
+              <a href="group.html"><b>你正在玩的欲罢不能的switch游戏</b><span>21篇内容 · 2万次浏览</span></a>
+              <a href="group.html"><b>朋友收集控的大赏</b><span>33篇内容 · 1万次浏览</span></a>
+              <a href="group.html"><b>我的动森建岛日记</b><span>297篇内容 · 3487次浏览</span></a>
+            </div>
+            <a class="zhao_game_aside_more" href="group.html">全部游戏话题</a>
+          </section>
+
+          <section class="zhao_game_aside_section">
+            <h2>精选豆列 <span>•••</span></h2>
+            <div class="zhao_game_featured_lists">
+              <a href="#zhao_game_lists"><b>豆瓣游戏TOP500</b><span>7093人关注</span></a>
+              <a href="#zhao_game_lists"><b>推荐给手残文艺青年的游戏</b><span>18804人关注</span></a>
+              <a href="#zhao_game_lists"><b>已汉化乙女游戏</b><span>5101人关注</span></a>
+              <a href="#zhao_game_lists"><b>那些可以百合的游戏</b><span>1306人关注</span></a>
+              <a href="#zhao_game_lists"><b>第九艺术</b><span>23695人关注</span></a>
+              <a href="#zhao_game_lists"><b>有生之年非玩不可的1001款游戏</b><span>14825人关注</span></a>
+              <a href="#zhao_game_lists"><b>IGN史上满分游戏</b><span>4079人关注</span></a>
+              <a href="#zhao_game_lists"><b>第九艺术之我见</b><span>7794人关注</span></a>
+              <a href="#zhao_game_lists"><b>豆瓣游戏评价人数排行</b><span>700人关注</span></a>
+              <a href="#zhao_game_lists"><b>1000人以上评分游戏 热度排名</b><span>1924人关注</span></a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zhao_game_footer">
+    <div class="zhao_container">
+      <p>© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司</p>
+      <p>游戏资料与封面仅用于课程页面演示，未提供游戏下载或外部购买链接。</p>
+    </div>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_game.js"></script>
+</body>
+</html>

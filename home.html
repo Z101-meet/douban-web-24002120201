@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：home.html
+  创建时间：2026-12-17  最后修改：2026-12-17
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣主站首页（顶部「豆瓣」入口，友邻广播时间流与右侧推荐栏目）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣主站首页模仿——友邻广播、豆瓣正在发生、豆瓣时间与热门话题（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="home">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main zhao_home_main">
+    <div class="zhao_container zhao_home_layout">
+      <section class="zhao_home_feed" aria-label="友邻广播">
+        <button class="zhao_home_composer" id="zhao_home_composer" type="button">
+          <span>此刻你想要分享…</span>
+          <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-edit"></use></svg>
+        </button>
+        <div class="zhao_home_feed_list" id="zhao_home_feed_list">
+          <div class="zhao_skeleton" style="height: 92px;"></div>
+          <div class="zhao_skeleton" style="height: 92px;"></div>
+          <div class="zhao_skeleton" style="height: 92px;"></div>
+        </div>
+        <nav class="zhao_home_pages" id="zhao_home_pages" aria-label="广播分页"></nav>
+      </section>
+
+      <aside class="zhao_home_side">
+        <section class="zhao_home_side_block">
+          <h2>豆瓣正在发生<span> · · · · · · </span></h2>
+          <p class="zhao_home_side_quote">“还好，生活中还有这些……”</p>
+          <a class="zhao_home_side_link" href="group.html">豆瓣小报｜去做各种力量 / 功能 / 柔韧训练吧</a>
+        </section>
+
+        <section class="zhao_home_side_block">
+          <h2>豆瓣时间<span> · · · · · · </span><a href="book.html">（查看全部）</a></h2>
+          <div class="zhao_home_columns" id="zhao_home_columns">
+            <div class="zhao_skeleton" style="height: 170px;"></div>
+            <div class="zhao_skeleton" style="height: 170px;"></div>
+          </div>
+        </section>
+
+        <section class="zhao_home_side_block">
+          <h2>热门话题<span> · · · · · · </span><a href="group.html">（去话题广场）</a></h2>
+          <ul class="zhao_home_topics">
+            <li><a href="search.html?kw=肖申克">哪部电影你反复看过三遍以上</a><span>8.6 万次浏览</span></li>
+            <li><a href="search.html?kw=活着">哪本书曾陪你度过低谷</a><span>5.2 万次浏览</span></li>
+            <li><a href="search.html?kw=科幻">你最喜欢的科幻作品是什么</a><span>3.9 万次浏览</span></li>
+            <li><a href="city.html">周末适合一个人去的同城活动</a><span>2.4 万次浏览</span></li>
+            <li><a href="music.html">分享一首百听不厌的影视原声</a><span>1.8 万次浏览</span></li>
+          </ul>
+        </section>
+
+        <section class="zhao_home_side_block">
+          <h2>常用入口</h2>
+          <p class="zhao_home_side_links">
+            <a href="movie.html">电影频道首页</a>
+            <a href="book.html">读书频道</a>
+            <a href="profile.html">我的豆瓣</a>
+            <a href="ai.html">AI 助手</a>
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_home.js"></script>
+</body>
+</html>

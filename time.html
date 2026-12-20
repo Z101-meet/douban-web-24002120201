@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：time.html
+  创建时间：2026-12-18  最后修改：2026-12-20
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣时间频道首页（对标 m.douban.com/time/ 原站 16 区块结构）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>豆瓣时间 | 精品人文通识课程 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="time" class="zhao_time_page">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_time_main">
+    <div class="zhao_time_wrap">
+
+      <!-- ① Banner 轮播 -->
+      <section class="zhao_time_banner" id="zhao_time_banner">
+        <div class="zhao_time_banner_track" id="zhao_time_banner_track"></div>
+        <div class="zhao_time_banner_dots" id="zhao_time_banner_dots"></div>
+        <button type="button" class="zhao_time_ban_prev" aria-label="上一张">‹</button>
+        <button type="button" class="zhao_time_ban_next" aria-label="下一张">›</button>
+      </section>
+
+      <!-- 五个频道入口：位于轮播图下方 -->
+      <nav class="zhao_time_subnav" id="zhao_time_subnav" aria-label="豆瓣时间频道入口"></nav>
+
+      <!-- ② 新品上架 -->
+      <section class="zhao_time_block zhao_time_new_block">
+        <h2 class="zhao_time_block_title" id="zhao_time_new_title">新品上架</h2>
+        <div class="zhao_time_new_main" id="zhao_time_new_main"></div>
+        <div class="zhao_time_reading" id="zhao_time_reading"></div>
+      </section>
+
+      <!-- ③ 盛夏读书会 -->
+      <section class="zhao_time_block zhao_time_summer_block">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">盛夏读书会</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_small_row" id="zhao_time_row_dushuhui"></div>
+      </section>
+
+      <!-- ④ 大咖驾到 -->
+      <section class="zhao_time_block zhao_time_daka_block">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">大咖驾到</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_small_row" id="zhao_time_row_daka"></div>
+      </section>
+
+      <!-- ⑤ 青椒学院 -->
+      <section class="zhao_time_block zhao_time_qingjiao_block">
+        <h2 class="zhao_time_block_title">青椒学院</h2>
+        <div class="zhao_time_qingjiao" id="zhao_time_qingjiao"></div>
+      </section>
+
+      <!-- ⑥ 精品畅销 -->
+      <section class="zhao_time_block zhao_time_best_block">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">精品畅销</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_best_grid" id="zhao_time_best_grid"></div>
+      </section>
+
+      <!-- 精品畅销下方两张课程宣传图 -->
+      <div class="zhao_time_promos" aria-label="课程宣传">
+        <a class="zhao_time_promo" href="#"><img src="images/time/promo-art.jpg" alt="回到原典——细节里的中国美术史"></a>
+        <a class="zhao_time_promo" href="#"><img src="images/time/promo-yejiaying.jpg" alt="以乐语教国子——叶嘉莹古诗词吟诵课"></a>
+      </div>
+
+      <!-- ⑦-⑬ 七大品类分区 -->
+      <section class="zhao_time_block zhao_time_literature_block" id="zhao_time_cat_literature">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">文学艺术</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_literature_grid"></div>
+      </section>
+
+      <section class="zhao_time_block zhao_time_social_block" id="zhao_time_cat_social">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">社科人文</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_social_grid"></div>
+      </section>
+
+      <div class="zhao_time_promos">
+        <a class="zhao_time_promo" href="#"><img src="images/time/promo-tv.jpg" alt="美剧大爆炸——创作、脑洞与文化密码，主讲人常江"></a>
+      </div>
+
+      <section class="zhao_time_block zhao_time_movie_block" id="zhao_time_cat_movie">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">观影指南</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_movie_grid"></div>
+      </section>
+
+      <div class="zhao_time_promos">
+        <a class="zhao_time_promo" href="#"><img src="images/time/promo-flower.jpg" alt="以花为媒，发现生活之美"></a>
+      </div>
+
+      <section class="zhao_time_block zhao_time_life_block" id="zhao_time_cat_life">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">生活美学</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_life_grid"></div>
+      </section>
+
+      <section class="zhao_time_block zhao_time_music_block" id="zhao_time_cat_music">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">音乐生活</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_music_grid"></div>
+      </section>
+
+      <section class="zhao_time_block zhao_time_pro_block" id="zhao_time_cat_pro">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">豆瓣影人PRO大师课</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_pro_grid"></div>
+      </section>
+
+      <section class="zhao_time_block zhao_time_key_block" id="zhao_time_cat_key">
+        <div class="zhao_time_block_head">
+          <h2 class="zhao_time_block_title">精品KEY专栏</h2>
+          <a class="zhao_time_more" href="#">查看更多 ›</a>
+        </div>
+        <div class="zhao_time_cat_grid" id="zhao_time_cat_key_grid"></div>
+      </section>
+
+      <!-- ⑭ 时间大本营 -->
+      <section class="zhao_time_block zhao_time_hub" id="zhao_time_hub">
+        <h2 class="zhao_time_block_title">时间大本营</h2>
+        <div class="zhao_time_hub_links">
+          <a href="https://www.douban.com/group/624245/" target="_blank" rel="noopener"><img src="images/time/hub-group.jpg" alt="豆瓣时间官方小组"></a>
+          <a href="https://m.douban.com/page/e4rl6dl" target="_blank" rel="noopener"><img src="images/time/hub-wechat.jpg" alt="豆瓣时间官方微信"></a>
+          <a href="https://m.douban.com/page/cxp4seg" target="_blank" rel="noopener"><img src="images/time/hub-audio.jpg" alt="豆瓣时间声优召集令"></a>
+        </div>
+        <a class="zhao_time_hub_promo" href="https://www.douban.com/group/topic/109118267/" target="_blank" rel="noopener"><img src="images/time/hub-alliance.jpg" alt="加入豆瓣时间推广联盟，为时间打call"></a>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_time.js"></script>
+</body>
+</html>

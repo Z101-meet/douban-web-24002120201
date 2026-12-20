@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：explore.html
+  创建时间：2026-12-14  最后修改：2026-12-19
+  大模型：DeepSeek-V4.1-Flash
+  说明：豆瓣选电影列表页（热门/评分/冷门排序、地区与类型筛选、横向结果列表、分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣选电影：按热度、评分、地区与类型筛选电影（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>选电影 | 豆瓣电影 · 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="movie">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_main zhao_movie_explore">
+    <div class="zhao_container">
+      <div class="zhao_movie_explore_head">
+        <h1>选电影</h1>
+        <span>从评分、地区和类型里找到下一部想看的电影</span>
+      </div>
+
+      <div class="zhao_movie_explore_filters">
+        <div class="zhao_movie_explore_filter_row" id="zhao_sort_filter" aria-label="电影排序">
+          <button class="is_active" type="button" data-sort="">全部</button>
+          <button type="button" data-sort="hot">热门电影</button>
+          <button type="button" data-sort="latest">最新电影</button>
+          <button type="button" data-sort="rating">豆瓣高分</button>
+          <button type="button" data-sort="cold">冷门佳片</button>
+        </div>
+        <div class="zhao_movie_explore_filter_row is_region" id="zhao_region_filter" aria-label="地区筛选">
+          <button class="is_active" type="button" data-region="">全部</button>
+          <button type="button" data-region="华语">华语</button>
+          <button type="button" data-region="欧美">欧美</button>
+          <button type="button" data-region="韩国">韩国</button>
+          <button type="button" data-region="日本">日本</button>
+        </div>
+        <details class="zhao_movie_more_filters">
+          <summary>更多类型筛选</summary>
+          <div class="zhao_movie_explore_filter_row" id="zhao_genre_filter">
+            <button class="is_active" type="button" data-genre="">全部类型</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="zhao_movie_explore_cols">
+        <section class="zhao_movie_explore_results" aria-label="电影筛选结果">
+          <div class="zhao_movie_result_toolbar">
+            <span>共 <b id="zhao_total">0</b> 部电影</span>
+            <span id="zhao_filter_hint"></span>
+          </div>
+          <div class="zhao_movie_result_list" id="zhao_list"></div>
+          <div class="zhao_pagination" id="zhao_pagination"></div>
+        </section>
+
+        <aside class="zhao_movie_explore_side">
+          <section class="zhao_movie_side_section">
+            <div class="zhao_movie_side_head"><h2>热门片单</h2><a href="movie.html#zhao_movie_rank">更多»</a></div>
+            <div class="zhao_movie_playlist">
+              <a href="movie.html?genre=剧情"><img src="images/poster/mv-01.jpg" alt="剧情片片单"><span><b>豆瓣高分剧情片</b><small>值得反复观看的故事</small></span></a>
+              <a href="movie.html?genre=科幻"><img src="images/poster/mv-05.jpg" alt="科幻片片单"><span><b>想象力抵达宇宙尽头</b><small>科幻电影精选</small></span></a>
+              <a href="movie.html?genre=动画"><img src="images/poster/mv-09.jpg" alt="动画片单"><span><b>动画不只是给孩子看的</b><small>成年人的动画指南</small></span></a>
+            </div>
+          </section>
+          <section class="zhao_movie_side_section">
+            <div class="zhao_movie_side_head"><h2>浏览入口</h2></div>
+            <div class="zhao_movie_genre_links">
+              <a href="movie.html">电影频道首页</a>
+              <a href="movie.html#zhao_movie_reviews">热门影评</a>
+              <a href="movie.html#zhao_movie_rank">一周口碑榜</a>
+              <a href="search.html">搜索电影与影人</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="zhao_footer"></div>
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_movie.js"></script>
+</body>
+</html>

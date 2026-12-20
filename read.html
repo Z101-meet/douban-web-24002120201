@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：read.html
+  创建时间：2026-12-18  最后修改：2026-12-18
+  大模型：DeepSeek-V4.1-Flash
+  说明：豆瓣阅读频道首页（原创作品、畅销金榜、排行榜与限免）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣阅读模仿：原创作品、畅销金榜与排行榜（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>原创作品 | 豆瓣阅读 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="read" class="zhao_read_body">
+  <header class="zhao_read_header">
+    <div class="zhao_read_header_inner">
+      <a class="zhao_read_logo" href="read.html"><img src="images/read/logo-rd.png" alt="豆瓣阅读 优质类型小说平台"></a>
+      <button class="zhao_read_tool" id="zhao_read_cat" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"></rect><rect x="9" y="1" width="6" height="6"></rect><rect x="1" y="9" width="6" height="6"></rect><rect x="9" y="9" width="6" height="6"></rect></svg>分类
+      </button>
+      <button class="zhao_read_tool" id="zhao_read_search_toggle" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l4 4"></path></svg>搜索
+      </button>
+      <nav class="zhao_read_nav" aria-label="阅读频道导航">
+        <a class="is_active" href="read.html">原创首页</a>
+        <a href="#zhao_read_rankings">完本</a>
+        <a href="#zhao_read_rankings">排行</a>
+        <a href="#zhao_read_bestseller">言情</a>
+        <a href="#zhao_read_mystery">悬疑</a>
+        <a href="#zhao_read_bestseller">女性</a>
+        <a href="#zhao_read_mystery">幻想</a>
+        <a href="about.html">征文专区</a>
+        <a href="about.html">读者推文</a>
+        <span class="zhao_read_nav_more">…</span>
+      </nav>
+      <div class="zhao_read_actions">
+        <a href="search.html?kw=出版&type=book">出版</a>
+        <a class="zhao_read_vip" href="profile.html">会员</a>
+        <button id="zhao_read_app" type="button">App</button>
+        <a href="profile.html">成为作者</a>
+        <a class="zhao_read_login" href="login.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"></circle><path d="M2 15c0-3 2.7-5 6-5s6 2 6 5"></path></svg>登录 / 注册</a>
+      </div>
+    </div>
+    <div class="zhao_read_panel" id="zhao_read_cat_panel" hidden>
+      <a href="#zhao_read_bestseller">完本频道</a><a href="#zhao_read_bestseller">言情频道</a><a href="#zhao_read_mystery">悬疑频道</a><a href="#zhao_read_bestseller">女性频道</a><a href="#zhao_read_mystery">幻想频道</a><a href="#zhao_read_rankings">排行榜</a>
+    </div>
+    <form class="zhao_read_panel zhao_read_panel_search" id="zhao_read_search_form" hidden>
+      <input type="search" name="kw" placeholder="搜索作品或作者" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </header>
+
+  <main class="zhao_read_container">
+    <section class="zhao_read_hero" id="zhao_read_hero">
+      <img src="images/read/banner-rd-01.jpg" alt="下半年品类激励活动，6000元奖金与短剧漫剧推荐机会">
+      <div class="zhao_read_hero_dots"><button class="is_active" type="button" data-read-banner="0">1</button><button type="button" data-read-banner="1">2</button></div>
+    </section>
+
+    <section class="zhao_read_notice">
+      <div><span>售</span><a href="#zhao_read_bestseller" id="zhao_read_notice_text">《月老今天也在劝人离婚》售出短剧改编权</a></div>
+      <div class="zhao_read_contest"><b>2 项进行中</b><a href="about.html">征文专区</a></div>
+    </section>
+
+    <nav class="zhao_read_channels" aria-label="作品频道">
+      <a href="#zhao_read_member">完本频道</a>
+      <a href="#zhao_read_bestseller">言情频道</a>
+      <a href="#zhao_read_mystery">悬疑频道</a>
+      <a href="#zhao_read_bestseller">女性频道</a>
+      <a href="#zhao_read_mystery">幻想频道</a>
+    </nav>
+
+    <section class="zhao_read_section zhao_read_section_best" id="zhao_read_bestseller">
+      <div class="zhao_read_head"><h2>畅销金榜</h2><a class="zhao_read_more_link" href="#zhao_read_bestseller">完整榜单</a></div>
+      <div class="zhao_read_tabs" id="zhao_read_genre_tabs">
+        <button class="is_active" type="button" data-read-genre="全部">全部</button><button type="button" data-read-genre="悬疑">悬疑</button><button type="button" data-read-genre="破镜重圆">破镜重圆</button><button type="button" data-read-genre="先婚后爱">先婚后爱</button><button type="button" data-read-genre="熟男熟女">熟男熟女</button><button type="button" data-read-genre="职场">职场</button><button type="button" data-read-genre="年上">年上</button><button type="button" data-read-genre="青梅竹马">青梅竹马</button><button type="button" data-read-genre="甜宠">甜宠</button><button type="button" data-read-genre="校园">校园</button><button type="button" data-read-genre="暗恋">暗恋</button><button type="button" data-read-genre="社会派">社会派</button>
+      </div>
+      <div class="zhao_read_grid5" id="zhao_read_bestseller_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_editors">
+      <div class="zhao_read_head"><h2>编辑强推</h2><a class="zhao_read_more_link" href="#zhao_read_editors">查看更多</a></div>
+      <div class="zhao_read_editor_grid" id="zhao_read_editor_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_member">
+      <div class="zhao_read_head"><h2>会员免费</h2><a class="zhao_read_more_link" href="#zhao_read_member">查看更多</a></div>
+      <div class="zhao_read_grid5 is_small" id="zhao_read_member_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_sign">
+      <div class="zhao_read_head"><h2>签约新作</h2><a class="zhao_read_more_link" href="#zhao_read_sign">查看更多</a></div>
+      <div class="zhao_read_grid5 is_small" id="zhao_read_sign_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_mystery">
+      <div class="zhao_read_head"><h2>悬疑幻想精选</h2><a class="zhao_read_more_link" href="#zhao_read_mystery">查看更多</a></div>
+      <div class="zhao_read_grid5 is_small" id="zhao_read_mystery_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_rankings">
+      <div class="zhao_read_head"><h2>排行</h2><a class="zhao_read_pill" href="#zhao_read_rankings">查看更多</a></div>
+      <div class="zhao_read_rank_grid" id="zhao_read_rank_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_free">
+      <div class="zhao_read_head"><h2>今日限免</h2></div>
+      <div class="zhao_read_wide_grid" id="zhao_read_free_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_tomorrow">
+      <div class="zhao_read_head"><h2>明日预告</h2></div>
+      <div class="zhao_read_wide_grid" id="zhao_read_tomorrow_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_recent">
+      <div class="zhao_read_head"><h2>最近更新</h2></div>
+      <div class="zhao_read_recent_grid" id="zhao_read_recent_grid"></div>
+    </section>
+
+    <section class="zhao_read_section" id="zhao_read_guess">
+      <div class="zhao_read_head"><h2>猜你喜欢</h2><button class="zhao_read_pill" id="zhao_read_refresh" type="button">换一组</button></div>
+      <div class="zhao_read_grid5 is_small" id="zhao_read_guess_grid"></div>
+    </section>
+  </main>
+
+  <footer class="zhao_read_footer">
+    <img src="images/read/logo-rd.png" alt="豆瓣阅读">
+    <div class="zhao_read_footer_links">
+      <a href="about.html">联系我们</a><a href="about.html">帮助中心</a><a href="about.html">官方微博</a><a href="about.html">移动客户端</a><a href="about.html">来这儿工作</a>
+    </div>
+    <p>© 2014 - 2026 douban.com, all rights reserved 版权所有 北京豆网科技有限公司</p>
+    <p>京ICP备11027398号　网络视听许可证0110418号　新出发京批字第直160009号　京网文[2024]1357-179号</p>
+    <p>违法和不良信息举报：4008353331-9　help@ark.team　违法和不良信息举报中心</p>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_read.js"></script>
+</body>
+</html>

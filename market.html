@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：market.html
+  创建时间：2026-12-18  最后修改：2026-12-18
+  大模型：DeepSeek-V4.1-Flash
+  说明：豆瓣豆品频道首页（对标 market.douban.com PC 版 15 区块结构）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣豆品频道模仿：豆瓣电影日历、读书周历、豆猫周边、文创生活好物（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣豆品 | 豆瓣官方文创商店 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="shop" class="zhao_market_page">
+  <div id="zhao_header"></div>
+
+  <!-- ② 豆品二级导航 -->
+  <header class="zhao_mk_head">
+    <div class="zhao_mk_container zhao_mk_head_inner">
+      <a class="zhao_mk_logo" href="market.html">豆瓣豆品</a>
+      <nav class="zhao_mk_nav" id="zhao_mk_nav">
+        <a href="#zhao_mk_new" class="is_active">全部商品</a>
+        <a href="#zhao_mk_classic">豆瓣经典</a>
+        <a href="#zhao_mk_home">家居生活</a>
+        <a href="#zhao_mk_travel">外出旅行</a>
+        <a href="#zhao_mk_stationery">文具小物</a>
+      </nav>
+      <div class="zhao_mk_user" id="zhao_mk_user">
+        <button type="button" class="zhao_mk_user_btn" id="zhao_mk_user_btn">
+          个人中心
+          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+        <div class="zhao_mk_user_menu" id="zhao_mk_user_menu">
+          <a href="profile.html">豆品／纸书订单</a>
+          <a href="profile.html">我的优惠券</a>
+          <a href="profile.html">我的会员</a>
+          <a href="profile.html">收货地址管理</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="zhao_mk_main">
+    <div class="zhao_mk_container">
+
+      <!-- ③ 主 Banner 轮播 1100×420 -->
+      <section class="zhao_mk_banner" id="zhao_mk_banner">
+        <div class="zhao_mk_ban_track" id="zhao_mk_ban_track"></div>
+        <button type="button" class="zhao_mk_ban_prev" id="zhao_mk_ban_prev" aria-label="上一张">‹</button>
+        <button type="button" class="zhao_mk_ban_next" id="zhao_mk_ban_next" aria-label="下一张">›</button>
+        <div class="zhao_mk_ban_dots" id="zhao_mk_ban_dots"></div>
+      </section>
+
+      <!-- ④ 新品首发 -->
+      <section class="zhao_mk_section" id="zhao_mk_new">
+        <div class="zhao_mk_sec_head">
+          <h2 class="zhao_mk_sec_title">新品首发</h2>
+          <a class="zhao_mk_more" href="#zhao_mk_new">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_new_grid"></div>
+      </section>
+
+      <!-- ⑤ 会员广告 Banner -->
+      <section class="zhao_mk_member" id="zhao_mk_member">
+        <a class="zhao_mk_member_banner" href="#">
+          <div class="zhao_mk_member_text">
+            <h3>天降小豆 购物权益升级</h3>
+            <p>开通会员，专享折扣 · 包邮特权 · 生日礼遇</p>
+            <span class="zhao_mk_member_btn">了解会员 ›</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- ⑥ 限时抢购 -->
+      <section class="zhao_mk_section" id="zhao_mk_flash">
+        <div class="zhao_mk_sec_head">
+          <h2 class="zhao_mk_sec_title">限时抢购</h2>
+          <div class="zhao_mk_countdown" id="zhao_mk_countdown">
+            <span class="zhao_mk_cd_label">距结束</span>
+            <span class="zhao_mk_cd_num" id="zhao_mk_cd_h">00</span>
+            <span class="zhao_mk_cd_colon">:</span>
+            <span class="zhao_mk_cd_num" id="zhao_mk_cd_m">00</span>
+            <span class="zhao_mk_cd_colon">:</span>
+            <span class="zhao_mk_cd_num" id="zhao_mk_cd_s">00</span>
+          </div>
+        </div>
+        <div class="zhao_mk_flash_box" id="zhao_mk_flash_box"></div>
+      </section>
+
+      <!-- ⑦ 人气单品 -->
+      <section class="zhao_mk_section" id="zhao_mk_hot">
+        <div class="zhao_mk_sec_head">
+          <h2 class="zhao_mk_sec_title">人气单品</h2>
+          <a class="zhao_mk_more" href="#zhao_mk_hot">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_hot_grid"></div>
+      </section>
+
+      <!-- ⑧ 分类 Banner 轮播 -->
+      <section class="zhao_mk_cat_banner" id="zhao_mk_cat_banner">
+        <div class="zhao_mk_cat_track" id="zhao_mk_cat_track"></div>
+        <div class="zhao_mk_cat_dots" id="zhao_mk_cat_dots"></div>
+      </section>
+
+      <!-- ⑨ 豆瓣经典 -->
+      <section class="zhao_mk_section" id="zhao_mk_classic">
+        <div class="zhao_mk_sec_head">
+          <div class="zhao_mk_sec_titlebox">
+            <h2 class="zhao_mk_sec_title">豆瓣经典</h2>
+            <span class="zhao_mk_sec_sub">口碑好物，匠心甄选</span>
+          </div>
+          <a class="zhao_mk_more" href="#zhao_mk_classic">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_classic_grid"></div>
+      </section>
+
+      <!-- ⑩ 家居生活 -->
+      <section class="zhao_mk_section" id="zhao_mk_home">
+        <div class="zhao_mk_sec_head">
+          <div class="zhao_mk_sec_titlebox">
+            <h2 class="zhao_mk_sec_title">家居生活</h2>
+            <span class="zhao_mk_sec_sub">追求品质，乐享生活</span>
+          </div>
+          <a class="zhao_mk_more" href="#zhao_mk_home">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_home_grid"></div>
+      </section>
+
+      <!-- ⑪ 外出旅行 -->
+      <section class="zhao_mk_section" id="zhao_mk_travel">
+        <div class="zhao_mk_sec_head">
+          <div class="zhao_mk_sec_titlebox">
+            <h2 class="zhao_mk_sec_title">外出旅行</h2>
+            <span class="zhao_mk_sec_sub">实用贴心，探索世界</span>
+          </div>
+          <a class="zhao_mk_more" href="#zhao_mk_travel">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_travel_grid"></div>
+      </section>
+
+      <!-- ⑫ 文具小物 -->
+      <section class="zhao_mk_section" id="zhao_mk_stationery">
+        <div class="zhao_mk_sec_head">
+          <div class="zhao_mk_sec_titlebox">
+            <h2 class="zhao_mk_sec_title">文具小物</h2>
+            <span class="zhao_mk_sec_sub">点滴思绪，自在书写</span>
+          </div>
+          <a class="zhao_mk_more" href="#zhao_mk_stationery">查看更多 ›</a>
+        </div>
+        <div class="zhao_mk_grid" id="zhao_mk_stationery_grid"></div>
+      </section>
+
+      <!-- ⑬ 用户测评 -->
+      <section class="zhao_mk_section" id="zhao_mk_reviews">
+        <div class="zhao_mk_sec_head">
+          <h2 class="zhao_mk_sec_title">用户测评</h2>
+          <a class="zhao_mk_more" href="#">更多测评 ›</a>
+        </div>
+        <div class="zhao_mk_review_grid" id="zhao_mk_review_grid"></div>
+      </section>
+
+      <!-- ⑭ 官方小组 -->
+      <section class="zhao_mk_section" id="zhao_mk_group">
+        <div class="zhao_mk_sec_head">
+          <h2 class="zhao_mk_sec_title">官方小组</h2>
+          <a class="zhao_mk_more" href="group.html">查看更多小组讨论 ›</a>
+        </div>
+        <ul class="zhao_mk_group_list" id="zhao_mk_group_list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ⑮ 页脚 -->
+  <footer class="zhao_mk_footer">
+    <div class="zhao_mk_container">
+      <p class="zhao_mk_footer_copy">© 2026 market.douban.com, all rights reserved　北京豆瓣豆品文化有限公司</p>
+      <p class="zhao_mk_footer_lic">
+        <a href="#">营业执照</a>
+        <span>|</span>
+        <span>【仅销售预包装食品备案编号：YB11105110441015】</span>
+      </p>
+      <p class="zhao_mk_footer_lic">
+        <a href="#">出版物经营许可证：新出发京批字第直170330号</a>
+      </p>
+      <div class="zhao_mk_footer_links">
+        <a href="#">购物说明</a>
+        <a href="#">意见反馈</a>
+        <a href="#">商务合作</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_market.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  姓名：赵国庆  学号：24002120201
+  文件：podcast.html
+  创建时间：2026-12-18  最后修改：2026-12-20
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣播客频道首页（今日推荐、单集榜单、分类与精彩播单）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="豆瓣模仿 · 播客频道：今日播客推荐、单集榜单与精彩播单（赵国庆 24002120201）">
+  <meta name="author" content="赵国庆 24002120201">
+  <title>豆瓣播客 | 赵国庆 24002120201</title>
+  <link rel="stylesheet" href="css/zhaoguoqing.css">
+</head>
+<body data-page="podcast">
+  <div id="zhao_header"></div>
+
+  <main class="zhao_podcast_main">
+    <div class="zhao_container">
+      <div class="zhao_podcast_layout">
+        <div class="zhao_podcast_content">
+          <section class="zhao_podcast_section" id="zhao_podcast_recommend">
+            <h2 class="zhao_podcast_title">今日播客推荐</h2>
+            <div class="zhao_podcast_recommend_grid" id="zhao_podcast_recommend_grid"></div>
+          </section>
+
+          <section class="zhao_podcast_section zhao_podcast_ranking" id="zhao_podcast_ranking">
+            <div class="zhao_podcast_rank_tabs" id="zhao_podcast_rank_tabs" role="tablist">
+              <button class="is_active" type="button" data-rank="potential" role="tab">本周潜力单集</button>
+              <button type="button" data-rank="hot" role="tab">本周热门单集Top10</button>
+              <button type="button" data-rank="followed" role="tab">本周最受关注播客Top10</button>
+            </div>
+            <ol class="zhao_podcast_rank_list" id="zhao_podcast_rank_list"></ol>
+          </section>
+
+          <section class="zhao_podcast_section" id="zhao_podcast_categories">
+            <h2 class="zhao_podcast_title">分类找播客</h2>
+            <div class="zhao_podcast_category_tabs" id="zhao_podcast_category_tabs">
+              <button class="is_active" type="button" data-category="商业科技">商业科技</button>
+              <button type="button" data-category="自我成长">自我成长</button>
+              <button type="button" data-category="健康与生活">健康与生活</button>
+              <button type="button" data-category="科学与自然">科学与自然</button>
+              <button type="button" data-category="阅读">阅读</button>
+              <button type="button" data-category="悬疑故事">悬疑故事</button>
+              <button type="button" data-category="艺术与时尚">艺术与时尚</button>
+              <button type="button" data-category="社会与人文">社会与人文</button>
+              <button type="button" data-category="影视娱乐">影视娱乐</button>
+              <button type="button" data-category="闲趣找乐">闲趣找乐</button>
+              <button type="button" data-category="音乐">音乐</button>
+              <button type="button" data-category="体育运动">体育运动</button>
+            </div>
+            <div class="zhao_podcast_show_grid" id="zhao_podcast_show_grid"></div>
+          </section>
+
+          <section class="zhao_podcast_section" id="zhao_podcast_playlists">
+            <h2 class="zhao_podcast_title">近期精彩播单</h2>
+            <div class="zhao_podcast_playlist_grid" id="zhao_podcast_playlist_grid"></div>
+          </section>
+        </div>
+
+        <aside class="zhao_podcast_aside" aria-label="播客频道辅助信息">
+          <a class="zhao_podcast_submit" href="about.html">
+            <span>提交RSS创建播客节目</span>
+            <svg class="zhao_icon zhao_podcast_submit_plus" aria-hidden="true"><use href="#zhao-icon-plus"></use></svg>
+          </a>
+
+          <section class="zhao_podcast_side_card">
+            <h2>联系我们</h2>
+            <div class="zhao_podcast_side_row">
+              <span class="zhao_podcast_side_logo" aria-hidden="true">豆瓣<br>播客</span>
+              <span class="zhao_podcast_side_text">豆瓣播客官方账号</span>
+            </div>
+            <div class="zhao_podcast_side_row">
+              <span class="zhao_podcast_side_mail" aria-hidden="true"><svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-mail"></use></svg></span>
+              <span class="zhao_podcast_side_text">合作联系：<a href="mailto:podcast@douban.com">podcast@douban.com</a></span>
+            </div>
+          </section>
+
+          <a class="zhao_podcast_side_rode" href="about.html">
+            <span>豆瓣播客 × RØDE</span>
+            <strong>录音室开放须知</strong>
+          </a>
+
+          <p class="zhao_podcast_side_note">欢迎大家在播客节目的评论区<a href="https://www.douban.com/people/doubanpodcast/" target="_blank" rel="noopener">@豆瓣播客</a>，推荐你自己的节目，或者你喜欢的节目，将有机会被小编选中上豆瓣播客首页。</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="zhao_podcast_footer">
+    <div class="zhao_container">
+      <p><a href="about.html">提交 RSS 创建播客节目</a><a href="about.html">联系我们：podcast@douban.com</a><a href="about.html">录音室开放须知</a></p>
+      <p>© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司</p>
+      <p>播客音频不在本站存储，播放按钮仅用于课程交互演示。</p>
+    </div>
+  </footer>
+
+  <script src="js/zhao_common.js"></script>
+  <script src="js/zhao_podcast.js"></script>
+</body>
+</html>
