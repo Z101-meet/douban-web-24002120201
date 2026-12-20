@@ -2,7 +2,7 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：about.html
-  创建时间：2026-12-14  最后修改：2026-12-14
+  创建时间：2026-12-14  最后修改：2026-12-18
   大模型：DeepSeek-V4.1-Flash
   说明：关于页（项目说明、评分点对照、开发阶段记录）
 -->
@@ -26,7 +26,7 @@
           <h1 class="zhao_about_title">豆瓣 PC 端模仿与制作</h1>
           <p class="zhao_about_desc">
             以豆瓣 PC 端为模仿对象，使用原生 HTML / CSS / JavaScript 与 Express + SQLite 从零实现一个
-            影视 / 图书评分社区：前台 13 个页面 + 后台 4 个管理页面，共 31 个接口，图表数据真实来自数据库，
+            影视 / 图书评分社区：前台 15 个页面 + 后台 4 个管理页面，共 31 个接口，图表数据真实来自数据库，
             并接入大模型实现 AI 智能客服问答。
           </p>
           <div class="zhao_about_actions">
@@ -56,7 +56,7 @@
           <p>一个可真实运行的评分社区，而不是静态展示页面</p>
         </div>
         <div class="zhao_about_stats">
-          <div class="zhao_about_stat"><b data-count="18">0</b><span>页面总数（前台 14 + 后台 4）</span></div>
+          <div class="zhao_about_stat"><b data-count="19">0</b><span>页面总数（前台 15 + 后台 4）</span></div>
           <div class="zhao_about_stat"><b data-count="36">0</b><span>后端接口（统一 code/message/data）</span></div>
           <div class="zhao_about_stat"><b data-count="9">0</b><span>数据库表（电影 / 图书 / 用户 / 短评 / 标记 / 收藏 / 知识库等）</span></div>
           <div class="zhao_about_stat"><b data-count="11">0</b><span>开发阶段（阶段 0 – 阶段 10）</span></div>
@@ -133,7 +133,7 @@
       <section class="zhao_about_section zhao_reveal" id="pages">
         <div class="zhao_about_section_head">
           <h2>页面清单</h2>
-          <p>前台 14 页 + 后台 4 页，共 18 页，均可通过导航或链接访问</p>
+          <p>前台 15 页 + 后台 4 页，共 19 页，均可通过导航或链接访问</p>
         </div>
         <div class="zhao_about_table_wrap">
           <table class="zhao_about_table">
@@ -141,10 +141,11 @@
               <tr><th>页面</th><th>文件</th><th>主要功能</th><th>状态</th></tr>
             </thead>
             <tbody>
-              <tr><td>首页</td><td>index.html</td><td>焦点轮播、推荐选项卡、口碑榜、分类入口、Canvas 粒子背景</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>豆瓣主站首页</td><td>home.html</td><td>友邻广播时间流、分页、豆瓣时间、热门话题</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>电影频道首页</td><td>index.html</td><td>焦点轮播、推荐选项卡、口碑榜、分类入口、Canvas 粒子背景</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>电影列表</td><td>movie.html</td><td>类型筛选、排序切换、分页，条件同步地址栏</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>电影详情</td><td>movie-detail.html</td><td>海报信息、收藏切换、短评分页、相关推荐</td><td><span class="zhao_about_status">已完成</span></td></tr>
-              <tr><td>图书列表</td><td>book.html</td><td>排序切换、分页、卡片式列表</td><td><span class="zhao_about_status">已完成</span></td></tr>
+              <tr><td>图书频道首页 / 列表</td><td>book.html</td><td>年度榜单横幅、新书速递双行轮播、热门标签、读书活动、排序与分页</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>图书详情</td><td>book-detail.html</td><td>出版信息、收藏切换、短评与推荐</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>搜索</td><td>search.html</td><td>电影 / 图书结果切换、关键词高亮、分页</td><td><span class="zhao_about_status">已完成</span></td></tr>
               <tr><td>登录</td><td>login.html</td><td>图形验证码、失败重试、登录后按 redirect 回跳</td><td><span class="zhao_about_status">已完成</span></td></tr>
@@ -175,7 +176,7 @@
               <tr><th>评分项</th><th>要求</th><th>本站实现</th></tr>
             </thead>
             <tbody>
-              <tr><td>页面数量</td><td>前端不少于 8 个页面</td><td>前台 14 个 + 后台 4 个，共 18 个</td></tr>
+              <tr><td>页面数量</td><td>前端不少于 8 个页面</td><td>前台 15 个 + 后台 4 个，共 19 个</td></tr>
               <tr><td>豆瓣还原度</td><td>核心版式与功能贴近豆瓣 PC 端</td><td>七项频道导航（首页 / 读书 / 电影 / 音乐 / 同城 / 小组 / 关于）、详情页评分分布直方图、想看 / 在看 / 看过标记、短评有用数与发表时间、剧照灯箱、预告片入口、首页友邻广播与条目详情版式</td></tr>
               <tr><td>接口数量</td><td>不少于 5 个接口</td><td>36 个接口，覆盖列表、详情、搜索、登录、收藏、短评、标记、后台、AI 与知识库</td></tr>
               <tr><td>JavaScript 效果</td><td>不少于 6 处</td><td>轮播、选项卡、筛选排序、分页、数字滚动、滚动入场、客服对话等</td></tr>

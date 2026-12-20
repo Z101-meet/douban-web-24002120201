@@ -1,71 +1,157 @@
 /*
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_channel.js
- * 创建时间：2026-12-14
- * 大模型：DeepSeek-V4.1-Flash
+ * 创建时间：2026-12-14  最后修改：2026-12-18
+ * 大模型：Kimi-K3.1-Pro
  * 说明：音乐 / 同城 / 小组三个频道页的渲染脚本，按 body[data-page] 分流：
- *       1. 音乐：用电影接口数据生成「影视原声专辑」网格，支持评分 / 热度 / 最新排序
+ *       1. 音乐：本地音乐人与唱片数据、分类筛选、榜单切换和试听演示
  *       2. 同城：本地演示活动数据 + 城市筛选
  *       3. 小组：本地演示小组数据 + 最新话题列表
  */
 
-const zhaoChannelState = { albumSort: 'rating', city: '全部' };
+const zhaoChannelState = { albumSort: 'hot', artistSort: 'popular', artistPage: 0, city: '全部' };
 
 /* ============================================================
-   一、音乐频道：影视原声专辑
+   一、音乐频道：音乐人、新碟榜与豆瓣音乐250
    ============================================================ */
-function zhaoAlbumCardHtml(zhaoMovie) {
-  const zhaoYear = zhaoMovie.year || '';
-  const zhaoTracks = Math.max(6, Math.round((Number(zhaoMovie.duration) || 96) / 8));
+const ZHAO_MUSIC_ALBUMS = [
+  { title: '是名王菲', artist: '王菲', cover: 'images/music/album-ms-01.jpg', region: '华语', rating: 9.2 },
+  { title: '声音的隐喻', artist: '徐佳莹, LaLa Hsu', cover: 'images/music/album-ms-02.jpg', region: '华语', rating: 8.7 },
+  { title: '爱·欲·巫 (Love · Lust · Spirit)', artist: '李丁丁 MIA AIM', cover: 'images/music/album-ms-03.jpg', region: '华语', rating: 8.5 },
+  { title: 'Let Go', artist: 'Avril Lavigne', cover: 'images/music/album-ms-04.jpg', region: '欧美', rating: 9.1 },
+  { title: 'A Rush of Blood to the Head', artist: 'Coldplay', cover: 'images/music/album-ms-05.jpg', region: '欧美', rating: 9.2 },
+  { title: 'After 17', artist: '陈绮贞', cover: 'images/music/album-ms-06.jpg', region: '华语', rating: 9.0, single: true },
+  { title: '唐朝', artist: '唐朝乐队', cover: 'images/music/album-ms-07.jpg', region: '华语', rating: 9.3 },
+  { title: '春生', artist: '华语音乐人', cover: 'images/music/album-ms-08.jpg', region: '华语', rating: 8.6 },
+  { title: '传奇', artist: '王菲', cover: 'images/music/album-ms-09.jpg', region: '华语', rating: 9.4, single: true },
+  { title: '千与千寻 原声带', artist: '久石让', cover: 'images/poster/mv-07.jpg', region: '日韩', rating: 9.5, movieId: 7 }
+];
+
+const ZHAO_MUSIC_ARTISTS = [
+  { name: 'The NONAME', genre: '摇滚 Rock', cover: 'images/music/artist-ms-01.jpg', trend: 99 },
+  { name: 'LAVA|OX|SEA', genre: '摇滚 Rock', cover: 'images/music/artist-ms-02.jpg', trend: 98 },
+  { name: '徐佳莹', genre: '流行 Pop', cover: 'images/music/album-ms-02.jpg', trend: 97 },
+  { name: '李丁丁 MIA AIM', genre: '电子 Electronica', cover: 'images/music/album-ms-03.jpg', trend: 96 },
+  { name: '王菲', genre: '流行 Pop', cover: 'images/music/album-ms-01.jpg', trend: 95 },
+  { name: '陈绮贞', genre: '民谣 Folk', cover: 'images/music/album-ms-06.jpg', trend: 92 },
+  { name: 'Avril Lavigne', genre: '摇滚 Rock', cover: 'images/music/album-ms-04.jpg', trend: 94 },
+  { name: 'Coldplay', genre: '摇滚 Rock', cover: 'images/music/album-ms-05.jpg', trend: 93 }
+];
+
+function zhaoMusicLink(zhaoTitle) {
+  return `music.html?kw=${encodeURIComponent(zhaoTitle)}#zhao_music_albums`;
+}
+
+function zhaoArtistCardHtml(zhaoArtist) {
   return `
-    <a class="zhao_album" href="movie-detail.html?id=${zhaoMovie.movie_id}" title="查看《${zhaoEscape(zhaoMovie.title)}》条目页">
-      <div class="zhao_album_cover">
-        <img src="${zhaoEscape(zhaoMovie.cover)}" alt="《${zhaoEscape(zhaoMovie.title)}》原声专辑封面" loading="lazy">
-      </div>
-      <div class="zhao_album_body">
-        <p class="zhao_album_title">《${zhaoEscape(zhaoMovie.title)}》原声大碟</p>
-        <p class="zhao_album_meta">
-          <span>${zhaoYear} · ${zhaoTracks} 首</span>
-          <span class="zhao_album_score">${Number(zhaoMovie.rating).toFixed(1)}</span>
-        </p>
-      </div>
+    <a class="zhao_artist_card" href="${zhaoMusicLink(zhaoArtist.name)}">
+      <span class="zhao_artist_cover"><img src="${zhaoArtist.cover}" alt="${zhaoEscape(zhaoArtist.name)}" loading="lazy"></span>
+      <span class="zhao_artist_name">${zhaoEscape(zhaoArtist.name)}</span>
+      <span class="zhao_artist_genre">${zhaoEscape(zhaoArtist.genre)}</span>
     </a>`;
 }
 
-async function zhaoLoadAlbums() {
+function zhaoAlbumCardHtml(zhaoAlbum, zhaoCompact = false) {
+  const zhaoHref = zhaoAlbum.movieId ? `movie-detail.html?id=${zhaoAlbum.movieId}` : zhaoMusicLink(zhaoAlbum.title);
+  return `
+    <article class="zhao_music_album_card${zhaoCompact ? ' is_compact' : ''}">
+      <a class="zhao_music_album_cover" href="${zhaoHref}">
+        <img src="${zhaoAlbum.cover}" alt="${zhaoEscape(zhaoAlbum.title)}封面" loading="lazy">
+        <span class="zhao_music_play" aria-hidden="true">▶</span>
+      </a>
+      <a class="zhao_music_album_title" href="${zhaoHref}">${zhaoEscape(zhaoAlbum.title)}</a>
+      <p class="zhao_music_album_artist">${zhaoEscape(zhaoAlbum.artist)}</p>
+      ${zhaoCompact ? '' : `<p class="zhao_music_album_rating">豆瓣评分 ${zhaoAlbum.rating.toFixed(1)}</p>`}
+    </article>`;
+}
+
+function zhaoRenderArtists() {
+  const zhaoHost = document.getElementById('zhao_artist_grid');
+  if (!zhaoHost) {
+    return;
+  }
+  const zhaoKeyword = new URLSearchParams(window.location.search).get('kw') || '';
+  const zhaoGenre = new URLSearchParams(window.location.search).get('genre') || '';
+  let zhaoList = ZHAO_MUSIC_ARTISTS.filter((zhaoArtist) => !zhaoKeyword || `${zhaoArtist.name}${zhaoArtist.genre}`.toLowerCase().includes(zhaoKeyword.toLowerCase()));
+  if (zhaoGenre) {
+    zhaoList = zhaoList.filter((zhaoArtist) => zhaoArtist.genre.includes(zhaoGenre));
+  }
+  zhaoList.sort((a, b) => zhaoChannelState.artistSort === 'popular' ? b.trend - a.trend : a.trend - b.trend);
+  const zhaoStart = zhaoChannelState.artistPage * 4;
+  const zhaoPageList = zhaoList.slice(zhaoStart, zhaoStart + 4);
+  zhaoHost.innerHTML = zhaoPageList.length
+    ? zhaoPageList.map(zhaoArtistCardHtml).join('')
+    : '<div class="zhao_empty">没有匹配的音乐人，试试其他关键词</div>';
+}
+
+function zhaoRenderAlbums() {
   const zhaoHost = document.getElementById('zhao_album_grid');
   if (!zhaoHost) {
     return;
   }
-  try {
-    const zhaoData = await zhaoApi.movies.list({ page: 1, size: 24, sort: zhaoChannelState.albumSort });
-    zhaoHost.innerHTML = zhaoData.list.map((zhaoMovie) => zhaoAlbumCardHtml(zhaoMovie)).join('');
-    const zhaoCount = document.getElementById('zhao_album_count');
-    if (zhaoCount) {
-      zhaoCount.textContent = zhaoData.total;
-    }
-  } catch (zhaoError) {
-    zhaoHost.innerHTML = '<div class="zhao_empty" style="grid-column: 1 / -1;">原声专辑加载失败，请稍后重试</div>';
-    console.error('[zhao_channel] 原声专辑加载失败：', zhaoError);
+  const zhaoParams = new URLSearchParams(window.location.search);
+  const zhaoKeyword = (zhaoParams.get('kw') || '').toLowerCase();
+  let zhaoList = ZHAO_MUSIC_ALBUMS.filter((zhaoAlbum) => {
+    const zhaoMatchSort = zhaoChannelState.albumSort === 'hot'
+      || (zhaoChannelState.albumSort === 'single' ? zhaoAlbum.single : zhaoAlbum.region === zhaoChannelState.albumSort);
+    const zhaoMatchKeyword = !zhaoKeyword || `${zhaoAlbum.title}${zhaoAlbum.artist}`.toLowerCase().includes(zhaoKeyword);
+    return zhaoMatchSort && zhaoMatchKeyword;
+  });
+  if (zhaoParams.get('sort') === 'rating') {
+    zhaoList.sort((a, b) => b.rating - a.rating);
   }
+  document.getElementById('zhao_album_count').textContent = zhaoList.length;
+  zhaoList = zhaoList.slice(0, 6);
+  zhaoHost.innerHTML = zhaoList.length
+    ? zhaoList.map((zhaoAlbum) => zhaoAlbumCardHtml(zhaoAlbum)).join('')
+    : '<div class="zhao_empty">该分类暂无匹配唱片</div>';
+}
+
+function zhaoRenderTopAlbums() {
+  const zhaoHost = document.getElementById('zhao_music_top_grid');
+  if (!zhaoHost) {
+    return;
+  }
+  zhaoHost.innerHTML = ZHAO_MUSIC_ALBUMS
+    .slice(3, 9)
+    .map((zhaoAlbum) => zhaoAlbumCardHtml(zhaoAlbum, true))
+    .join('');
 }
 
 function zhaoBindAlbumTabs() {
   const zhaoTabs = document.getElementById('zhao_album_tabs');
-  if (!zhaoTabs) {
-    return;
-  }
-  zhaoTabs.addEventListener('click', (zhaoEvent) => {
-    const zhaoBtn = zhaoEvent.target.closest('[data-sort]');
-    if (!zhaoBtn) {
-      return;
-    }
-    zhaoTabs.querySelectorAll('[data-sort]').forEach((zhaoNode) => {
-      zhaoNode.classList.toggle('is_active', zhaoNode === zhaoBtn);
+  if (zhaoTabs) {
+    zhaoTabs.addEventListener('click', (zhaoEvent) => {
+      const zhaoButton = zhaoEvent.target.closest('[data-sort]');
+      if (!zhaoButton) {
+        return;
+      }
+      zhaoTabs.querySelectorAll('[data-sort]').forEach((zhaoNode) => zhaoNode.classList.toggle('is_active', zhaoNode === zhaoButton));
+      zhaoChannelState.albumSort = zhaoButton.dataset.sort;
+      zhaoRenderAlbums();
     });
-    zhaoChannelState.albumSort = zhaoBtn.dataset.sort;
-    zhaoLoadAlbums();
-  });
+  }
+  const zhaoArtistTabs = document.getElementById('zhao_artist_tabs');
+  if (zhaoArtistTabs) {
+    zhaoArtistTabs.addEventListener('click', (zhaoEvent) => {
+      const zhaoButton = zhaoEvent.target.closest('[data-artist-sort]');
+      if (!zhaoButton) {
+        return;
+      }
+      zhaoArtistTabs.querySelectorAll('button').forEach((zhaoNode) => zhaoNode.classList.toggle('is_active', zhaoNode === zhaoButton));
+      zhaoChannelState.artistSort = zhaoButton.dataset.artistSort;
+      zhaoChannelState.artistPage = 0;
+      zhaoRenderArtists();
+    });
+  }
+  const zhaoChangeArtists = (zhaoStep) => {
+    zhaoChannelState.artistPage = (zhaoChannelState.artistPage + zhaoStep + 2) % 2;
+    zhaoRenderArtists();
+  };
+  document.getElementById('zhao_artist_prev').addEventListener('click', () => zhaoChangeArtists(-1));
+  document.getElementById('zhao_artist_next').addEventListener('click', () => zhaoChangeArtists(1));
+  /* 豆瓣 FM 已独立为 fm.html，music.html 不再保留 zhao_fm_button 试听按钮，
+     此处不能再绑定该元素，否则 getElementById 返回 null 会中断后续渲染 */
 }
 
 /* ============================================================
@@ -253,7 +339,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const zhaoPage = document.body.dataset.page;
   if (zhaoPage === 'music') {
     zhaoBindAlbumTabs();
-    zhaoLoadAlbums();
+    zhaoRenderArtists();
+    zhaoRenderAlbums();
+    zhaoRenderTopAlbums();
   } else if (zhaoPage === 'city') {
     zhaoInitCity();
   } else if (zhaoPage === 'group') {

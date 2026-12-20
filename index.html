@@ -2,173 +2,46 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：index.html
-  创建时间：2026-12-14  最后修改：2026-12-17
+  创建时间：2026-12-14  最后修改：2026-12-19
   大模型：DeepSeek-V4.1-Flash
-  说明：首页（轮播、电影/图书/口碑推荐、友邻广播、数据统计）
+  说明：项目导航首页（项目信息与全部页面入口索引）。
+        电影频道首页为 movie.html，选电影列表页为 explore.html。
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣 PC 端模仿 —— 电影、图书推荐与评分社区（高级网页设计I 三级项目，赵国庆 24002120201）">
+  <meta name="description" content="豆瓣 PC 端模仿与制作：项目导航首页，汇总全部前台与后台页面入口（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>豆瓣 · 首页推荐 | 赵国庆 24002120201</title>
+  <title>豆瓣 PC 端模仿与制作 | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="index">
-  <!-- 公共页头（由 js/zhao_common.js 渲染） -->
   <div id="zhao_header"></div>
 
   <main class="zhao_main">
-    <!-- ==================== 首页轮播（Hero） ==================== -->
-    <section class="zhao_hero" id="zhao_hero">
-      <canvas id="zhao_hero_canvas" class="zhao_hero_canvas" aria-hidden="true"></canvas>
-      <div class="zhao_container zhao_hero_inner" id="zhao_hero_slides">
-        <div class="zhao_hero_slide is_active">
-          <div class="zhao_hero_text">
-            <span class="zhao_hero_badge">正在加载推荐内容…</span>
-            <h1 class="zhao_hero_title">豆瓣 · 好电影与好书</h1>
-            <p class="zhao_hero_desc">正在从后端接口读取数据，请稍候。</p>
-          </div>
-        </div>
-      </div>
-      <button class="zhao_hero_arrow is_prev" id="zhao_hero_prev" type="button" aria-label="上一张">
-        <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-left"></use></svg>
-      </button>
-      <button class="zhao_hero_arrow is_next" id="zhao_hero_next" type="button" aria-label="下一张">
-        <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-arrow-right"></use></svg>
-      </button>
-      <div class="zhao_hero_dots" id="zhao_hero_dots"></div>
-    </section>
-
-    <!-- ==================== 数据统计条 ==================== -->
-    <section class="zhao_stats" aria-label="站点数据统计">
-      <div class="zhao_container">
-        <div class="zhao_stats_inner">
-          <div class="zhao_stat_item">
-            <div class="zhao_stat_num" data-stat="movies">0</div>
-            <div class="zhao_stat_label">收录电影</div>
-          </div>
-          <div class="zhao_stat_item">
-            <div class="zhao_stat_num" data-stat="books">0</div>
-            <div class="zhao_stat_label">收录图书</div>
-          </div>
-          <div class="zhao_stat_item">
-            <div class="zhao_stat_num" data-stat="genres">0</div>
-            <div class="zhao_stat_label">电影分类</div>
-          </div>
-          <div class="zhao_stat_item">
-            <div class="zhao_stat_num" data-stat="ratings">0</div>
-            <div class="zhao_stat_label">累计评价（人次）</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div class="zhao_container">
-      <!-- ==================== 电影推荐 ==================== -->
-      <section class="zhao_section zhao_reveal">
+      <section class="zhao_section" id="zhao_page_nav">
         <div class="zhao_section_head">
-          <h2 class="zhao_section_title">最近热门电影<small>为你挑选值得看的好片</small></h2>
-          <div class="zhao_tabs" id="zhao_movie_tabs" role="tablist">
-            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">热门</button>
-            <button class="zhao_tab" type="button" data-sort="latest" role="tab">最新</button>
-            <button class="zhao_tab" type="button" data-sort="rating" role="tab">豆瓣高分</button>
-          </div>
-          <a class="zhao_section_more" href="movie.html">全部电影
-            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
-          </a>
+          <h2 class="zhao_section_title">项目页面导航<small>全部 23 个页面，点击直达</small></h2>
         </div>
-        <div class="zhao_grid" id="zhao_movie_grid">
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 图书推荐 ==================== -->
-      <section class="zhao_section zhao_reveal">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">最近热门图书<small>深夜书单，慢慢读</small></h2>
-          <div class="zhao_tabs" id="zhao_book_tabs" role="tablist">
-            <button class="zhao_tab is_active" type="button" data-sort="hot" role="tab">最受关注</button>
-            <button class="zhao_tab" type="button" data-sort="rating" role="tab">高分好书</button>
-          </div>
-          <a class="zhao_section_more" href="book.html">全部图书
-            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
-          </a>
-        </div>
-        <div class="zhao_grid" id="zhao_book_grid">
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-          <div class="zhao_skeleton" style="height: 236px;"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 友邻广播 ==================== -->
-      <section class="zhao_section zhao_reveal">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">友邻广播<small>看看友邻最近在看什么</small></h2>
-          <button class="zhao_btn is_small is_plain" type="button" id="zhao_feed_refresh">
-            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-refresh"></use></svg>换一批
-          </button>
-        </div>
-        <div class="zhao_feed" id="zhao_feed_list">
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-          <div class="zhao_skeleton" style="height: 104px;"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 电影口碑榜 ==================== -->
-      <section class="zhao_section zhao_reveal">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">电影口碑榜<small>评分由高到低</small></h2>
-          <a class="zhao_section_more" href="movie.html?sort=rating">查看完整榜单
-            <svg class="zhao_icon" aria-hidden="true"><use href="#zhao-icon-chevron-right"></use></svg>
-          </a>
-        </div>
-        <div class="zhao_rank" id="zhao_rank_list">
-          <div class="zhao_skeleton" style="height: 84px; grid-column: span 2;"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 分类浏览 ==================== -->
-      <section class="zhao_section zhao_reveal">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">分类浏览<small>按类型发现电影</small></h2>
-        </div>
-        <div class="zhao_genres" id="zhao_genre_list">
-          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
-          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
-          <div class="zhao_skeleton" style="height: 42px; width: 120px; border-radius: 999px;"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 项目页面导航（全部已完成页面入口） ==================== -->
-      <section class="zhao_section zhao_reveal" id="zhao_page_nav">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">项目页面导航<small>全部 18 个页面，点击直达</small></h2>
-        </div>
-        <p class="zhao_api_note">
-          项目名称：<b>豆瓣 PC 端模仿与制作</b>　项目类别：<b>模仿</b>　作者：<b>赵国庆 24002120201</b>　后端路径：<b>A（Express + SQLite 真实数据库）</b>
-        </p>
+        <p class="zhao_api_note">项目名称：<b>豆瓣 PC 端模仿与制作</b>　项目类别：<b>模仿</b>　作者：<b>赵国庆 24002120201</b>　后端路径：<b>A（Express + SQLite 真实数据库）</b></p>
         <div class="zhao_nav_cards">
-          <a class="zhao_nav_card" href="index.html"><span class="zhao_nav_card_name">首页</span><span class="zhao_nav_card_meta">前台 · 一级 · index.html</span></a>
-          <a class="zhao_nav_card" href="movie.html"><span class="zhao_nav_card_name">电影列表</span><span class="zhao_nav_card_meta">前台 · 二级 · movie.html</span></a>
+          <a class="zhao_nav_card" href="home.html"><span class="zhao_nav_card_name">豆瓣主站首页</span><span class="zhao_nav_card_meta">前台 · 主站 · home.html</span></a>
+          <a class="zhao_nav_card" href="movie.html"><span class="zhao_nav_card_name">电影频道首页</span><span class="zhao_nav_card_meta">前台 · 一级 · movie.html</span></a>
+          <a class="zhao_nav_card" href="explore.html"><span class="zhao_nav_card_name">选电影列表</span><span class="zhao_nav_card_meta">前台 · 二级 · explore.html</span></a>
           <a class="zhao_nav_card" href="movie-detail.html?id=1"><span class="zhao_nav_card_name">电影详情</span><span class="zhao_nav_card_meta">前台 · 三级 · URL 传参</span></a>
-          <a class="zhao_nav_card" href="book.html"><span class="zhao_nav_card_name">图书列表</span><span class="zhao_nav_card_meta">前台 · 二级 · book.html</span></a>
+          <a class="zhao_nav_card" href="book.html"><span class="zhao_nav_card_name">读书频道</span><span class="zhao_nav_card_meta">前台 · 二级 · book.html</span></a>
           <a class="zhao_nav_card" href="book-detail.html?id=1"><span class="zhao_nav_card_name">图书详情</span><span class="zhao_nav_card_meta">前台 · 三级 · URL 传参</span></a>
+          <a class="zhao_nav_card" href="read.html"><span class="zhao_nav_card_name">阅读频道</span><span class="zhao_nav_card_meta">前台 · 二级 · read.html</span></a>
           <a class="zhao_nav_card" href="music.html"><span class="zhao_nav_card_name">音乐频道</span><span class="zhao_nav_card_meta">前台 · 二级 · music.html</span></a>
+          <a class="zhao_nav_card" href="fm.html"><span class="zhao_nav_card_name">豆瓣FM</span><span class="zhao_nav_card_meta">前台 · 二级 · fm.html</span></a>
+          <a class="zhao_nav_card" href="podcast.html"><span class="zhao_nav_card_name">播客频道</span><span class="zhao_nav_card_meta">前台 · 二级 · podcast.html</span></a>
+          <a class="zhao_nav_card" href="game.html"><span class="zhao_nav_card_name">游戏频道</span><span class="zhao_nav_card_meta">前台 · 二级 · game.html</span></a>
           <a class="zhao_nav_card" href="city.html"><span class="zhao_nav_card_name">同城频道</span><span class="zhao_nav_card_meta">前台 · 二级 · city.html</span></a>
           <a class="zhao_nav_card" href="group.html"><span class="zhao_nav_card_name">小组频道</span><span class="zhao_nav_card_meta">前台 · 二级 · group.html</span></a>
+          <a class="zhao_nav_card" href="time.html"><span class="zhao_nav_card_name">豆瓣时间</span><span class="zhao_nav_card_meta">前台 · 二级 · time.html</span></a>
+          <a class="zhao_nav_card" href="market.html"><span class="zhao_nav_card_name">豆瓣豆品</span><span class="zhao_nav_card_meta">前台 · 二级 · market.html</span></a>
           <a class="zhao_nav_card" href="ai.html"><span class="zhao_nav_card_name">AI 助手与知识库</span><span class="zhao_nav_card_meta">前台 · 扩展 · 大模型 + RAG</span></a>
           <a class="zhao_nav_card" href="search.html"><span class="zhao_nav_card_name">搜索结果</span><span class="zhao_nav_card_meta">前台 · 二级 · search.html</span></a>
           <a class="zhao_nav_card" href="login.html"><span class="zhao_nav_card_name">登录</span><span class="zhao_nav_card_meta">前台 · 必选 · login.html</span></a>
@@ -180,17 +53,12 @@
           <a class="zhao_nav_card is_admin" href="admin/book-manage.html"><span class="zhao_nav_card_name">图书管理</span><span class="zhao_nav_card_meta">后台 · 增删改查</span></a>
           <a class="zhao_nav_card is_admin" href="admin/user-manage.html"><span class="zhao_nav_card_name">用户管理</span><span class="zhao_nav_card_meta">后台 · 增删改查</span></a>
         </div>
-        <p class="zhao_api_note">
-          页面数据全部来自后端接口，例如：<code>GET /api/movies/list</code>、<code>GET /api/books/list</code>、<code>GET /api/review/list</code>、<code>GET /api/feed/list</code>、<code>GET /api/admin/stats</code>；完整 31 个接口见 <a href="24002120201-赵国庆-interface.md">接口文档</a> 与 <a href="about.html">关于页</a>。
-        </p>
+        <p class="zhao_api_note">页面数据全部来自后端接口，例如：<code>GET /api/movies/list</code>、<code>GET /api/books/list</code>、<code>GET /api/review/list</code>、<code>GET /api/feed/list</code>、<code>GET /api/admin/stats</code>；完整接口见 <a href="24002120201-赵国庆-interface.md">接口文档</a> 与 <a href="about.html">关于页</a>。</p>
       </section>
     </div>
   </main>
 
-  <!-- 公共页脚（由 js/zhao_common.js 渲染） -->
   <div id="zhao_footer"></div>
-
   <script src="js/zhao_common.js"></script>
-  <script src="js/zhao_index.js"></script>
 </body>
 </html>

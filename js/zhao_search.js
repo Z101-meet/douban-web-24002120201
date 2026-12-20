@@ -1,7 +1,7 @@
 /*
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_search.js（搜索结果页脚本）
- * 创建时间：2026-12-14
+ * 创建时间：2026-12-14  最后修改：2026-12-17
  * 大模型：DeepSeek-V4.1-Flash
  * 说明：搜索页逻辑。职责：
  *       1. 读取 URL 中的关键词与类型，调用电影 / 图书搜索接口
@@ -38,10 +38,10 @@ function zhaoSearchMovieHtml(zhaoItem, zhaoIndex) {
     <a class="zhao_movie_card zhao_reveal" href="movie-detail.html?id=${zhaoItem.movie_id}" style="transition-delay: ${zhaoIndex * 40}ms">
       <div class="zhao_movie_poster">
         <img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}海报" loading="lazy">
-        <span class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</span>
         <div class="zhao_movie_hover"><span>${zhaoIcon('play')}查看详情</span></div>
       </div>
       <h3 class="zhao_movie_title">${zhaoEscape(zhaoItem.title)}</h3>
+      <p class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</p>
       <p class="zhao_movie_meta">${zhaoEscape(zhaoItem.year)} · ${zhaoEscape(zhaoItem.region || '')}</p>
       <p class="zhao_stars">${zhaoStars(zhaoItem.rating)}</p>
     </a>`;

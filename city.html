@@ -2,49 +2,102 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：city.html
-  创建时间：2026-12-14  最后修改：2026-12-14
-  大模型：DeepSeek-V4.1-Flash
-  说明：同城频道（线下观影会与读书会、城市筛选）
+  创建时间：2026-12-14  最后修改：2026-12-18
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣同城频道首页（左侧活动、右侧购票直通车）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣模仿 · 同城频道：线下观影会与读书会（赵国庆 24002120201）">
+  <meta name="description" content="豆瓣模仿 · 同城频道：城市活动、舞台剧、展览与演出（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>同城 · 线下活动 | 豆瓣 · 赵国庆 24002120201</title>
+  <title>豆瓣同城_辽阳 | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="city">
   <div id="zhao_header"></div>
 
-  <main class="zhao_main">
-    <section class="zhao_banner">
-      <div class="zhao_container zhao_banner_inner">
-        <nav class="zhao_breadcrumb">
-          <a href="index.html">首页</a><span>/</span><span>同城</span>
-        </nav>
-        <h1 class="zhao_banner_title">同城</h1>
-        <p class="zhao_banner_desc">本地的观影会、读书会与放映活动，按城市筛选后报名参加，和友邻一起看片、聊天。</p>
-        <div class="zhao_banner_meta">近期活动 <b id="zhao_event_count">--</b> 场</div>
-      </div>
-    </section>
-
+  <main class="zhao_city_main">
     <div class="zhao_container">
-      <p class="zhao_channel_note">说明：同城活动为演示数据，用于还原豆瓣同城频道「日期块 + 活动卡片」的版式，不涉及真实报名。</p>
+      <div class="zhao_city_layout">
+        <div class="zhao_city_content">
+          <section class="zhao_city_hot" id="zhao_city_hot">
+            <div class="zhao_city_hot_head">
+              <h2>热门活动</h2>
+              <div class="zhao_city_carousel_controls">
+                <span id="zhao_city_hot_page">1/2</span>
+                <button id="zhao_city_hot_prev" type="button" aria-label="上一批热门活动">‹</button>
+                <button id="zhao_city_hot_next" type="button" aria-label="下一批热门活动">›</button>
+              </div>
+            </div>
+            <div class="zhao_city_hot_grid" id="zhao_city_hot_grid"></div>
+          </section>
 
-      <div class="zhao_city_chips" id="zhao_city_chips"></div>
-      <div class="zhao_event_list" id="zhao_event_list">
-        <div class="zhao_skeleton" style="height: 96px;"></div>
-        <div class="zhao_skeleton" style="height: 96px;"></div>
-        <div class="zhao_skeleton" style="height: 96px;"></div>
+          <nav class="zhao_city_category_nav" aria-label="同城活动分类">
+            <div><a href="#zhao_city_section_music">音乐»</a><span><a href="#zhao_city_section_music">小型现场</a><a href="#zhao_city_section_music">音乐会</a><a href="#zhao_city_section_music">演唱会</a><a href="#zhao_city_section_music">音乐节</a></span></div>
+            <div><a href="#zhao_city_section_comedy">喜剧»</a><span><a href="#zhao_city_section_comedy">脱口秀</a><a href="#zhao_city_section_comedy">相声</a></span></div>
+            <div><a href="#zhao_city_section_drama">戏剧»</a><span><a href="#zhao_city_section_drama">话剧</a><a href="#zhao_city_section_drama">音乐剧</a><a href="#zhao_city_section_drama">舞剧</a><a href="#zhao_city_section_drama">歌剧</a><a href="#zhao_city_section_drama">戏曲</a><a href="#zhao_city_section_drama">其他</a></span></div>
+            <div><a href="#zhao_city_section_gather">聚会»</a><span><a href="#zhao_city_section_gather">生活</a><a href="#zhao_city_section_gather">集市</a><a href="#zhao_city_section_gather">摄影</a><a href="#zhao_city_section_gather">外语</a><a href="#zhao_city_section_gather">桌游</a><a href="#zhao_city_section_gather">交友</a><a href="#zhao_city_section_gather">美食</a><a href="#zhao_city_section_gather">派对</a></span></div>
+            <div><a href="#zhao_city_section_film">电影»</a><span><a href="#zhao_city_section_film">主题放映</a><a href="#zhao_city_section_film">影展</a><a href="#zhao_city_section_film">影院活动</a></span></div>
+          </nav>
+
+          <div id="zhao_city_results"></div>
+        </div>
+
+        <aside class="zhao_city_aside">
+          <a class="zhao_city_create" href="about.html">＋发起同城活动</a>
+          <section class="zhao_city_ticket" id="zhao_city_ticket">
+            <div class="zhao_city_section_head"><h2>购票直通车</h2></div>
+            <div class="zhao_city_ticket_list" id="zhao_city_ticket_list"></div>
+          </section>
+
+          <section class="zhao_city_more_block">
+            <h2>更多发现</h2>
+            <div class="zhao_city_more_tiles">
+              <a href="group.html"><b>同城活动小组</b><span>发现玩活动的圈子</span></a>
+              <a href="#zhao_city_organizers"><b>主办方系列活动</b><span>主办方的主题活动</span></a>
+            </div>
+          </section>
+
+          <section class="zhao_city_contact">
+            <h2>联系我们 <a href="mailto:event@douban.com">event@douban.com</a></h2>
+            <div class="zhao_city_contact_list">
+              <a href="group.html"><span class="zhao_city_contact_logo">豆瓣同城</span><span>豆瓣小站</span></a>
+              <a href="about.html"><img src="images/music/contact-artist-weibo.png" alt="微博"><span>微博</span></a>
+              <a href="about.html"><img src="images/music/contact-artist-wechat.png" alt="微信"><span>微信</span></a>
+            </div>
+          </section>
+
+          <div class="zhao_city_aside_links">
+            <a class="zhao_city_rss" href="about.html"><span>RSS</span></a>
+            <a href="about.html">申请主办方</a>
+            <a href="about.html">我要提建议</a>
+          </div>
+        </aside>
       </div>
+
+      <section class="zhao_city_organizers" id="zhao_city_organizers">
+        <div class="zhao_city_section_head"><h2>辽阳活跃的主办方</h2><a href="#zhao_city_organizers">更多»</a></div>
+        <div class="zhao_city_organizer_list">
+          <a href="group.html"><b>票牛</b><span>演出与赛事活动主办方</span></a>
+          <a href="group.html"><b>辽阳大剧院</b><span>音乐剧、舞剧与音乐会</span></a>
+          <a href="group.html"><b>辽阳文化宫</b><span>展览、集市与城市活动</span></a>
+          <a href="group.html"><b>辽阳喜剧剧场</b><span>脱口秀与喜剧现场</span></a>
+        </div>
+      </section>
     </div>
   </main>
 
-  <div id="zhao_footer"></div>
+  <footer class="zhao_city_footer">
+    <div class="zhao_container">
+      <p><a href="about.html">联系我们 event@douban.com</a><a href="group.html">豆瓣小站</a><a href="about.html">微博</a><a href="about.html">微信</a><a href="about.html">RSS</a><a href="about.html">申请主办方</a></p>
+      <p>© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司</p>
+      <p>活动与报名均为课程演示，不产生真实交易。</p>
+    </div>
+  </footer>
 
   <script src="js/zhao_common.js"></script>
-  <script src="js/zhao_channel.js"></script>
+  <script src="js/zhao_city.js"></script>
 </body>
 </html>

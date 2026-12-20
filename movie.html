@@ -2,79 +2,181 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：movie.html
-  创建时间：2026-12-14  最后修改：2026-12-14
-  大模型：DeepSeek-V4.1-Flash
-  说明：电影列表页（分类筛选、排序、分页）
+  创建时间：2026-12-14  最后修改：2026-12-20
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣电影频道首页（原站 movie.douban.com 对应页：年度横幅、正在热映、
+        热门电影/剧集、影评、一周口碑榜与片单）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣模仿 · 电影列表：按类型、评分与热度浏览全部电影（赵国庆 24002120201）">
+  <meta name="description" content="豆瓣电影频道模仿：正在热映、热门电影、影评与一周口碑榜（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>电影 · 全部电影 | 豆瓣 · 赵国庆 24002120201</title>
+  <title>豆瓣电影 | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="movie">
   <div id="zhao_header"></div>
 
-  <main class="zhao_main">
-    <section class="zhao_banner">
-      <div class="zhao_container zhao_banner_inner">
-        <nav class="zhao_breadcrumb">
-          <a href="index.html">首页</a><span>/</span><span>电影</span>
-        </nav>
-        <h1 class="zhao_banner_title">电影</h1>
-        <p class="zhao_banner_desc">按类型、评分与热度浏览全部收录电影，点击海报即可查看剧情简介、观众短评与关联推荐。</p>
-        <div class="zhao_banner_meta">已收录 <b id="zhao_banner_count">--</b> 部电影</div>
-      </div>
-    </section>
-
+  <main class="zhao_main zhao_movie_home">
     <div class="zhao_container">
-      <p class="zhao_api_note">数据接口：<code>GET /api/movies/list?page=1&amp;size=12&amp;genre=&amp;sort=</code>（Express + SQLite 真实数据，返回 total 与 list）</p>
-
-      <section class="zhao_filter_panel" aria-label="电影筛选">
-        <div class="zhao_filter_row">
-          <span class="zhao_filter_label">类型</span>
-          <div class="zhao_filter_options" id="zhao_genre_filter">
-            <button class="zhao_filter_item is_active" type="button" data-genre="">全部</button>
-          </div>
-        </div>
-        <div class="zhao_filter_row">
-          <span class="zhao_filter_label">排序</span>
-          <div class="zhao_filter_options" id="zhao_sort_filter">
-            <button class="zhao_filter_item is_active" type="button" data-sort="latest">最新收录</button>
-            <button class="zhao_filter_item" type="button" data-sort="rating">评分最高</button>
-            <button class="zhao_filter_item" type="button" data-sort="hot">评价最多</button>
-          </div>
-        </div>
+      <section class="zhao_movie_focus" id="zhao_movie_focus" aria-label="年度榜单推荐轮播">
+        <div class="zhao_movie_focus_track" id="zhao_movie_focus_track"></div>
+        <div class="zhao_movie_focus_dots" id="zhao_movie_focus_dots"></div>
       </section>
 
-      <div class="zhao_toolbar">
-        <span class="zhao_toolbar_count">共 <b id="zhao_total">0</b> 部电影</span>
-        <span class="zhao_toolbar_hint" id="zhao_filter_hint" hidden></span>
+      <div class="zhao_movie_home_cols">
+        <div class="zhao_movie_home_main">
+          <section class="zhao_movie_section" id="zhao_now_section">
+            <div class="zhao_movie_section_head">
+              <h1>正在热映</h1>
+              <a href="movie.html?sort=hot">全部正在热映»</a>
+              <a href="movie.html?sort=latest">即将上映»</a>
+              <div class="zhao_movie_inline_controls">
+                <span class="zhao_movie_page_info" id="zhao_now_page_info">1 / 1</span>
+                <button id="zhao_now_prev" type="button" aria-label="上一批热映电影">‹</button>
+                <button id="zhao_now_next" type="button" aria-label="下一批热映电影">›</button>
+              </div>
+            </div>
+            <div class="zhao_movie_now_grid" id="zhao_now_grid"></div>
+          </section>
+
+          <section class="zhao_movie_section" id="zhao_hot_movie_section">
+            <div class="zhao_movie_section_head">
+              <h2>最近热门电影</h2>
+              <nav class="zhao_movie_section_links" id="zhao_movie_tabs" aria-label="热门电影筛选">
+                <button class="is_active" type="button" data-filter="hot">热门</button>
+                <button type="button" data-filter="latest">最新</button>
+                <button type="button" data-filter="rating">豆瓣高分</button>
+                <button type="button" data-filter="cold">冷门佳片</button>
+                <button type="button" data-filter="华语">华语</button>
+                <button type="button" data-filter="欧美">欧美</button>
+                <button type="button" data-filter="韩国">韩国</button>
+                <button type="button" data-filter="日本">日本</button>
+              </nav>
+              <a class="zhao_movie_section_more" href="movie.html">更多»</a>
+            </div>
+            <div class="zhao_movie_card_grid" id="zhao_movie_grid"></div>
+          </section>
+
+          <section class="zhao_movie_section" id="zhao_tv_section">
+            <div class="zhao_movie_section_head">
+              <h2>最近热门电视剧</h2>
+              <nav class="zhao_movie_section_links" id="zhao_tv_tabs" aria-label="热门剧集筛选">
+                <button class="is_active" type="button" data-filter="hot">综合</button>
+                <button type="button" data-filter="华语">国产剧</button>
+                <button type="button" data-filter="综艺">综艺</button>
+                <button type="button" data-filter="欧美">欧美剧</button>
+                <button type="button" data-filter="日本">日剧</button>
+                <button type="button" data-filter="韩国">韩剧</button>
+                <button type="button" data-filter="动画">动画</button>
+                <button type="button" data-filter="纪录">纪录片</button>
+              </nav>
+              <a class="zhao_movie_section_more" href="movie.html">更多»</a>
+            </div>
+            <div class="zhao_movie_card_grid" id="zhao_tv_grid"></div>
+          </section>
+
+          <section class="zhao_movie_section">
+            <div class="zhao_movie_section_head">
+              <h2>热门推荐</h2>
+              <div class="zhao_movie_recommend_controls">
+                <span>1 / 1</span>
+                <button type="button" aria-label="上一条热门推荐" disabled>‹</button>
+                <button type="button" aria-label="下一条热门推荐" disabled>›</button>
+              </div>
+            </div>
+            <a class="zhao_movie_recommend_feature" href="explore.html?sort=rating">
+              <img src="images/banner/recommend-annual-2025.jpg" alt="豆瓣2025年度电影榜单">
+              <span class="zhao_movie_recommend_copy">
+                <b>「豆瓣2025年度电影榜单」正式上线！</b>
+                <small>点击查看完整榜单，开启全年佳片好剧大赏。</small>
+              </span>
+            </a>
+          </section>
+
+          <section class="zhao_movie_section" id="zhao_movie_reviews">
+            <div class="zhao_movie_section_head">
+              <h2>最受欢迎的影评</h2>
+              <a class="zhao_movie_section_more" href="movie.html">更多热门影评»</a>
+              <button class="zhao_movie_text_button" id="zhao_review_refresh" type="button">换一批</button>
+            </div>
+            <div class="zhao_movie_review_list" id="zhao_movie_review_list"></div>
+          </section>
+        </div>
+
+        <aside class="zhao_movie_home_side">
+          <div class="zhao_movie_rating_faq">
+            <a href="https://www.douban.com/doubanapp/dispatch?uri=/movie/rating" target="_blank" rel="noopener">豆瓣评分八问</a>
+          </div>
+
+          <a class="zhao_movie_doubao_ad" href="https://www.doubao.com/chat/" target="_blank" rel="noopener" aria-label="豆包新用户免费体验广告">
+            <img src="images/banner/ad-doubao.jpg" alt="豆包 Agent 全新升级，新用户领30天免费体验套餐">
+            <span>广告</span>
+          </a>
+
+          <section class="zhao_movie_side_section" id="zhao_movie_rank">
+            <div class="zhao_movie_side_head">
+              <h2>一周口碑榜</h2>
+              <a href="movie.html?sort=rating">更多榜单»</a>
+            </div>
+            <ol class="zhao_movie_weekly_list" id="zhao_rank_list"></ol>
+          </section>
+
+          <section class="zhao_movie_side_section">
+            <div class="zhao_movie_side_head">
+              <h2>热门片单</h2>
+              <a href="movie.html">全部片单»</a>
+            </div>
+            <div class="zhao_movie_playlist">
+              <a href="movie.html"><img src="images/poster/mv-41.jpg" alt="夏日电影专题"><span><b>夏日电影专题</b><small>6 部电影</small></span></a>
+              <a href="movie.html"><img src="images/poster/mv-42.jpg" alt="立志成为喜剧界的Abed"><span><b>立志成为喜剧界的Abed</b><small>8 部电影</small></span></a>
+              <a href="movie.html"><img src="images/poster/mv-43.jpg" alt="Bach音乐的电影"><span><b>Bach音乐的电影</b><small>7 部电影</small></span></a>
+              <a href="movie.html"><img src="images/poster/mv-49.jpg" alt="文艺女王必修课"><span><b>文艺女王必修课「华语篇」</b><small>9 部电影</small></span></a>
+            </div>
+          </section>
+
+          <section class="zhao_movie_side_section">
+            <div class="zhao_movie_side_head">
+              <h2>按类型浏览</h2>
+              <a href="movie.html">全部类型»</a>
+            </div>
+            <div class="zhao_movie_genre_links" id="zhao_genre_list"></div>
+          </section>
+
+          <section class="zhao_movie_contact">
+            <div class="zhao_movie_side_head"><h2>合作联系</h2></div>
+            <p>电影合作邮箱：<a href="mailto:movie@douban.com">movie@douban.com</a></p>
+            <p>电视剧合作邮箱：<a href="mailto:tv@douban.com">tv@douban.com</a><span>NEW</span></p>
+          </section>
+
+          <section class="zhao_movie_follow" id="zhao_movie_follow">
+            <div class="zhao_movie_side_head"><h2>关注我们</h2></div>
+            <ul class="zhao_movie_follow_list">
+              <li><a href="https://weibo.com/doubanfilm" target="_blank" rel="noopener"><img src="images/movie/follow-weibo.png" alt=""><span>微博</span></a></li>
+              <li class="zhao_movie_wechat">
+                <button type="button" aria-label="查看豆瓣电影微信二维码"><img src="images/movie/follow-wechat.png" alt=""><span>微信</span></button>
+                <div class="zhao_movie_wechat_qr"><img src="images/movie/wechat-qrcode.jpg" alt="豆瓣电影微信二维码"></div>
+              </li>
+              <li><a href="https://weibo.com/doubanzui" target="_blank" rel="noopener"><img src="images/movie/follow-banzui.png" alt=""><span>瓣嘴</span></a></li>
+              <li><a href="https://www.douban.com/people/nobodyfilm/" target="_blank" rel="noopener"><img src="images/movie/follow-club.png" alt=""><span>光影club</span></a></li>
+            </ul>
+          </section>
+
+          <a class="zhao_movie_doupin_ad" href="market.html" aria-label="豆瓣豆品风生水起爱时爱己">
+            <img src="images/movie/ad-doupin-red.jpg" alt="豆瓣豆品风生水起">
+            <span class="zhao_movie_doupin_copy"><b>豆瓣豆品 | 「风生水起」爱时爱己</b><small>豆瓣豆品</small></span>
+            <i>广告</i>
+          </a>
+        </aside>
       </div>
 
-      <div class="zhao_grid is_wide" id="zhao_list">
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-      </div>
-
-      <div class="zhao_pagination" id="zhao_pagination"></div>
     </div>
   </main>
 
   <div id="zhao_footer"></div>
-
   <script src="js/zhao_common.js"></script>
-  <script src="js/zhao_movie.js"></script>
+  <script src="js/zhao_index.js"></script>
 </body>
 </html>

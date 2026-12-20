@@ -2,72 +2,258 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：book.html
-  创建时间：2026-12-14  最后修改：2026-12-14
-  大模型：DeepSeek-V4.1-Flash
-  说明：图书列表页（分类筛选、排序、分页）
+  创建时间：2026-12-14  最后修改：2026-12-18
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣读书频道首页（页头、年度榜单横幅；左栏新书速递、读书活动轮播、
+        周历广告、每月热门图书榜、图书资讯、全部图书；右栏广告、热门标签、畅销榜与图书250）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣模仿 · 图书列表：按评分与热度浏览全部图书（赵国庆 24002120201）">
+  <meta name="description" content="豆瓣读书频道模仿：新书速递、读书活动、热门标签、每月热门图书榜与图书列表（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>图书 · 全部图书 | 豆瓣 · 赵国庆 24002120201</title>
+  <title>豆瓣读书 | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="book">
   <div id="zhao_header"></div>
 
-  <main class="zhao_main">
-    <section class="zhao_banner">
-      <div class="zhao_container zhao_banner_inner">
-        <nav class="zhao_breadcrumb">
-          <a href="index.html">首页</a><span>/</span><span>图书</span>
-        </nav>
-        <h1 class="zhao_banner_title">图书</h1>
-        <p class="zhao_banner_desc">从经典文学到科幻社科，按评分与关注度浏览书单，点击封面查看内容简介与读者短评。</p>
-        <div class="zhao_banner_meta">已收录 <b id="zhao_banner_count">--</b> 本图书</div>
-      </div>
-    </section>
-
+  <main class="zhao_main zhao_book_home">
     <div class="zhao_container">
-      <p class="zhao_api_note">数据接口：<code>GET /api/books/list?page=1&amp;size=12&amp;sort=</code>（Express + SQLite 真实数据，返回 total 与 list）</p>
+      <a class="zhao_book_annual_banner" href="book.html?sort=rating" aria-label="进入 2026 豆瓣年度读书榜单">
+        <img src="images/banner/banner-bk-01.jpg" alt="2026 豆瓣年度读书榜单">
+      </a>
 
-      <section class="zhao_filter_panel" aria-label="图书筛选">
-        <div class="zhao_filter_row">
-          <span class="zhao_filter_label">排序</span>
-          <div class="zhao_filter_options" id="zhao_sort_filter">
-            <button class="zhao_filter_item is_active" type="button" data-sort="latest">最新收录</button>
-            <button class="zhao_filter_item" type="button" data-sort="rating">评分最高</button>
-            <button class="zhao_filter_item" type="button" data-sort="hot">关注最多</button>
-          </div>
+      <!-- 与原站一致的两栏布局：左栏 .article，右栏 .aside -->
+      <div class="zhao_book_cols zhao_book_top_layout">
+
+        <div class="zhao_book_main">
+          <section class="zhao_book_channel_section" id="zhao_book_new">
+            <div class="zhao_book_channel_head">
+              <h1>新书速递</h1>
+              <nav class="zhao_book_channel_links" aria-label="新书分类">
+                <a href="book.html#zhao_book_new">全部</a>
+                <a href="search.html?kw=文学&type=book">文学</a>
+                <a href="search.html?kw=小说&type=book">小说</a>
+                <a href="search.html?kw=历史&type=book">历史文化</a>
+                <a href="search.html?kw=社会&type=book">社会纪实</a>
+                <a href="search.html?kw=科学&type=book">科学新知</a>
+                <a href="search.html?kw=艺术&type=book">艺术设计</a>
+                <a href="search.html?kw=商业&type=book">商业经营</a>
+                <a href="search.html?kw=绘本&type=book">绘本漫画</a>
+              </nav>
+              <a class="zhao_book_channel_more" href="#zhao_book_all">更多»</a>
+            </div>
+            <div class="zhao_book_new_grid" id="zhao_list">
+              <div class="zhao_skeleton" style="height: 210px;"></div>
+              <div class="zhao_skeleton" style="height: 210px;"></div>
+              <div class="zhao_skeleton" style="height: 210px;"></div>
+              <div class="zhao_skeleton" style="height: 210px;"></div>
+              <div class="zhao_skeleton" style="height: 210px;"></div>
+            </div>
+            <div class="zhao_book_carousel_controls">
+              <button id="zhao_book_prev" type="button" aria-label="上一批新书">‹</button>
+              <div id="zhao_book_dots" aria-label="新书轮播页码"></div>
+              <button id="zhao_book_next" type="button" aria-label="下一批新书">›</button>
+            </div>
+          </section>
+
+          <!-- 读书活动轮播：位于左栏，新书速递之下 -->
+          <section class="zhao_book_channel_section zhao_book_events" id="zhao_book_events_list">
+            <div class="zhao_book_channel_head">
+              <h2>读书活动</h2>
+              <nav class="zhao_book_channel_links" aria-label="活动分类">
+                <a href="#zhao_book_events_list">全部</a>
+                <a href="#zhao_book_events_list">读书专题</a>
+                <a href="#zhao_book_events_list">直播活动</a>
+                <a href="#zhao_book_events_list">名家问答</a>
+                <a href="#zhao_book_events_list">共读交流</a>
+                <a href="#zhao_book_events_list">赠书团</a>
+              </nav>
+              <a class="zhao_book_channel_more" href="city.html">更多»</a>
+            </div>
+            <div class="zhao_book_events_wrap">
+              <div class="zhao_book_events_slide" id="zhao_book_events_slide"></div>
+            </div>
+            <div class="zhao_book_carousel_controls">
+              <button id="zhao_book_event_prev" type="button" aria-label="上一组活动">‹</button>
+              <div id="zhao_book_event_dots" aria-label="活动轮播页码"></div>
+              <button id="zhao_book_event_next" type="button" aria-label="下一组活动">›</button>
+            </div>
+          </section>
+
+          <a class="zhao_book_weekly_banner" href="ai.html" aria-label="豆瓣读书周历 2027 广告">
+            <img src="images/banner/weekly-bk-01.jpg" alt="豆瓣读书周历：翻开哲学周历，步入思想之门">
+          </a>
+
+          <section class="zhao_book_channel_section" id="zhao_book_rank">
+            <div class="zhao_book_channel_head">
+              <h2>每月热门图书榜</h2>
+              <nav class="zhao_book_channel_links" aria-label="榜单分类">
+                <a href="#zhao_book_rank">全部</a>
+                <a href="search.html?kw=文学&type=book">文学</a>
+                <a href="search.html?kw=小说&type=book">小说</a>
+                <a href="search.html?kw=历史&type=book">历史文化</a>
+                <a href="search.html?kw=社会&type=book">社会纪实</a>
+                <a href="search.html?kw=艺术&type=book">艺术设计</a>
+                <a href="search.html?kw=绘本&type=book">绘本漫画</a>
+              </nav>
+              <a class="zhao_book_channel_more" href="book.html?sort=rating">更多»</a>
+            </div>
+            <div class="zhao_book_rank_grid" id="zhao_book_rank_list">
+              <div class="zhao_skeleton" style="height: 190px;"></div>
+              <div class="zhao_skeleton" style="height: 190px;"></div>
+              <div class="zhao_skeleton" style="height: 190px;"></div>
+              <div class="zhao_skeleton" style="height: 190px;"></div>
+            </div>
+          </section>
+
+          <section class="zhao_book_channel_section zhao_book_news" id="zhao_book_news">
+            <div class="zhao_book_news_head">
+              <h2>图书资讯</h2>
+              <div class="zhao_book_news_controls">
+                <div id="zhao_book_news_dots" aria-label="图书资讯轮播页码"></div>
+                <button id="zhao_book_news_prev" type="button" aria-label="上一条资讯">‹</button>
+                <button id="zhao_book_news_next" type="button" aria-label="下一条资讯">›</button>
+              </div>
+            </div>
+            <a class="zhao_book_news_card" id="zhao_book_news_card" href="group.html" aria-label="查看图书资讯"></a>
+          </section>
+
+          <section class="zhao_book_channel_section zhao_book_all" id="zhao_book_all">
+            <div class="zhao_book_channel_head">
+              <h2>全部图书</h2>
+              <nav class="zhao_book_channel_links" id="zhao_sort_filter" aria-label="图书排序">
+                <button class="is_active" type="button" data-sort="rating">评分最高</button>
+                <button type="button" data-sort="hot">关注最多</button>
+                <button type="button" data-sort="latest">最新收录</button>
+              </nav>
+              <span class="zhao_book_channel_more">共 <b id="zhao_total">0</b> 本</span>
+            </div>
+            <p class="zhao_api_note">数据接口：<code>GET /api/books/list</code>（真实数据库，支持排序与分页）</p>
+            <div class="zhao_book_all_grid" id="zhao_book_all_list"></div>
+            <div class="zhao_pagination" id="zhao_pagination"></div>
+          </section>
         </div>
-      </section>
 
-      <div class="zhao_toolbar">
-        <span class="zhao_toolbar_count">共 <b id="zhao_total">0</b> 本图书</span>
-        <span class="zhao_toolbar_hint" id="zhao_filter_hint" hidden></span>
+        <aside class="zhao_book_side">
+          <a class="zhao_book_ad" href="ai.html" aria-label="AI 助手演示">
+            <img src="images/banner/ad-bk-01.jpg" alt="新用户领取 30 天免费体验套餐">
+          </a>
+
+          <section class="zhao_book_tags" id="zhao_book_categories">
+            <div class="zhao_book_tags_head">
+              <h2>热门标签</h2>
+              <a href="#zhao_book_categories">所有热门标签»</a>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>文学</h3>
+              <p><a href="search.html?kw=小说&type=book">小说</a><a href="search.html?kw=随笔&type=book">随笔</a><a href="search.html?kw=日本文学&type=book">日本文学</a><a href="search.html?kw=散文&type=book">散文</a><a href="search.html?kw=诗歌&type=book">诗歌</a></p>
+              <p><a href="search.html?kw=童话&type=book">童话</a><a href="search.html?kw=名著&type=book">名著</a><a href="search.html?kw=港台&type=book">港台</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>流行</h3>
+              <p><a href="search.html?kw=漫画&type=book">漫画</a><a href="search.html?kw=推理&type=book">推理</a><a href="search.html?kw=绘本&type=book">绘本</a><a href="search.html?kw=科幻&type=book">科幻</a><a href="search.html?kw=青春&type=book">青春</a></p>
+              <p><a href="search.html?kw=言情&type=book">言情</a><a href="search.html?kw=奇幻&type=book">奇幻</a><a href="search.html?kw=武侠&type=book">武侠</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>文化</h3>
+              <p><a href="search.html?kw=历史&type=book">历史</a><a href="search.html?kw=哲学&type=book">哲学</a><a href="search.html?kw=传记&type=book">传记</a><a href="search.html?kw=设计&type=book">设计</a><a href="search.html?kw=电影&type=book">电影</a></p>
+              <p><a href="search.html?kw=建筑&type=book">建筑</a><a href="search.html?kw=回忆录&type=book">回忆录</a><a href="search.html?kw=音乐&type=book">音乐</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>生活</h3>
+              <p><a href="search.html?kw=旅行&type=book">旅行</a><a href="search.html?kw=励志&type=book">励志</a><a href="search.html?kw=教育&type=book">教育</a><a href="search.html?kw=职场&type=book">职场</a><a href="search.html?kw=美食&type=book">美食</a></p>
+              <p><a href="search.html?kw=灵修&type=book">灵修</a><a href="search.html?kw=健康&type=book">健康</a><a href="search.html?kw=家居&type=book">家居</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>经管</h3>
+              <p><a href="search.html?kw=经济学&type=book">经济学</a><a href="search.html?kw=管理&type=book">管理</a><a href="search.html?kw=商业&type=book">商业</a><a href="search.html?kw=金融&type=book">金融</a><a href="search.html?kw=营销&type=book">营销</a></p>
+              <p><a href="search.html?kw=理财&type=book">理财</a><a href="search.html?kw=股票&type=book">股票</a><a href="search.html?kw=企业史&type=book">企业史</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+            <div class="zhao_book_tag_group">
+              <h3>科技</h3>
+              <p><a href="search.html?kw=科普&type=book">科普</a><a href="search.html?kw=互联网&type=book">互联网</a><a href="search.html?kw=编程&type=book">编程</a><a href="search.html?kw=交互设计&type=book">交互设计</a><a href="search.html?kw=算法&type=book">算法</a></p>
+              <p><a href="search.html?kw=通信&type=book">通信</a><a href="search.html?kw=神经网络&type=book">神经网络</a><a href="#zhao_book_categories">更多»</a></p>
+            </div>
+          </section>
+
+          <section class="zhao_book_best" id="zhao_book_best">
+            <div class="zhao_book_tags_head">
+              <h2>畅销图书榜</h2>
+              <a href="book.html?sort=hot">更多»</a>
+            </div>
+            <ol class="zhao_book_best_list" id="zhao_book_best_list">
+              <li class="zhao_skeleton" style="height: 44px;"></li>
+              <li class="zhao_skeleton" style="height: 44px;"></li>
+            </ol>
+          </section>
+
+          <section class="zhao_book_top250">
+            <div class="zhao_book_tags_head">
+              <h2>豆瓣图书250</h2>
+              <a href="book.html?sort=rating">更多»</a>
+            </div>
+            <div class="zhao_book_top_grid" id="zhao_book_top_grid">
+              <div class="zhao_skeleton" style="height: 118px;"></div>
+              <div class="zhao_skeleton" style="height: 118px;"></div>
+              <div class="zhao_skeleton" style="height: 118px;"></div>
+            </div>
+          </section>
+
+          <section class="zhao_book_contact">
+            <h2>联系我们</h2>
+            <p class="zhao_book_contact_line">合作联系：<a class="zhao_contact_url" href="about.html">about.html</a></p>
+
+            <h2>关注我们</h2>
+            <div class="zhao_book_follow">
+              <a class="zhao_book_follow_item" href="group.html" title="豆瓣小站">
+                <svg viewBox="0 0 48 48" class="zhao_follow_icon" style="background:#9ab55a;" aria-hidden="true">
+                  <path d="M11 12h11v25H11z" fill="#ffffff"/>
+                  <path d="M24 14h13v23H24z" fill="#e6efdb"/>
+                  <path d="M14 17h5M14 22h5M27 19h7M27 24h7" stroke="#9ab55a" stroke-width="1.6"/>
+                </svg>
+                <span>豆瓣小站</span>
+              </a>
+              <a class="zhao_book_follow_item" href="about.html" title="微博">
+                <svg viewBox="0 0 48 48" class="zhao_follow_icon" style="background:#f5a623;" aria-hidden="true">
+                  <path d="M31 10q9 3 7 12" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M32 16q5 2 4 7" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="22" cy="28" rx="13" ry="10" fill="#ffffff"/>
+                  <circle cx="19" cy="27" r="3.2" fill="#f5a623"/>
+                  <path d="M12 32q9 6 19-1" stroke="#f5a623" stroke-width="2" fill="none"/>
+                </svg>
+                <span>微博</span>
+              </a>
+              <a class="zhao_book_follow_item" href="about.html" title="微信">
+                <svg viewBox="0 0 48 48" class="zhao_follow_icon" style="background:#5cb85c;" aria-hidden="true">
+                  <ellipse cx="19" cy="19" rx="11" ry="8.5" fill="#ffffff"/>
+                  <path d="M13 26l-3 4 6-2" fill="#ffffff"/>
+                  <ellipse cx="31" cy="30" rx="9.5" ry="7.5" fill="#e8f6e8"/>
+                  <path d="M36 36l3 4-6-2" fill="#e8f6e8"/>
+                  <circle cx="15" cy="18" r="1.5" fill="#5cb85c"/>
+                  <circle cx="23" cy="18" r="1.5" fill="#5cb85c"/>
+                </svg>
+                <span>微信</span>
+              </a>
+            </div>
+
+            <a class="zhao_book_market_ad" href="market.html">
+              <span class="zhao_book_market_ad_pic" aria-hidden="true">豆品</span>
+              <span class="zhao_book_market_ad_text">
+                <b>豆瓣豆品 |「风生水起」爱时爱己</b>
+                <small>豆瓣豆品</small>
+              </span>
+              <i class="zhao_book_market_ad_tag">广告</i>
+            </a>
+          </section>
+        </aside>
       </div>
-
-      <div class="zhao_grid is_wide" id="zhao_list">
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-        <div class="zhao_skeleton" style="height: 236px;"></div>
-      </div>
-
-      <div class="zhao_pagination" id="zhao_pagination"></div>
     </div>
   </main>
 
   <div id="zhao_footer"></div>
-
   <script src="js/zhao_common.js"></script>
   <script src="js/zhao_book.js"></script>
 </body>

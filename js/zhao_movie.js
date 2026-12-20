@@ -1,85 +1,85 @@
 /*
  * 姓名：赵国庆  学号：24002120201
- * 文件：js/zhao_movie.js（电影列表页脚本）
- * 创建时间：2026-12-14
- * 大模型：DeepSeek-V4.1-Flash
- * 说明：电影列表页。职责：
- *       1. 读取 URL 参数（genre / sort / page）初始化筛选状态
- *       2. 分类筛选、排序切换、分页加载（统一走 zhaoApi.movies.list 接口）
- *       3. 筛选或翻页后同步地址栏参数，方便刷新与分享
+ * 文件：js/zhao_movie.js（豆瓣选电影页脚本）
+ * 创建时间：2026-12-14  最后修改：2026-12-18
+ * 大模型：Kimi-K3.1-Pro
+ * 说明：热门/最新/评分/冷门排序，地区与类型筛选，横向电影结果列表和分页；
+ *       筛选条件同步 URL，数据统一通过 zhaoApi.movies.list 读取。
  */
 
 const zhaoMovieState = {
   page: 1,
   size: 10,
-  sort: 'latest',
+  sort: '',
   genre: '',
+  region: '',
   total: 0
 };
 
-/** 从地址栏读取初始筛选条件 */
 function zhaoInitMovieState() {
   const zhaoParams = new URLSearchParams(window.location.search);
   const zhaoSort = zhaoParams.get('sort');
   zhaoMovieState.genre = zhaoParams.get('genre') || '';
-  zhaoMovieState.sort = ['latest', 'rating', 'hot'].includes(zhaoSort) ? zhaoSort : 'latest';
+  zhaoMovieState.region = zhaoParams.get('region') || '';
+  zhaoMovieState.sort = ['latest', 'rating', 'hot', 'cold'].includes(zhaoSort) ? zhaoSort : '';
   zhaoMovieState.page = Math.max(1, Number(zhaoParams.get('page')) || 1);
 }
 
-/** 把当前筛选状态写回地址栏（不刷新页面） */
 function zhaoSyncMovieUrl() {
   const zhaoParams = new URLSearchParams();
   if (zhaoMovieState.genre) {
     zhaoParams.set('genre', zhaoMovieState.genre);
   }
-  if (zhaoMovieState.sort !== 'latest') {
+  if (zhaoMovieState.region) {
+    zhaoParams.set('region', zhaoMovieState.region);
+  }
+  if (zhaoMovieState.sort) {
     zhaoParams.set('sort', zhaoMovieState.sort);
   }
   if (zhaoMovieState.page > 1) {
     zhaoParams.set('page', zhaoMovieState.page);
   }
   const zhaoQueryText = zhaoParams.toString();
-  history.replaceState(null, '', `movie.html${zhaoQueryText ? `?${zhaoQueryText}` : ''}`);
+  history.replaceState(null, '', `explore.html${zhaoQueryText ? `?${zhaoQueryText}` : ''}`);
 }
 
-/** 电影卡片模板 */
-function zhaoMovieItemHtml(zhaoItem, zhaoIndex) {
+function zhaoMovieItemHtml(zhaoItem) {
+  const zhaoActors = String(zhaoItem.actors || '').split('/').slice(0, 3).join(' / ');
   return `
-    <a class="zhao_movie_card zhao_reveal" href="movie-detail.html?id=${zhaoItem.movie_id}" style="transition-delay: ${zhaoIndex * 40}ms">
-      <div class="zhao_movie_poster">
+    <article class="zhao_movie_result_item">
+      <a class="zhao_movie_result_cover" href="movie-detail.html?id=${zhaoItem.movie_id}">
         <img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}海报" loading="lazy">
-        <span class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</span>
-        <div class="zhao_movie_hover"><span>${zhaoIcon('play')}查看详情</span></div>
+      </a>
+      <div class="zhao_movie_result_body">
+        <a class="zhao_movie_result_title" href="movie-detail.html?id=${zhaoItem.movie_id}">${zhaoEscape(zhaoItem.title)}</a>
+        <p class="zhao_movie_result_meta">${zhaoEscape(zhaoItem.year)} / ${zhaoEscape(zhaoItem.region)} / ${zhaoEscape(zhaoItem.genres)}</p>
+        <p class="zhao_movie_result_people">导演：${zhaoEscape(zhaoItem.director)}　主演：${zhaoEscape(zhaoActors)}</p>
+        <p class="zhao_movie_result_rating">${zhaoStars(zhaoItem.rating)} <b>${Number(zhaoItem.rating).toFixed(1)}</b><span>${zhaoFormatCount(zhaoItem.rating_count)} 人评价</span></p>
       </div>
-      <h3 class="zhao_movie_title">${zhaoEscape(zhaoItem.title)}</h3>
-      <p class="zhao_movie_meta">${zhaoEscape(zhaoItem.year)} · ${zhaoEscape(zhaoItem.region)}</p>
-      <p class="zhao_stars">${zhaoStars(zhaoItem.rating)}</p>
-    </a>`;
+    </article>`;
 }
 
-/** 加载列表数据并渲染 */
 async function zhaoLoadMovieList(zhaoScroll = false) {
   const zhaoGrid = document.getElementById('zhao_list');
   const zhaoHint = document.getElementById('zhao_filter_hint');
-  zhaoGrid.innerHTML = Array.from({ length: zhaoMovieState.size }, () => '<div class="zhao_skeleton" style="height: 236px;"></div>').join('');
+  zhaoGrid.innerHTML = Array.from({ length: 5 }, () => '<div class="zhao_skeleton" style="height: 142px; margin-bottom: 18px;"></div>').join('');
 
   try {
     const zhaoData = await zhaoApi.movies.list({
       page: zhaoMovieState.page,
       size: zhaoMovieState.size,
       sort: zhaoMovieState.sort,
-      genre: zhaoMovieState.genre
+      genre: zhaoMovieState.genre,
+      region: zhaoMovieState.region
     });
     zhaoMovieState.total = zhaoData.total;
     document.getElementById('zhao_total').textContent = zhaoData.total;
-    document.getElementById('zhao_banner_count').textContent = zhaoData.total;
-    zhaoHint.hidden = !zhaoMovieState.genre;
-    zhaoHint.textContent = zhaoMovieState.genre ? `已筛选类型：${zhaoMovieState.genre}` : '';
+    const zhaoHints = [zhaoMovieState.region, zhaoMovieState.genre].filter(Boolean);
+    zhaoHint.textContent = zhaoHints.length ? `当前筛选：${zhaoHints.join(' / ')}` : '';
 
     zhaoGrid.innerHTML = zhaoData.list.length
-      ? zhaoData.list.map((zhaoItem, zhaoIndex) => zhaoMovieItemHtml(zhaoItem, zhaoIndex)).join('')
-      : '<div class="zhao_empty" style="grid-column: 1 / -1;">没有符合条件的电影，换个类型试试</div>';
-    zhaoInitReveal(zhaoGrid);
+      ? zhaoData.list.map(zhaoMovieItemHtml).join('')
+      : '<div class="zhao_empty">没有符合条件的电影，换个筛选条件试试</div>';
 
     zhaoRenderPagination('#zhao_pagination', zhaoData, (zhaoPage) => {
       zhaoMovieState.page = zhaoPage;
@@ -88,43 +88,59 @@ async function zhaoLoadMovieList(zhaoScroll = false) {
     });
     zhaoSyncMovieUrl();
     if (zhaoScroll) {
-      zhaoSmoothTo('.zhao_filter_panel');
+      zhaoSmoothTo('.zhao_movie_explore_head');
     }
   } catch (zhaoError) {
-    zhaoGrid.innerHTML = `<div class="zhao_empty" style="grid-column: 1 / -1;">${zhaoEscape(zhaoError.message || '电影列表加载失败')}</div>`;
+    zhaoGrid.innerHTML = `<div class="zhao_empty">${zhaoEscape(zhaoError.message || '电影列表加载失败')}</div>`;
     console.error('[zhao_movie] 列表加载失败：', zhaoError);
   }
 }
 
-/** 渲染分类筛选按钮 */
 function zhaoRenderGenreFilter(zhaoList) {
   const zhaoHost = document.getElementById('zhao_genre_filter');
-  const zhaoItems = [{ name: '全部', value: '' }].concat(zhaoList.map((zhaoItem) => ({ name: zhaoItem.name, value: zhaoItem.name })));
+  const zhaoItems = [{ name: '全部类型', value: '' }].concat(zhaoList.map((zhaoItem) => ({ name: zhaoItem.name, value: zhaoItem.name })));
   zhaoHost.innerHTML = zhaoItems
-    .map((zhaoItem) => `<button class="zhao_filter_item${zhaoItem.value === zhaoMovieState.genre ? ' is_active' : ''}" type="button" data-genre="${zhaoEscape(zhaoItem.value)}">${zhaoEscape(zhaoItem.name)}</button>`)
+    .map((zhaoItem) => `<button class="${zhaoItem.value === zhaoMovieState.genre ? 'is_active' : ''}" type="button" data-genre="${zhaoEscape(zhaoItem.value)}">${zhaoEscape(zhaoItem.name)}</button>`)
     .join('');
 }
 
+function zhaoSetActiveFilter(zhaoSelector, zhaoKey, zhaoValue) {
+  document.querySelectorAll(`${zhaoSelector} button`).forEach((zhaoNode) => {
+    zhaoNode.classList.toggle('is_active', zhaoNode.dataset[zhaoKey] === zhaoValue);
+  });
+}
+
 function zhaoBindMovieEvents() {
-  document.getElementById('zhao_genre_filter').addEventListener('click', (zhaoEvent) => {
-    const zhaoBtn = zhaoEvent.target.closest('[data-genre]');
-    if (!zhaoBtn || zhaoBtn.classList.contains('is_active')) {
+  document.getElementById('zhao_sort_filter').addEventListener('click', (zhaoEvent) => {
+    const zhaoButton = zhaoEvent.target.closest('[data-sort]');
+    if (!zhaoButton) {
       return;
     }
-    zhaoMovieState.genre = zhaoBtn.dataset.genre;
+    zhaoMovieState.sort = zhaoButton.dataset.sort;
     zhaoMovieState.page = 1;
-    document.querySelectorAll('#zhao_genre_filter .zhao_filter_item').forEach((zhaoNode) => zhaoNode.classList.toggle('is_active', zhaoNode === zhaoBtn));
+    zhaoSetActiveFilter('#zhao_sort_filter', 'sort', zhaoMovieState.sort);
     zhaoLoadMovieList(true);
   });
 
-  document.getElementById('zhao_sort_filter').addEventListener('click', (zhaoEvent) => {
-    const zhaoBtn = zhaoEvent.target.closest('[data-sort]');
-    if (!zhaoBtn || zhaoBtn.classList.contains('is_active')) {
+  document.getElementById('zhao_region_filter').addEventListener('click', (zhaoEvent) => {
+    const zhaoButton = zhaoEvent.target.closest('[data-region]');
+    if (!zhaoButton) {
       return;
     }
-    zhaoMovieState.sort = zhaoBtn.dataset.sort;
+    zhaoMovieState.region = zhaoButton.dataset.region;
     zhaoMovieState.page = 1;
-    document.querySelectorAll('#zhao_sort_filter .zhao_filter_item').forEach((zhaoNode) => zhaoNode.classList.toggle('is_active', zhaoNode === zhaoBtn));
+    zhaoSetActiveFilter('#zhao_region_filter', 'region', zhaoMovieState.region);
+    zhaoLoadMovieList(true);
+  });
+
+  document.getElementById('zhao_genre_filter').addEventListener('click', (zhaoEvent) => {
+    const zhaoButton = zhaoEvent.target.closest('[data-genre]');
+    if (!zhaoButton) {
+      return;
+    }
+    zhaoMovieState.genre = zhaoButton.dataset.genre;
+    zhaoMovieState.page = 1;
+    zhaoSetActiveFilter('#zhao_genre_filter', 'genre', zhaoMovieState.genre);
     zhaoLoadMovieList(true);
   });
 }
@@ -132,12 +148,11 @@ function zhaoBindMovieEvents() {
 document.addEventListener('DOMContentLoaded', () => {
   zhaoInitMovieState();
   zhaoBindMovieEvents();
-  document.querySelectorAll('#zhao_sort_filter .zhao_filter_item').forEach((zhaoNode) => {
-    zhaoNode.classList.toggle('is_active', zhaoNode.dataset.sort === zhaoMovieState.sort);
-  });
-  zhaoApi.movies
-    .genres()
-    .then((zhaoData) => zhaoRenderGenreFilter(zhaoData.list))
-    .catch((zhaoError) => console.error('[zhao_movie] 分类加载失败：', zhaoError));
+  zhaoSetActiveFilter('#zhao_sort_filter', 'sort', zhaoMovieState.sort);
+  zhaoSetActiveFilter('#zhao_region_filter', 'region', zhaoMovieState.region);
+  zhaoApi.movies.genres().then((zhaoData) => {
+    zhaoRenderGenreFilter(zhaoData.list);
+    zhaoSetActiveFilter('#zhao_genre_filter', 'genre', zhaoMovieState.genre);
+  }).catch((zhaoError) => console.error('[zhao_movie] 分类加载失败：', zhaoError));
   zhaoLoadMovieList();
 });

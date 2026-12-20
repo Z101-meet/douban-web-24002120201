@@ -2,55 +2,110 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：music.html
-  创建时间：2026-12-14  最后修改：2026-12-14
-  大模型：DeepSeek-V4.1-Flash
-  说明：音乐频道（影视原声专辑榜、排序切换）
+  创建时间：2026-12-14  最后修改：2026-12-20
+  大模型：Kimi-K3.1-Pro
+  说明：豆瓣音乐频道首页（音乐人、新碟榜、分类浏览与音乐250）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣模仿 · 音乐频道：影视原声专辑榜单（赵国庆 24002120201）">
+  <meta name="description" content="豆瓣模仿 · 音乐频道：音乐人、新碟榜与豆瓣音乐250（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>音乐 · 影视原声 | 豆瓣 · 赵国庆 24002120201</title>
+  <title>豆瓣音乐 | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="music">
   <div id="zhao_header"></div>
 
-  <main class="zhao_main">
-    <section class="zhao_banner">
-      <div class="zhao_container zhao_banner_inner">
-        <nav class="zhao_breadcrumb">
-          <a href="index.html">首页</a><span>/</span><span>音乐</span>
-        </nav>
-        <h1 class="zhao_banner_title">音乐</h1>
-        <p class="zhao_banner_desc">豆瓣音乐频道的影视原声板块：按电影评分整理的原声专辑，点击专辑查看对应影片的条目页。</p>
-        <div class="zhao_banner_meta">已收录 <b id="zhao_album_count">--</b> 张原声专辑</div>
-      </div>
-    </section>
-
+  <main class="zhao_music_main">
     <div class="zhao_container">
-      <p class="zhao_channel_note">说明：本项目的音乐频道由电影数据生成「影视原声专辑」，用于还原豆瓣音乐频道的版式与浏览体验，专辑名、曲目数均为演示数据。</p>
+      <div class="zhao_music_layout">
+        <div class="zhao_music_content">
+          <a class="zhao_music_annual" href="#zhao_music_top250" aria-label="查看豆瓣音乐年度榜单">
+            <img src="images/music/banner-ms-01.jpg" alt="DOUBAN MUSIC OF THE YEAR 2025 豆瓣音乐年度榜单">
+          </a>
 
-      <section class="zhao_section">
-        <div class="zhao_section_head">
-          <h2 class="zhao_section_title">影视原声<small>按电影评分排序</small></h2>
-          <div class="zhao_tabs" id="zhao_album_tabs" role="tablist">
-            <button class="zhao_tab is_active" type="button" data-sort="rating" role="tab">评分最高</button>
-            <button class="zhao_tab" type="button" data-sort="hot" role="tab">热度最高</button>
-            <button class="zhao_tab" type="button" data-sort="latest" role="tab">最新收录</button>
-          </div>
+          <section class="zhao_music_section" id="zhao_music_artists">
+            <div class="zhao_music_section_head">
+              <div class="zhao_music_artist_tabs" id="zhao_artist_tabs" role="tablist">
+                <button class="is_active" type="button" data-artist-sort="popular" role="tab">本周流行音乐人</button>
+                <span>|</span>
+                <button type="button" data-artist-sort="rising" role="tab">上升最快音乐人</button>
+              </div>
+            </div>
+            <div class="zhao_artist_grid" id="zhao_artist_grid"></div>
+            <div class="zhao_music_slider_control">
+              <button type="button" id="zhao_artist_prev" aria-label="上一组音乐人">←</button>
+              <span></span>
+              <button type="button" id="zhao_artist_next" aria-label="下一组音乐人">→</button>
+            </div>
+          </section>
+
+          <section class="zhao_music_section" id="zhao_music_albums">
+            <div class="zhao_music_section_head zhao_music_album_head">
+              <h2>新碟榜</h2>
+              <nav class="zhao_music_album_tabs" id="zhao_album_tabs" aria-label="新碟榜分类">
+                <button class="is_active" type="button" data-sort="hot">最热</button><span>|</span>
+                <button type="button" data-sort="华语">华语</button><span>|</span>
+                <button type="button" data-sort="欧美">欧美</button><span>|</span>
+                <button type="button" data-sort="日韩">日韩</button><span>|</span>
+                <button type="button" data-sort="single">单曲</button>
+              </nav>
+              <span class="zhao_music_result_count"><b id="zhao_album_count">0</b> 张唱片</span>
+            </div>
+            <div class="zhao_music_album_grid" id="zhao_album_grid"></div>
+          </section>
         </div>
-        <div class="zhao_grid is_wide" id="zhao_album_grid">
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-          <div class="zhao_skeleton" style="height: 240px;"></div>
-        </div>
-      </section>
+
+        <aside class="zhao_music_aside">
+          <section class="zhao_music_categories" id="zhao_music_categories">
+            <h2>热门音乐人分类</h2>
+            <div class="zhao_music_category_grid">
+              <a href="music.html?genre=流行#zhao_music_artists">流行</a>
+              <a href="music.html?genre=轻音乐#zhao_music_artists">轻音乐</a>
+              <a href="music.html?genre=摇滚#zhao_music_artists">摇滚</a>
+              <a href="music.html?genre=古典#zhao_music_artists">古典</a>
+              <a href="music.html?genre=电子#zhao_music_artists">电子</a>
+              <a href="music.html?genre=世界音乐#zhao_music_artists">世界音乐</a>
+              <a href="music.html?genre=民谣#zhao_music_artists">民谣</a>
+              <a href="music.html?genre=说唱#zhao_music_artists">说唱</a>
+              <a href="music.html?genre=爵士#zhao_music_artists">爵士</a>
+              <a href="music.html?genre=原声#zhao_music_artists">原声</a>
+            </div>
+          </section>
+
+          <section class="zhao_music_top250" id="zhao_music_top250">
+            <div class="zhao_music_aside_head">
+              <h2>豆瓣音乐250</h2>
+              <a href="music.html?sort=rating#zhao_music_top250">更多</a>
+            </div>
+            <div class="zhao_music_top_grid" id="zhao_music_top_grid"></div>
+          </section>
+
+          <section class="zhao_music_contact">
+            <h2>联系我们 <a href="mailto:artists@douban.com">artists@douban.com</a></h2>
+            <ul class="zhao_music_contact_list">
+              <li><a href="https://site.douban.com/artists/" target="_blank" rel="noopener"><img src="images/music/contact-artist-site.png" alt=""><span>音乐人小站</span></a></li>
+              <li><a href="https://weibo.com/doubanartists" target="_blank" rel="noopener"><img src="images/music/contact-artist-weibo.png" alt=""><span>音乐人微博</span></a></li>
+              <li class="zhao_music_contact_wechat">
+                <button type="button" aria-label="查看音乐人微信二维码"><img src="images/music/contact-artist-wechat.png" alt=""><span>音乐人微信</span></button>
+                <div class="zhao_music_contact_qr"><img src="images/music/artist-wechat-qr.png" alt="音乐人微信二维码"></div>
+              </li>
+            </ul>
+            <ul class="zhao_music_contact_list">
+              <li><a href="fm.html"><img src="images/music/contact-fm-site.png" alt=""><span>FM小站</span></a></li>
+              <li><a href="https://weibo.com/doubanradio" target="_blank" rel="noopener"><img src="images/music/contact-fm-weibo.png" alt=""><span>FM微博</span></a></li>
+              <li class="zhao_music_contact_wechat">
+                <button type="button" aria-label="查看FM微信二维码"><img src="images/music/contact-fm-wechat.png" alt=""><span>FM微信</span></button>
+                <div class="zhao_music_contact_qr"><img src="images/music/fm-wechat-qr.jpg" alt="FM微信二维码"></div>
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <p class="zhao_music_note">音乐频道为课程演示页面，唱片与音乐人素材来自原站页面截图并已全部本地化；试听按钮仅演示交互，不提供在线音频服务。</p>
     </div>
   </main>
 

@@ -1,8 +1,8 @@
 /*
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_common.js（全站公共脚本）
- * 创建时间：2026-12-10  最后修改：2026-12-17
- * 大模型：DeepSeek-V4.1-Flash
+ * 创建时间：2026-12-10  最后修改：2026-12-20
+ * 大模型：Kimi-K3.1-Pro
  * 说明：豆瓣 PC 端模仿项目公共脚本。职责：
  *       1. zhaoRequest() 统一请求封装（自动携带 token、统一处理 401、失败回退静态数据）
  *       2. 登录态工具（token / 用户信息读写、退出登录）
@@ -197,14 +197,26 @@ async function zhaoStaticMovieList(zhaoParams = {}) {
   const zhaoPage = Number(zhaoParams.page) || 1;
   const zhaoSize = Number(zhaoParams.size) || 8;
   const zhaoGenre = (zhaoParams.genre || '').trim();
+  const zhaoRegion = (zhaoParams.region || '').trim();
   const zhaoSorter = {
     latest: (a, b) => String(b.created_at).localeCompare(String(a.created_at)),
     rating: (a, b) => b.rating - a.rating,
-    hot: (a, b) => b.rating_count - a.rating_count
+    hot: (a, b) => b.rating_count - a.rating_count,
+    cold: (a, b) => a.rating_count - b.rating_count || b.rating - a.rating
   };
   let zhaoList = zhaoData.list.slice();
   if (zhaoGenre) {
     zhaoList = zhaoList.filter((zhaoItem) => String(zhaoItem.genres).includes(zhaoGenre));
+  }
+  if (zhaoRegion) {
+    const zhaoRegionMap = {
+      华语: ['中国', '香港', '台湾'],
+      欧美: ['美国', '英国', '法国', '德国', '意大利'],
+      韩国: ['韩国'],
+      日本: ['日本']
+    };
+    const zhaoRegions = zhaoRegionMap[zhaoRegion] || [zhaoRegion];
+    zhaoList = zhaoList.filter((zhaoItem) => zhaoRegions.some((zhaoName) => String(zhaoItem.region).includes(zhaoName)));
   }
   zhaoList.sort(zhaoSorter[zhaoParams.sort] || zhaoSorter.latest);
   return zhaoStaticPage(zhaoList, zhaoPage, zhaoSize);
@@ -705,6 +717,12 @@ const ZHAO_ICON_SPRITE = `
   <symbol id="zhao-icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20.5 12a8.5 8.5 0 1 1-3-6.5"></path><path d="M20.5 3.5V9H15"></path>
   </symbol>
+  <symbol id="zhao-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M12 5v14M5 12h14"></path>
+  </symbol>
+  <symbol id="zhao-icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+    <rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M3.4 6.2 12 12.6l8.6-6.4"></path>
+  </symbol>
 </svg>`;
 
 /** 注入图标 sprite（每个页面只需一次） */
@@ -744,19 +762,76 @@ function zhaoRenderHeader() {
     return;
   }
 
-  const zhaoNavHtml = ZHAO_NAV_ITEMS.map((zhaoItem) => {
+  const zhaoIsHomePage = ZHAO_PAGE === 'home';
+  const zhaoIsBookPage = ZHAO_PAGE === 'book';
+  const zhaoIsMoviePage = ['movie', 'movie-detail'].includes(ZHAO_PAGE);
+  const zhaoIsMusicPage = ZHAO_PAGE === 'music';
+  const zhaoIsPodcastPage = ZHAO_PAGE === 'podcast';
+  const zhaoIsGamePage = ZHAO_PAGE === 'game';
+  const zhaoIsCityPage = ZHAO_PAGE === 'city';
+  const zhaoIsGroupPage = ZHAO_PAGE === 'group';
+  // 豆品频道自带二级导航，页头只保留顶部深色工具条
+  const zhaoIsShopPage = ZHAO_PAGE === 'shop';
+  const zhaoHomeNavItems = [
+    { key: 'home', text: '首页', href: 'home.html' },
+    { key: 'profile', text: '我的豆瓣', href: 'profile.html' },
+    { key: 'discover', text: '浏览发现', href: 'movie.html' },
+    { key: 'topics', text: '话题广场', href: 'group.html' }
+  ];
+  const zhaoBookNavItems = [
+    { key: 'my-book', text: '我读', href: 'profile.html' },
+    { key: 'feed', text: '动态', href: 'home.html' },
+    { key: 'guess', text: '豆瓣猜', href: 'book.html?sort=hot' },
+    { key: 'categories', text: '分类浏览', href: '#zhao_book_categories' },
+    { key: 'cart', text: '购书单', href: 'profile.html#favorite' },
+    { key: 'ebook', text: '电子图书', href: 'search.html?kw=电子图书&type=book' },
+    { key: 'annual', text: '2026年度榜单', href: 'book.html?sort=rating' },
+    { key: 'report', text: '2025年度报告', href: 'book.html?sort=latest' }
+  ];
+  const zhaoMovieNavItems = [
+    { key: 'mine', text: '我看', href: 'profile.html' },
+    { key: 'news', text: '影讯&购票', href: 'explore.html?sort=latest' },
+    { key: 'choose', text: '选电影', href: 'explore.html' },
+    { key: 'tv', text: '选剧集', href: 'movie.html#zhao_tv_section' },
+    { key: 'rank', text: '排行榜', href: 'movie.html#zhao_movie_rank' },
+    { key: 'reviews', text: '影评', href: 'movie.html#zhao_movie_reviews' },
+    { key: 'annual', text: '2025年度榜单', href: 'explore.html?sort=rating' },
+    { key: 'report', text: '2025年度报告', href: 'profile.html' }
+  ];
+  const zhaoMusicNavItems = [
+    { key: 'artists', text: '音乐人', href: 'music.html#zhao_music_artists' },
+    { key: 'rank', text: '排行榜', href: 'music.html#zhao_music_albums' },
+    { key: 'categories', text: '分类浏览', href: 'music.html#zhao_music_categories' },
+    { key: 'reviews', text: '乐评', href: 'search.html?kw=音乐' },
+    { key: 'fm', text: '豆瓣FM', href: 'fm.html' },
+    { key: 'playlist', text: '歌单', href: 'music.html#zhao_music_top250' },
+    { key: 'annual', text: '2025年度榜单', href: 'music.html#zhao_music_top250' }
+  ];
+  const zhaoGameNavItems = [
+    { key: 'my-game', text: '我玩', href: 'profile.html' },
+    { key: 'discover', text: '发现', href: 'game.html' },
+    { key: 'hot', text: '热门', href: 'game.html#zhao_game_hot' },
+    { key: 'top', text: '高分', href: 'game.html#zhao_game_top' }
+  ];
+  const zhaoCurrentNavItems = zhaoIsHomePage ? zhaoHomeNavItems : (zhaoIsBookPage ? zhaoBookNavItems : (zhaoIsMoviePage ? zhaoMovieNavItems : (zhaoIsMusicPage ? zhaoMusicNavItems : (zhaoIsGamePage ? zhaoGameNavItems : ZHAO_NAV_ITEMS))));
+  const zhaoNavHtml = zhaoCurrentNavItems.map((zhaoItem) => {
     const zhaoActive = zhaoItem.key === ZHAO_PAGE ? ' is_active' : '';
     return `<a class="zhao_nav_link${zhaoActive}" href="${zhaoItem.href}">${zhaoItem.text}</a>`;
   }).join('');
 
-  // 顶部深色工具条：对齐豆瓣 PC 端的频道入口顺序（读书 / 电影 / 音乐 / 同城 / 小组）
+  // 顶部深色工具条：按豆瓣原站顺序展示频道标题，未单独建站的频道复用现有演示页面
   const ZHAO_TOPBAR_ITEMS = [
-    { key: 'book', text: '豆瓣读书', href: 'book.html' },
-    { key: 'movie', text: '豆瓣电影', href: 'movie.html' },
-    { key: 'music', text: '豆瓣音乐', href: 'music.html' },
-    { key: 'city', text: '豆瓣同城', href: 'city.html' },
-    { key: 'group', text: '豆瓣小组', href: 'group.html' },
-    { key: 'ai', text: 'AI 助手', href: 'ai.html' }
+    { key: 'book', text: '读书', href: 'book.html' },
+    { key: 'movie', text: '电影', href: 'movie.html' },
+    { key: 'music', text: '音乐', href: 'music.html' },
+    { key: 'podcast', text: '播客', href: 'podcast.html' },
+    { key: 'game', text: '游戏', href: 'game.html' },
+    { key: 'city', text: '同城', href: 'city.html' },
+    { key: 'group', text: '小组', href: 'group.html' },
+    { key: 'read', text: '阅读', href: 'read.html' },
+    { key: 'fm', text: 'FM', href: 'fm.html' },
+    { key: 'time', text: '时间', href: 'time.html' },
+    { key: 'shop', text: '豆品', href: 'market.html' }
   ];
   const zhaoTopbarHtml = ZHAO_TOPBAR_ITEMS.map((zhaoItem) => {
     const zhaoActive = zhaoItem.key === ZHAO_PAGE ? ' class="is_active"' : '';
@@ -789,38 +864,132 @@ function zhaoRenderHeader() {
       <a class="zhao_user_link is_primary" href="register.html">注册</a>`;
   }
 
+  // 各频道页头共享同一骨架，只替换 logo、搜索框、榜单入口和频道导航
+  const zhaoLogoHtml = zhaoIsHomePage ? `
+    <a class="zhao_logo" href="home.html" aria-label="豆瓣主站首页">
+      <span class="zhao_logo_text zhao_home_logo_text"><b>豆瓣</b><span>douban</span></span>
+    </a>` : (zhaoIsBookPage ? `
+    <a class="zhao_logo" href="book.html" aria-label="豆瓣读书首页">
+      <span class="zhao_logo_text zhao_book_logo_text">豆瓣读书</span>
+    </a>` : (zhaoIsMoviePage ? `
+    <a class="zhao_logo" href="movie.html" aria-label="豆瓣电影首页">
+      <span class="zhao_logo_text zhao_movie_logo_text">豆瓣电影</span>
+    </a>` : (zhaoIsMusicPage ? `
+    <a class="zhao_logo" href="music.html" aria-label="豆瓣音乐首页">
+      <span class="zhao_logo_text zhao_music_logo_text">豆瓣音乐</span>
+    </a>` : (zhaoIsPodcastPage ? `
+    <a class="zhao_logo" href="podcast.html" aria-label="豆瓣播客首页">
+      <span class="zhao_logo_text zhao_podcast_logo_text">豆瓣播客</span>
+    </a>` : (zhaoIsGamePage ? `
+    <a class="zhao_logo" href="game.html" aria-label="豆瓣游戏首页">
+      <span class="zhao_logo_text zhao_game_logo_text">豆瓣游戏</span>
+    </a>` : (zhaoIsCityPage ? `
+    <a class="zhao_logo" href="city.html" aria-label="豆瓣同城首页">
+      <span class="zhao_logo_text zhao_city_logo_text">豆瓣同城</span>
+    </a>
+    <select class="zhao_city_select" id="zhao_city_select" aria-label="选择城市">
+      <option value="辽阳">辽阳</option><option value="北京">北京</option><option value="上海">上海</option><option value="沈阳">沈阳</option>
+    </select>
+    <nav class="zhao_city_top_links" aria-label="同城频道导航"><a href="#zhao_city_hot">近期活动</a><a href="#zhao_city_organizers">主办方</a><a href="#zhao_city_section_drama">舞台剧</a><a href="profile.html">我的同城</a></nav>
+    ` : (zhaoIsGroupPage ? `
+    <a class="zhao_logo" href="group.html" aria-label="豆瓣小组首页"><span class="zhao_logo_text zhao_group_logo_text">豆瓣小组</span></a>
+    <nav class="zhao_group_top_links" aria-label="小组频道导航"><a href="group.html">我的小组</a><a href="group.html?view=explore">讨论精选</a><a href="group.html?view=hot">热门小组</a></nav>
+    ` : `
+    <a class="zhao_logo" href="movie.html" aria-label="豆瓣电影首页">
+      <span class="zhao_logo_mark">豆</span>
+      <span class="zhao_logo_text"><b>豆瓣</b>电影</span>
+    </a>`)))))));
+  const zhaoSearchHtml = zhaoIsBookPage ? `
+    <input type="hidden" name="type" value="book">
+    <input type="search" name="kw" placeholder="书名、作者、ISBN" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsMoviePage ? `
+    <input type="search" name="kw" placeholder="搜索电影、电视剧、综艺、影人" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsMusicPage ? `
+    <input type="search" name="kw" placeholder="唱片名、表演者、条码、ISRC" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsPodcastPage ? `
+    <input type="search" name="kw" placeholder="搜索播客节目" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsGamePage ? `
+    <input type="search" name="kw" placeholder="搜索游戏" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsCityPage ? `
+    <input type="search" name="kw" placeholder="活动 / 舞台剧 / 地点" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : (zhaoIsGroupPage ? `
+    <input type="search" name="kw" placeholder="小组、讨论" autocomplete="off">
+    <button class="zhao_search_submit" type="submit" aria-label="搜索">${zhaoIcon('search')}</button>` : `
+    ${zhaoIcon('search')}
+    <input type="search" name="kw" placeholder="${zhaoIsHomePage ? '搜索你感兴趣的内容和人' : '搜索电影、电视剧、影人'}" autocomplete="off">`))))));
+  let zhaoPromoHtml = ZHAO_PAGE === 'movie' ? `
+    <a class="zhao_header_promo zhao_movie_annual_promo" href="explore.html?sort=rating" aria-label="2025 豆瓣年度电影榜单">
+      <img src="images/banner/annual-movie-2025.png" alt="2025 豆瓣年度电影榜单">
+    </a>` : (zhaoIsHomePage || zhaoIsMoviePage || zhaoIsMusicPage || zhaoIsPodcastPage || zhaoIsGamePage || zhaoIsCityPage || zhaoIsGroupPage ? '' : (zhaoIsBookPage ? `
+    <a class="zhao_header_promo zhao_book_promo" href="book.html?sort=rating" aria-label="2026 豆瓣年度读书榜单">
+      <img src="images/banner/banner-bk-02.jpg" alt="2026 豆瓣年度读书榜单">
+    </a>` : `
+    <a class="zhao_header_promo" href="movie.html?sort=rating">${zhaoIcon('star')}2026 年度电影榜单</a>`));
+  if (ZHAO_PAGE === 'music') {
+    zhaoPromoHtml = `
+    <a class="zhao_header_promo zhao_music_annual_promo" href="music.html?sort=rating#zhao_music_top250" aria-label="2025 豆瓣年度音乐榜单">
+      <img src="images/banner/annual-music-2025.png" alt="2025 豆瓣年度音乐榜单">
+    </a>`;
+  }
+  const zhaoNavbarHtml = zhaoIsHomePage || zhaoIsPodcastPage || zhaoIsCityPage || zhaoIsGroupPage ? '' : `
+    <div class="zhao_navbar">
+      <div class="zhao_container zhao_navbar_inner">
+        <nav class="zhao_nav" aria-label="频道导航">${zhaoNavHtml}</nav>
+      </div>
+    </div>`;
+
   zhaoHost.innerHTML = `
     <div class="zhao_topbar">
       <div class="zhao_container zhao_topbar_inner">
-        <nav class="zhao_topbar_links" aria-label="频道导航">${zhaoTopbarHtml}</nav>
+        <div class="zhao_topbar_left">
+          <a class="zhao_topbar_logo" href="home.html" aria-label="豆瓣主站首页">豆瓣</a>
+          <nav class="zhao_topbar_links" aria-label="频道导航">${zhaoTopbarHtml}</nav>
+        </div>
         <div class="zhao_topbar_right">${zhaoUserHtml}</div>
       </div>
     </div>
-    <header class="zhao_header">
+    ${zhaoIsShopPage || ZHAO_PAGE === 'time' ? '' : `<div class="zhao_header${zhaoIsHomePage ? ' is_home' : ''}${zhaoIsBookPage ? ' is_book' : ''}${zhaoIsMoviePage ? ' is_movie' : ''}${zhaoIsMusicPage ? ' is_music' : ''}${zhaoIsPodcastPage ? ' is_podcast' : ''}${zhaoIsGamePage ? ' is_game' : ''}${zhaoIsCityPage ? ' is_city' : ''}${zhaoIsGroupPage ? ' is_group' : ''}">
       <div class="zhao_container zhao_header_inner">
-        <a class="zhao_logo" href="index.html" aria-label="豆瓣电影首页">
-          <span class="zhao_logo_text">豆瓣电影</span>
-          <span class="zhao_logo_sub">zhao</span>
-        </a>
-        <form class="zhao_header_search" id="zhao_header_search" action="search.html" method="get">
-          ${zhaoIcon('search')}
-          <input type="search" name="kw" placeholder="搜索电影、电视剧、影人" autocomplete="off">
-        </form>
-        <a class="zhao_header_promo" href="movie.html?sort=rating">${zhaoIcon('star')}2026 年度电影榜单</a>
-        <nav class="zhao_nav" aria-label="主站导航">${zhaoNavHtml}</nav>
+        ${zhaoLogoHtml}
+        ${zhaoIsHomePage ? `<nav class="zhao_nav zhao_home_nav" aria-label="主站导航">${zhaoNavHtml}</nav>` : ''}
+        <form class="zhao_header_search" id="zhao_header_search" action="search.html" method="get">${zhaoSearchHtml}</form>
+        ${zhaoPromoHtml}
       </div>
-    </header>`;
+      ${zhaoNavbarHtml}
+    </div>`}`;
 
   const zhaoSearchForm = document.getElementById('zhao_header_search');
   if (zhaoSearchForm) {
     zhaoSearchForm.addEventListener('submit', (zhaoEvent) => {
       zhaoEvent.preventDefault();
-      const zhaoKeyword = zhaoSearchForm.querySelector('input').value.trim();
-      if (!zhaoKeyword) {
+      const zhaoKeyword = (zhaoSearchForm.querySelector('input[name="kw"]') || {}).value;
+      if (!zhaoKeyword || !zhaoKeyword.trim()) {
         zhaoToast('请输入搜索关键词', 'error');
         return;
       }
-      window.location.href = `search.html?kw=${encodeURIComponent(zhaoKeyword)}`;
+      const zhaoSearchType = zhaoIsBookPage ? '&type=book' : '';
+      if (zhaoIsMusicPage) {
+        window.location.href = `music.html?kw=${encodeURIComponent(zhaoKeyword.trim())}#zhao_music_albums`;
+        return;
+      }
+      if (zhaoIsPodcastPage) {
+        window.location.href = `podcast.html?kw=${encodeURIComponent(zhaoKeyword.trim())}#zhao_podcast_recommend`;
+        return;
+      }
+      if (zhaoIsGamePage) {
+        window.location.href = `game.html?kw=${encodeURIComponent(zhaoKeyword.trim())}#zhao_game_hot`;
+        return;
+      }
+      if (zhaoIsCityPage) {
+        window.location.href = `city.html?kw=${encodeURIComponent(zhaoKeyword.trim())}#zhao_city_results`;
+        return;
+      }
+      if (zhaoIsGroupPage) {
+        const zhaoGroupView = new URLSearchParams(window.location.search).get('view') === 'explore' ? 'view=explore&' : '';
+        window.location.href = `group.html?${zhaoGroupView}kw=${encodeURIComponent(zhaoKeyword.trim())}`;
+        return;
+      }
+      window.location.href = `search.html?kw=${encodeURIComponent(zhaoKeyword.trim())}${zhaoSearchType}`;
     });
   }
 
@@ -1118,4 +1287,9 @@ document.addEventListener('DOMContentLoaded', () => {
   zhaoInitBackTop();
   zhaoInitReveal();
   zhaoInitChat();
+  /* 合作联系网址统一指向本服务器关于页，本地与线上部署自动适配 */
+  document.querySelectorAll('.zhao_contact_url').forEach((zhaoLink) => {
+    zhaoLink.href = 'about.html';
+    zhaoLink.textContent = `${window.location.origin}/about.html`;
+  });
 });

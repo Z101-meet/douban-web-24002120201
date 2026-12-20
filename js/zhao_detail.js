@@ -1,8 +1,8 @@
 /*
  * 姓名：赵国庆  学号：24002120201
  * 文件：js/zhao_detail.js（电影 / 图书详情页共用脚本）
- * 创建时间：2026-12-14
- * 大模型：DeepSeek-V4.1-Flash
+ * 创建时间：2026-12-14  最后修改：2026-12-18
+ * 大模型：Kimi-K3.1-Pro
  * 说明：详情页通用逻辑，通过 body[data-type] 区分电影与图书。职责：
  *       1. 读取 URL 中的 id，调用详情接口渲染海报、评分、主创信息与简介
  *       2. 评分分布直方图（5→1 星人数与占比）
@@ -71,8 +71,43 @@ function zhaoRenderDetail(zhaoData) {
         zhaoMetaRow('片长', zhaoData.duration ? `${zhaoData.duration} 分钟` : '')
       ].join('');
 
-  zhaoCard.innerHTML = `
-    <div class="zhao_detail_poster${zhaoIsBook ? ' is_book' : ''}">
+  if (!zhaoIsBook) {
+    zhaoCard.innerHTML = `
+      <div class="zhao_detail_heading">
+        <h1 class="zhao_detail_title">${zhaoEscape(zhaoData.title)}</h1>
+        <p class="zhao_detail_original">${zhaoEscape(zhaoData.original_title || '')}</p>
+      </div>
+      <div class="zhao_detail_main">
+        <div class="zhao_detail_poster">
+          <img src="${zhaoEscape(zhaoData.cover)}" alt="${zhaoEscape(zhaoData.title)}海报">
+        </div>
+        <div class="zhao_detail_info">
+          <div class="zhao_detail_meta">${zhaoMeta}</div>
+          <div class="zhao_detail_actions">
+            <div class="zhao_mark_group" id="zhao_mark_group">
+              ${['wish', 'doing', 'done'].map((zhaoKey) => `<button class="zhao_mark_btn" type="button" data-mark="${zhaoKey}">${ZHAO_MARK_LABELS.movie[zhaoKey]}</button>`).join('')}
+            </div>
+            <button class="zhao_btn" type="button" id="zhao_fav_btn">${zhaoIcon('heart')}加入收藏</button>
+            <button class="zhao_btn is_plain" type="button" id="zhao_detail_write">${zhaoIcon('edit')}写短评</button>
+          </div>
+        </div>
+        <aside class="zhao_detail_rating_side">
+          <div class="zhao_detail_rating">
+            <span class="zhao_rating_score">${zhaoRating}<small>/10</small></span>
+            <div>
+              <div class="zhao_rating_stars">${zhaoStars(zhaoData.rating)}</div>
+              <div class="zhao_rating_info">${zhaoFormatCount(zhaoData.rating_count)} 人评价 · <span id="zhao_review_total">${zhaoData.review_count}</span> 条短评 · <span id="zhao_fav_count">${zhaoData.favorite_count}</span> 人收藏</div>
+            </div>
+          </div>
+          <div class="zhao_rating_dist" id="zhao_rating_dist">
+            <div class="zhao_rating_dist_head"><span>评分分布</span><small>统计中…</small></div>
+          </div>
+        </aside>
+      </div>
+      <p class="zhao_detail_summary"><strong>剧情简介</strong>${zhaoEscape(zhaoData.summary)}</p>`;
+  } else {
+    zhaoCard.innerHTML = `
+    <div class="zhao_detail_poster is_book">
       <img src="${zhaoEscape(zhaoData.cover)}" alt="${zhaoEscape(zhaoData.title)}${zhaoIsBook ? '封面' : '海报'}">
     </div>
     <div class="zhao_detail_info">
@@ -98,6 +133,7 @@ function zhaoRenderDetail(zhaoData) {
         <button class="zhao_btn is_plain" type="button" id="zhao_detail_write">${zhaoIcon('edit')}写短评</button>
       </div>
     </div>`;
+  }
 
   document.getElementById('zhao_detail_write').addEventListener('click', zhaoOpenReviewForm);
   zhaoUpdateCrumb(zhaoData.title);
@@ -425,9 +461,9 @@ const ZHAO_STILL_COUNT = 6;
 const zhaoStillState = { list: [], index: 0 };
 let zhaoModalBound = false;
 
-/** 剧照文件路径：images/still/mv-序号-第几张.svg（本地 SVG 素材） */
+/** 剧照文件路径：images/still/mv-序号-第几张.jpg（豆瓣真实剧照，缺失时回退同序号 SVG） */
 function zhaoStillSrc(zhaoIndex) {
-  return `images/still/mv-${String(zhaoDetailState.id).padStart(2, '0')}-${zhaoIndex}.svg`;
+  return `images/still/mv-${String(zhaoDetailState.id).padStart(2, '0')}-${zhaoIndex}.jpg`;
 }
 
 function zhaoRenderStills() {
@@ -454,6 +490,12 @@ function zhaoRenderStills() {
   // 新增的电影没有对应剧照素材时，自动移除空位；全部加载失败则隐藏整块
   zhaoGrid.querySelectorAll('.zhao_still_item img').forEach((zhaoImg) => {
     zhaoImg.addEventListener('error', () => {
+      // 真实剧照缺失时先回退到同序号 SVG 占位图，仍失败才移除该空位
+      if (!zhaoImg.dataset.zhaoFallback) {
+        zhaoImg.dataset.zhaoFallback = 'true';
+        zhaoImg.src = zhaoImg.src.replace(/\.jpg$/, '.svg');
+        return;
+      }
       const zhaoBtn = zhaoImg.closest('.zhao_still_item');
       if (zhaoBtn) {
         zhaoBtn.remove();
@@ -602,9 +644,9 @@ function zhaoRenderRelated(zhaoList) {
         <a class="zhao_movie_card zhao_reveal" href="movie-detail.html?id=${zhaoItem.movie_id}" style="transition-delay: ${zhaoIndex * 40}ms">
           <div class="zhao_movie_poster">
             <img src="${zhaoEscape(zhaoItem.cover)}" alt="${zhaoEscape(zhaoItem.title)}海报" loading="lazy">
-            <span class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</span>
           </div>
           <h3 class="zhao_movie_title">${zhaoEscape(zhaoItem.title)}</h3>
+          <p class="zhao_movie_rating">${Number(zhaoItem.rating).toFixed(1)}</p>
           <p class="zhao_movie_meta">${zhaoEscape(zhaoItem.year)}</p>
         </a>`;
     })

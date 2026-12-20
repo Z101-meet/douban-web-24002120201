@@ -1,8 +1,8 @@
 /*
  * 姓名：赵国庆  学号：24002120201
  * 文件：routes/movie-routes.js
- * 创建时间：2026-12-14
- * 大模型：DeepSeek-V4.1-Flash
+ * 创建时间：2026-12-14  最后修改：2026-12-18
+ * 大模型：Kimi-K3.1-Pro
  * 说明：电影前台接口 —— 列表（分页 + 分类筛选 + 排序）、详情（按 id）、搜索（关键词）。
  *       路径：/api/movies/list、/api/movies/detail、/api/movies/search
  */
@@ -17,10 +17,12 @@ router.get('/list', (req, res) => {
   const db = zhaoGetDb();
   const { page, size, offset } = zhaoParsePage(req.query);
   const genre = (req.query.genre || '').trim();
+  const region = (req.query.region || '').trim();
   const sortMap = {
     latest: 'created_at DESC',
     rating: 'rating DESC',
-    hot: 'rating_count DESC'
+    hot: 'rating_count DESC',
+    cold: 'rating_count ASC, rating DESC'
   };
   const orderBy = sortMap[req.query.sort] || sortMap.latest;
 
@@ -29,6 +31,17 @@ router.get('/list', (req, res) => {
   if (genre) {
     where += ' AND genres LIKE ?';
     params.push(`%${genre}%`);
+  }
+  if (region) {
+    const regionMap = {
+      华语: ['中国', '香港', '台湾'],
+      欧美: ['美国', '英国', '法国', '德国', '意大利'],
+      韩国: ['韩国'],
+      日本: ['日本']
+    };
+    const regions = regionMap[region] || [region];
+    where += ` AND (${regions.map(() => 'region LIKE ?').join(' OR ')})`;
+    regions.forEach((name) => params.push(`%${name}%`));
   }
 
   const total = db.prepare(`SELECT COUNT(*) AS c FROM zhao_movies WHERE ${where}`).get(...params).c;

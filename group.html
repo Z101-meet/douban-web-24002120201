@@ -2,49 +2,181 @@
 <!--
   姓名：赵国庆  学号：24002120201
   文件：group.html
-  创建时间：2026-12-14  最后修改：2026-12-14
+  创建时间：2026-12-14  最后修改：2026-12-20
   大模型：DeepSeek-V4.1-Flash
-  说明：小组频道（讨论小组列表与最新话题）
+  说明：豆瓣小组频道首页（讨论精选、我的小组讨论、小组分类与小组日榜）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="豆瓣模仿 · 小组频道：影视与读书讨论小组（赵国庆 24002120201）">
+  <meta name="description" content="豆瓣模仿 · 小组频道：讨论精选与热门小组（赵国庆 24002120201）">
   <meta name="author" content="赵国庆 24002120201">
-  <title>小组 · 影视读书讨论 | 豆瓣 · 赵国庆 24002120201</title>
+  <title>讨论精选（豆瓣） | 赵国庆 24002120201</title>
   <link rel="stylesheet" href="css/zhaoguoqing.css">
 </head>
 <body data-page="group">
   <div id="zhao_header"></div>
 
-  <main class="zhao_main">
-    <section class="zhao_banner">
-      <div class="zhao_container zhao_banner_inner">
-        <nav class="zhao_breadcrumb">
-          <a href="index.html">首页</a><span>/</span><span>小组</span>
-        </nav>
-        <h1 class="zhao_banner_title">小组</h1>
-        <p class="zhao_banner_desc">影迷与书友的讨论小组，围绕一部片、一本书聊细节与幕后，点话题可以在全站搜索里找同主题条目。</p>
-        <div class="zhao_banner_meta">共 <b id="zhao_group_count">--</b> 个小组</div>
-      </div>
-    </section>
-
+  <main class="zhao_group_main">
     <div class="zhao_container">
-      <p class="zhao_channel_note">说明：小组成员数、话题与回应数均为演示数据，用于还原豆瓣小组频道的列表版式。</p>
+      <section class="zhao_group_welcome" id="zhao_group_welcome">
+        <h1>欢迎来到豆瓣小组，淋雨季</h1>
+        <p class="zhao_group_welcome_intro">加入一些小组来定制你的小组首页。我们为你推荐了一些，按分类选择你感兴趣的加入，试试看！</p>
+        <div class="zhao_group_welcome_tabs" id="zhao_group_welcome_tabs" role="tablist">
+          <button class="is_active" type="button" data-welcome-category="兴趣"><b>兴趣</b><span>旅行 摄影 影视 ...</span></button>
+          <button type="button" data-welcome-category="生活"><b>生活</b><span>健康 美食 宠物 ...</span></button>
+          <button type="button" data-welcome-category="购物"><b>购物</b><span>淘宝 二手 团购 ...</span></button>
+          <button type="button" data-welcome-category="社会"><b>社会</b><span>求职 租房 励志 ...</span></button>
+          <button type="button" data-welcome-category="艺术"><b>艺术</b><span>设计 手工 展览 ...</span></button>
+          <button type="button" data-welcome-category="学术"><b>学术</b><span>人文 社科 自然 ...</span></button>
+          <button type="button" data-welcome-category="情感"><b>情感</b><span>恋爱 心情 心理学 ...</span></button>
+          <button type="button" data-welcome-category="闲聊"><b>闲聊</b><span>吐槽 笑话 直播 ...</span></button>
+        </div>
+        <div class="zhao_group_welcome_grid" id="zhao_group_welcome_grid"></div>
+        <div class="zhao_group_welcome_status">
+          <span id="zhao_group_joined_count">已加入0个小组</span>
+          <button id="zhao_group_finish" type="button" disabled>完成，进入我的小组</button>
+        </div>
+      </section>
 
-      <div class="zhao_group_list" id="zhao_group_list">
-        <div class="zhao_skeleton" style="height: 190px;"></div>
-        <div class="zhao_skeleton" style="height: 190px;"></div>
-        <div class="zhao_skeleton" style="height: 190px;"></div>
-        <div class="zhao_skeleton" style="height: 190px;"></div>
+      <div class="zhao_group_layout" id="zhao_group_explore" hidden>
+        <section class="zhao_group_discussions">
+          <h1>讨论精选</h1>
+          <div class="zhao_topic_list" id="zhao_topic_list"></div>
+          <nav class="zhao_group_pagination" id="zhao_group_pagination" aria-label="讨论分页"></nav>
+        </section>
+
+        <aside class="zhao_group_aside" id="zhao_group_explore_aside">
+          <section class="zhao_group_categories">
+            <h2>小组分类</h2>
+            <div class="zhao_group_category_links" id="zhao_group_category_links">
+              <button class="is_active" type="button" data-group-category="全部">全部</button>
+              <button type="button" data-group-category="新组">新组</button>
+              <button type="button" data-group-category="追剧">追剧</button>
+              <button type="button" data-group-category="书影音">书影音</button>
+              <button type="button" data-group-category="人文">人文</button>
+              <button type="button" data-group-category="闲趣">闲趣</button>
+              <button type="button" data-group-category="兴趣">兴趣</button>
+              <button type="button" data-group-category="生活">生活</button>
+              <button type="button" data-group-category="美食">美食</button>
+              <button type="button" data-group-category="家居">家居</button>
+              <button type="button" data-group-category="体育运动">体育运动</button>
+              <button type="button" data-group-category="宠物">宠物</button>
+              <button type="button" data-group-category="艺术">艺术</button>
+              <button type="button" data-group-category="科技">科技</button>
+              <button type="button" data-group-category="情感">情感</button>
+              <button type="button" data-group-category="科学自然">科学自然</button>
+              <button type="button" data-group-category="学习">学习</button>
+              <button type="button" data-group-category="校园">校园</button>
+              <button type="button" data-group-category="ACG">ACG</button>
+              <button type="button" data-group-category="职场">职场</button>
+              <button type="button" data-group-category="理财">理财</button>
+            </div>
+          </section>
+
+          <section class="zhao_group_ranking">
+            <h2>小组日榜</h2>
+            <div class="zhao_group_rank_list" id="zhao_group_rank_list"></div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="zhao_group_mine" id="zhao_group_mine" hidden>
+        <section class="zhao_group_mine_main">
+          <h1>我的小组讨论</h1>
+          <div class="zhao_group_mine_list" id="zhao_group_mine_list"></div>
+          <nav class="zhao_group_mine_pagination" id="zhao_group_mine_pagination" aria-label="我的小组讨论分页"></nav>
+        </section>
+
+        <aside class="zhao_group_mine_aside">
+          <section class="zhao_group_mine_profile">
+            <img src="images/avatar/avatar-default.svg" alt="我的头像">
+            <div>
+              <a class="zhao_group_mine_name" href="group.html?view=explore">我的小组主页</a>
+              <p><a href="group.html?view=explore">发起(0)</a><a href="group.html?view=mine">回复(0)</a></p>
+            </div>
+          </section>
+
+          <section class="zhao_group_mine_visited">
+            <div class="zhao_group_mine_subhead"><h2>常去的小组</h2><a href="group.html?view=explore">&gt; 全部</a></div>
+            <a class="zhao_group_mine_group" href="group.html?view=explore">
+              <img src="images/group/group-gr-06.jpg" alt="七十年代小组">
+              <span><b>七十年代</b><em>没起床</em></span>
+            </a>
+          </section>
+
+          <a class="zhao_group_mine_create" href="about.html">＋申请创建小组</a>
+
+          <div class="zhao_group_mine_links">
+            <a href="about.html"><img src="images/music/contact-artist-weibo.png" alt="">豆瓣小组在微博</a>
+            <a href="mailto:groups@douban.com"><span class="zhao_group_mine_mail" aria-hidden="true">✉</span>联系 groups@douban.com</a>
+          </div>
+
+          <a class="zhao_group_mine_ad" href="about.html">
+            <img src="images/movie/ad-doupin-red.jpg" alt="豆瓣豆品广告">
+            <span class="zhao_group_mine_ad_text">豆瓣豆品｜2027，小羊肖恩陪你看经典电影</span>
+            <span class="zhao_group_mine_ad_foot"><b>豆瓣豆品</b><i>广告</i></span>
+          </a>
+
+          <a class="zhao_group_mine_ad" href="about.html">
+            <img src="images/game/hot-gm-01.jpg" alt="游戏广告">
+            <span class="zhao_group_mine_ad_text"><b>爽服！300倍攻速，888%爆率…</b>超变打金传奇</span>
+            <span class="zhao_group_mine_ad_foot"><b>超变打金传奇</b><span class="zhao_group_mine_ad_btn">查看详情</span><i>广告</i></span>
+          </a>
+        </aside>
+      </div>
+      <div class="zhao_group_hot" id="zhao_group_hot" hidden>
+        <section class="zhao_group_hot_main">
+          <h1>热门小组</h1>
+          <div class="zhao_group_hot_list" id="zhao_group_hot_list"></div>
+        </section>
+
+        <aside class="zhao_group_hot_aside">
+          <section class="zhao_group_categories">
+            <h2>小组分类</h2>
+            <div class="zhao_group_category_links">
+              <a href="group.html?view=explore">新组</a>
+              <a href="group.html?view=explore">追剧</a>
+              <a href="group.html?view=explore">书影音</a>
+              <a href="group.html?view=explore">人文</a>
+              <a href="group.html?view=explore">闲趣</a>
+              <a href="group.html?view=explore">兴趣</a>
+              <a href="group.html?view=explore">生活</a>
+              <a href="group.html?view=explore">美食</a>
+              <a href="group.html?view=explore">家居</a>
+              <a href="group.html?view=explore">体育运动</a>
+              <a href="group.html?view=explore">宠物</a>
+              <a href="group.html?view=explore">艺术</a>
+              <a href="group.html?view=explore">科技</a>
+              <a href="group.html?view=explore">情感</a>
+              <a href="group.html?view=explore">科学自然</a>
+              <a href="group.html?view=explore">学习</a>
+              <a href="group.html?view=explore">校园</a>
+              <a href="group.html?view=explore">ACG</a>
+              <a href="group.html?view=explore">职场</a>
+              <a href="group.html?view=explore">理财</a>
+            </div>
+          </section>
+
+          <a class="zhao_group_mine_ad" href="about.html">
+            <img src="images/game/hot-gm-02.jpg" alt="游戏广告">
+            <span class="zhao_group_mine_ad_text"><b>全新鬼服版本！攻速拉满！…</b>一人鬼服，装备全回收</span>
+            <span class="zhao_group_mine_ad_foot"><b>一人鬼服</b><span class="zhao_group_mine_ad_btn">查看详情</span><i>广告</i></span>
+          </a>
+        </aside>
       </div>
     </div>
   </main>
 
-  <div id="zhao_footer"></div>
+  <footer class="zhao_group_footer">
+    <div class="zhao_container">
+      <p>© 2005－2026 douban.com, all rights reserved 北京豆网科技有限公司</p>
+      <p><a href="about.html">关于豆瓣</a><a href="about.html">在豆瓣工作</a><a href="about.html">联系我们</a><a href="about.html">法律声明</a><a href="about.html">帮助中心</a><a href="about.html">移动应用</a></p>
+    </div>
+  </footer>
 
   <script src="js/zhao_common.js"></script>
-  <script src="js/zhao_channel.js"></script>
+  <script src="js/zhao_group.js"></script>
 </body>
 </html>

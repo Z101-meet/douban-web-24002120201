@@ -43,6 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (zhaoQuery('username')) {
     zhaoUsernameInput.value = zhaoQuery('username');
   }
+  // 从后台页面跳转过来时，提示需要管理员账号登录
+  const zhaoRedirectTarget = zhaoQuery('redirect') || '';
+  const zhaoAuthSub = document.querySelector('.zhao_auth_sub');
+  if (zhaoAuthSub && zhaoRedirectTarget.indexOf('admin/') === 0) {
+    zhaoAuthSub.textContent = '数据仪表盘与后台管理需要管理员登录，演示管理员账号：admin / 123456，登录后将自动返回后台页面。';
+    zhaoUsernameInput.value = zhaoUsernameInput.value || 'admin';
+  }
 
   zhaoLoadLoginCaptcha();
   document.getElementById('zhao_captcha_box').addEventListener('click', zhaoLoadLoginCaptcha);
