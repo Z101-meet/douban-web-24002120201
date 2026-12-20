@@ -14,6 +14,13 @@ backend/.env
 .DS_Store
 Thumbs.db
 
+# 本地采集的原站参考页（仅作对照，不参与提交）
+data/m-time-source.html
+data/market-source.html
+
 # 编辑器临时产物
 .trae-html-share-packages/
 .screenshots/
+
+# Local Netlify folder
+.netlify
